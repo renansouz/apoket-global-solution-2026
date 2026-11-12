@@ -1,0 +1,12 @@
+# APOKET | dependências de dados (Python 3.11)
+pandas
+geopandas
+shapely
+pyogrio
+pyproj
+pyarrow
+sqlalchemy>=2
+geoalchemy2
+psycopg[binary]>=3
+python-dotenv
+pytest
