@@ -1,7 +1,10 @@
-"""Modulo auxiliar opcional para fechar_etl.py: produz documentacao dinamica.
+"""Apoket | fechamento completo do ETL v1 e relatorio de cobertura territorial.
 
-Importar: from gerar_relatorio_etl import gerar_relatorio
-Colocar este arquivo ao lado de fechar_etl.py.
+Uso a partir da raiz do repositorio:
+    python -u src/citizentech/etl/fechar_etl.py
+
+Le apenas as tabelas/views PostgreSQL e gera snapshots Parquet/CSV,
+manifesto de hashes e documentacao Markdown. Nao recarrega os dados.
 """
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,7 +33,7 @@ def _markdown(df, columns):
     return "\n".join(out)
 
 
-def gerar_relatorio(consultar, auditoria, distritos, ofertas, observasampa, anos, arquivos, manifesto, ROOT):
+def gerar_relatorio(consultar, auditoria, distritos, ofertas, observasampa, anos, arquivos, manifesto, cobertura_fontes, ROOT):
     """Somente leitura PostgreSQL. Executar APOS todas as validacoes do fechamento."""
     ROOT = Path(ROOT)
     destino = ROOT / "docs" / "ETL_FECHAMENTO.md"
@@ -113,6 +116,86 @@ def gerar_relatorio(consultar, auditoria, distritos, ofertas, observasampa, anos
                               "782":"Empregos formais — total"}.items()])
     atual = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
+    # EDA 0: cobertura territorial e qualidade observavel, sem confundir
+    # densidade comercial com completude ou acuracia da fonte.
+    cf = cobertura_fontes.copy()
+    ranking_cobertura = cf.sort_values(
+        ["indicadores_observasampa", "periodos_observasampa",
+         "pct_overture_confianca_alta", "distrito"],
+        ascending=[False, False, False, True], na_position="last"
+    ).head(20)
+    menor_cobertura = cf.sort_values(
+        ["indicadores_observasampa", "periodos_observasampa",
+         "pct_overture_confianca_alta", "distrito"],
+        ascending=[True, True, True, True], na_position="last"
+    ).head(10)
+
+    fontes_resumo = pd.DataFrame([
+        {
+            "fonte": "IBGE (setores)",
+            "distritos": int((cf["setores_ibge"] > 0).sum()),
+            "volume": int(cf["setores_ibge"].sum()),
+            "metrica": "setores com distrito associado",
+        },
+        {
+            "fonte": "IBGE (renda)",
+            "distritos": int(cf["possui_renda"].sum()),
+            "volume": int(cf["possui_renda"].sum()),
+            "metrica": "distritos com V06004 disponível",
+        },
+        {
+            "fonte": "IPVS",
+            "distritos": int((cf["grupos_ipvs"] > 0).sum()),
+            "volume": int(cf["grupos_ipvs"].sum()),
+            "metrica": "grupos distrito × vulnerabilidade",
+        },
+        {
+            "fonte": "ObservaSampa",
+            "distritos": int((cf["registros_observasampa"] > 0).sum()),
+            "volume": int(cf["registros_observasampa"].sum()),
+            "metrica": "observações históricas",
+        },
+        {
+            "fonte": "Overture consolidado",
+            "distritos": int((cf["pontos_overture"] > 0).sum()),
+            "volume": int(cf["pontos_overture"].sum()),
+            "metrica": "POIs mapeados e consolidados",
+        },
+    ])
+
+    resumo_amplitude = pd.DataFrame([
+        {
+            "medida": "Setores IBGE por distrito",
+            "minimo": int(cf["setores_ibge"].min()),
+            "mediana": float(cf["setores_ibge"].median()),
+            "maximo": int(cf["setores_ibge"].max()),
+        },
+        {
+            "medida": "Códigos de indicadores ObservaSampa por distrito",
+            "minimo": int(cf["indicadores_observasampa"].min()),
+            "mediana": float(cf["indicadores_observasampa"].median()),
+            "maximo": int(cf["indicadores_observasampa"].max()),
+        },
+        {
+            "medida": "Períodos ObservaSampa por distrito",
+            "minimo": int(cf["periodos_observasampa"].min()),
+            "mediana": float(cf["periodos_observasampa"].median()),
+            "maximo": int(cf["periodos_observasampa"].max()),
+        },
+        {
+            "medida": "Pontos Overture por distrito",
+            "minimo": int(cf["pontos_overture"].min()),
+            "mediana": float(cf["pontos_overture"].median()),
+            "maximo": int(cf["pontos_overture"].max()),
+        },
+        {
+            "medida": "Categorias básicas Overture por distrito",
+            "minimo": int(cf["categorias_basicas"].min()),
+            "mediana": float(cf["categorias_basicas"].median()),
+            "maximo": int(cf["categorias_basicas"].max()),
+        },
+    ])
+
     texto = f"""# Apoket — Relatório técnico de fechamento do ETL (v1)
 
 **Gerado automaticamente:** {atual}  
@@ -178,43 +261,110 @@ As migrações anteriores produziram as tabelas de ingestão e as geometrias. Co
 
 {_markdown(ranking, [('categoria','Categoria',None),('pontos','Pontos mapeados',0)])}
 
-## 7. Comparações reproduzidas das migrações
+## 7. Cobertura territorial e completude das fontes — EDA 0
 
-### 7.1 Água Rasa, Itaquera e Moema — três atividades
+Esta análise documenta **quais informações estão disponíveis em cada distrito**. É uma auditoria de cobertura, **não** um ranking de qualidade ou potencial de investimento. Os resultados abaixo são consultados diretamente no PostgreSQL em cada execução e exportados para consulta posterior.
+
+### 7.1 Abrangência das fontes com associação distrital
+
+{_markdown(fontes_resumo, [('fonte','Fonte',None),('distritos','Distritos cobertos',0),('volume','Volume total',0),('metrica','Unidade contabilizada',None)])}
+
+A **Receita Federal não entra na contagem por distrito**, porque seus {_fmt(auditoria.iloc[0]['receita'])} registros foram filtrados para o município, mas **não foram geocodificados nem associados com segurança a distritos**. Sua ausência nesta tabela não significa falta de dados de CNPJ.
+
+### 7.2 Variação da disponibilidade entre distritos
+
+{_markdown(resumo_amplitude, [('medida','Métrica',None),('minimo','Mínimo',0),('mediana','Mediana',1),('maximo','Máximo',0)])}
+
+- **IBGE:** número de setores por distrito indica granularidade/recorte territorial e depende da configuração populacional e geográfica, não é nota de qualidade. A presença de `populacao=0` não é automaticamente ausência do dado.
+- **IPVS:** seis grupos são classes de vulnerabilidade; **não** são seis indicadores independentes. A contagem de grupos não mede qualidade metodológica.
+- **ObservaSampa:** códigos distintos e períodos documentam disponibilidade do histórico; presença de um período não implica que todos os indicadores tenham valores naquele período.
+- **Overture:** a quantidade de POIs e a diversidade de categorias refletem simultaneamente atividade local e intensidade de mapeamento. Confiança elevada não é sinônimo de cobertura completa nem estabelecimento em funcionamento.
+
+### 7.3 Vinte distritos em destaque no inventário ObservaSampa
+
+**Ordenação transparente:** número de códigos de indicadores ObservaSampa (decrescente), número de períodos (decrescente) e porcentagem de pontos Overture com confiança ≥ 0,7 (desempate). O resultado é **prioridade de disponibilidade aparente**, não um ranking único de qualidade.
+
+{_markdown(ranking_cobertura, [
+    ('distrito','Distrito',None),
+    ('setores_ibge','Setores IBGE',0),
+    ('grupos_ipvs','Grupos IPVS',0),
+    ('indicadores_observasampa','Indicadores Obs.',0),
+    ('periodos_observasampa','Períodos Obs.',0),
+    ('registros_observasampa','Registros Obs.',0),
+    ('pontos_overture','POIs Overture',0),
+    ('categorias_basicas','Categorias básicas',0),
+    ('pct_overture_confianca_alta','POIs confiança ≥ 0,7 (%)',1),
+])}
+
+### 7.4 Dez distritos com menor disponibilidade aparente de códigos ObservaSampa
+
+**Ordenação:** códigos de indicadores e períodos crescentes, seguida de confiança Overture crescente. São distritos a examinar quanto à **completude das variáveis**, não locais necessariamente piores para instalar um negócio.
+
+{_markdown(menor_cobertura, [
+    ('distrito','Distrito',None),
+    ('indicadores_observasampa','Indicadores Obs.',0),
+    ('periodos_observasampa','Períodos Obs.',0),
+    ('registros_observasampa','Registros Obs.',0),
+    ('pontos_overture','POIs Overture',0),
+    ('pct_overture_confianca_alta','POIs confiança ≥ 0,7 (%)',1),
+])}
+
+### 7.5 Definição das métricas de completude
+
+| Coluna no snapshot | Como é calculada | Interpretação correta |
+| --- | --- | --- |
+| `setores_ibge` | Quantidade de setores associados ao distrito | Desagregação territorial disponível |
+| `pct_setores_com_populacao` | Setores com valor não nulo / setores × 100 | Presença da variável, não validade estatística |
+| `possui_renda` | Existência do rendimento V06004 no distrito | Cobertura do indicador de renda |
+| `grupos_ipvs` | Grupos de vulnerabilidade presentes | Cobertura das classes IPVS |
+| `indicadores_observasampa` | Códigos distintos na fonte `indicadores` | Variedade de indicadores disponíveis |
+| `periodos_observasampa` | Períodos distintos em ambas as fontes ObservaSampa | Extensão do histórico, não completude por indicador |
+| `pct_observasampa_valores_preenchidos` | Valores originais não vazios / linhas × 100 | Preenchimento textual; não valida todos os valores numéricos |
+| `pontos_overture` | Pontos consolidados por distrito | Volume mapeado, não censo de empresas |
+| `categorias_basicas` | Categorias básicas distintas não vazias | Diversidade de classes no mapeamento |
+| `pct_overture_nome_preenchido` | POIs com nome não vazio / POIs × 100 | Presença de nome |
+| `pct_overture_categoria_preenchida` | POIs com categoria básica não vazia / POIs × 100 | Completude da categoria |
+| `pct_overture_confianca_alta` | POIs com confiança ≥ 0,7 / POIs × 100 | Parcela com confiança elevada na fonte |
+
+**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet` e `cobertura_fontes_distritos.csv` (96 linhas; CSV separado por ponto e vírgula). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+
+## 8. Comparações reproduzidas das migrações
+
+### 8.1 Água Rasa, Itaquera e Moema — três atividades
 
 Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=gym`), restaurantes (`basica=restaurant`) e serviços de beleza (`basica=personal_or_beauty_service`). A densidade corresponde a pontos mapeados por **10 mil residentes**.
 
 {_markdown(comparacao, [('distrito','Distrito',None),('categoria','Categoria',None),('populacao','População',0),('renda','Renda V06004 (R$)',2),('ipvs_pct','IPVS alta/muito alta (%)',2),('pontos','Pontos',0),('alta_confianca','Confiança ≥ 0,7',0),('densidade','Por 10 mil hab.',2)])}
 
-### 7.2 Restaurantes — menor densidade, mínimo de 30 mil residentes
+### 8.2 Restaurantes — menor densidade, mínimo de 30 mil residentes
 
 **Razão versus município:** densidade distrital dividida pela densidade municipal da mesma categoria; 0,40 significa 40% da oferta mapeada por residente na referência municipal, e não probabilidade de sucesso ou lucro.
 
 {_markdown(restaurantes, [('distrito','Distrito',None),('populacao','População',0),('pontos','Restaurantes',0),('densidade','Por 10 mil',2),('media_municipal','Média municipal',2),('razao','Razão',3)])}
 
-### 7.3 Academias — apenas confiança ≥ 0,7
+### 8.3 Academias — apenas confiança ≥ 0,7
 
 {_markdown(academias, [('distrito','Distrito',None),('populacao','População',0),('pontos','Academias ≥ 0,7',0),('densidade','Por 10 mil',2),('razao','Razão',3)])}
 
-### 7.4 Beleza e estética — oferta, renda e vulnerabilidade
+### 8.4 Beleza e estética — oferta, renda e vulnerabilidade
 
 {_markdown(beleza, [('distrito','Distrito',None),('populacao','População',0),('renda','Renda V06004 (R$)',2),('ipvs_pct','IPVS alta/muito alta (%)',2),('pontos','Pontos',0),('alta_confianca','Confiança ≥ 0,7',0),('densidade','Por 10 mil',2),('razao','Razão',3)])}
 
 Essas tabelas são **evidências de validação funcional**, não análises causais ou recomendações finais. Os EDAs posteriores investigarão distribuições, cobertura, vieses e relações entre variáveis.
 
-## 8. Distribuição dos grupos IPVS
+## 9. Distribuição dos grupos IPVS
 
 {_markdown(ipvs, [('grupo_ipvs','Grupo',None),('distritos','Distritos',0),('pessoas','Pessoas',0),('domicilios','Domicílios',0)])}
 
 A base IPVS cobre {_fmt(distritos['pessoas_classificadas_ipvs'].sum())} pessoas classificadas, enquanto os setores censitários integram {_fmt(distritos['populacao_censo_2022'].sum())} moradores. Os denominadores não são intercambiáveis.
 
-## 9. ObservaSampa — séries históricas selecionadas
+## 10. ObservaSampa — séries históricas selecionadas
 
 {_markdown(series, [('codigo','Código',None),('descricao','Indicador',None),('ano','Ano mais recente disponível',0)])}
 
 Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e 96 distritos por período, perfazendo {_fmt(len(observasampa))} registros. O snapshot `distritos_eda_ml.parquet` recebe o último ano efetivamente disponível de cada série, acompanhado por `ano_*` para explicitar a referência temporal.
 
-## 10. Limitações metodológicas
+## 11. Limitações metodológicas
 
 - **Subcobertura:** poucos POIs não comprovam ausência real de estabelecimentos; há negócios informais, atualizações e possíveis omissões.
 - **Confiança:** o atributo de confiança do Overture não é certificado de operação atual.
@@ -227,13 +377,15 @@ Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e
 - **Duplicações:** a regra de consolidação agrupa possíveis duplicatas e pode conter casos ambíguos.
 - **Taxonomias:** não somar pontos de categoria básica com pontos da taxonomia.
 
-## 11. Entregáveis para EDA e ML
+## 12. Entregáveis para EDA e ML
 
 | Arquivo | Conteúdo | Quantidade de linhas |
 | --- | --- | --- |
 | `data/exports/etl_v1/distritos_eda_ml.parquet` | Perfil distrital e quatro indicadores econômicos | {_fmt(len(distritos))} |
 | `data/exports/etl_v1/oferta_categorias.parquet` | Oferta por categoria × distrito | {_fmt(len(ofertas))} |
 | `data/exports/etl_v1/observasampa_economia_historico.parquet` | Séries econômicas | {_fmt(len(observasampa))} |
+| `data/exports/etl_v1/cobertura_fontes_distritos.parquet` | Cobertura e qualidade observável por distrito | {_fmt(len(cobertura_fontes))} |
+| `data/exports/etl_v1/cobertura_fontes_distritos.csv` | Mesma cobertura, em CSV para inspeção | {_fmt(len(cobertura_fontes))} |
 | `data/exports/etl_v1/manifesto.json` | Linhas, hashes SHA-256 e anos das séries | 1 |
 
 **Como reproduzir**, a partir da raiz do repositório:
@@ -245,7 +397,7 @@ python -u src/citizentech/etl/fechar_etl.py
 
 O processo consulta o PostgreSQL, valida os dados e atualiza os arquivos exportados; não recarrega tabelas `core`. Os hashes do manifesto permitem conferir a identidade exata dos snapshots.
 
-## 12. Próximas fases
+## 13. Próximas fases
 
 1. **EDA:** distribuições, séries temporais, mapas, correlações e análise da cobertura dos dados.
 2. **Features para ML:** selecionar atributos, avaliar escalas, valores faltantes e diferenças temporais.
@@ -329,9 +481,159 @@ def hash_arquivo(caminho):
     return hash_obj.hexdigest()
 
 
+def extrair_cobertura_fontes():
+    """Audita cobertura de cada fonte por distrito, sem alterar o banco.
+
+    Receita Federal fica fora do recorte distrital por nao ter geocodificacao
+    verificada no esquema atual. Exporta 96 linhas para o EDA 0.
+    """
+    cobertura = consultar("""
+        WITH ibge AS (
+            SELECT cd_dist,
+                   COUNT(*) AS setores_ibge,
+                   COUNT(populacao) AS setores_com_populacao,
+                   COUNT(domicilios) AS setores_com_domicilios
+            FROM core.setores_ibge
+            GROUP BY cd_dist
+        ),
+        ipvs AS (
+            SELECT cd_dist,
+                   COUNT(DISTINCT grupo_ipvs) AS grupos_ipvs,
+                   SUM(n_pessoas) AS pessoas_classificadas_ipvs
+            FROM core.ipvs_grupos
+            GROUP BY cd_dist
+        ),
+        observasampa AS (
+            SELECT cd_dist,
+                   COUNT(*) AS registros_observasampa,
+                   COUNT(DISTINCT periodo) AS periodos_observasampa,
+                   COUNT(DISTINCT codigo_indicador)
+                       FILTER (WHERE fonte = 'indicadores')
+                       AS indicadores_observasampa,
+                   COUNT(*) FILTER (
+                       WHERE NULLIF(BTRIM(valor_original), '') IS NOT NULL
+                   ) AS observasampa_valores_preenchidos
+            FROM core.observasampa_observacoes
+            GROUP BY cd_dist
+        ),
+        overture AS (
+            SELECT cd_dist,
+                   COUNT(*) AS pontos_overture,
+                   COUNT(*) FILTER (WHERE confianca >= 0.7)
+                       AS pontos_overture_alta_confianca,
+                   COUNT(*) FILTER (WHERE confianca IS NOT NULL)
+                       AS pontos_overture_com_confianca,
+                   COUNT(*) FILTER (
+                       WHERE NULLIF(BTRIM(nome), '') IS NOT NULL
+                   ) AS pontos_overture_nome_preenchido,
+                   COUNT(*) FILTER (
+                       WHERE NULLIF(BTRIM(categoria_basica), '') IS NOT NULL
+                   ) AS pontos_overture_categoria_preenchida,
+                   COUNT(DISTINCT categoria_basica) FILTER (
+                       WHERE NULLIF(BTRIM(categoria_basica), '') IS NOT NULL
+                   ) AS categorias_basicas,
+                   COUNT(DISTINCT categoria_taxonomia) FILTER (
+                       WHERE NULLIF(BTRIM(categoria_taxonomia), '') IS NOT NULL
+                   ) AS categorias_especificas
+            FROM mart.pontos_overture_consolidados
+            GROUP BY cd_dist
+        )
+        SELECT
+            d.cd_dist,
+            d.nm_dist::text AS distrito,
+            COALESCE(i.setores_ibge, 0) AS setores_ibge,
+            COALESCE(i.setores_com_populacao, 0) AS setores_com_populacao,
+            ROUND(100.0 * i.setores_com_populacao / NULLIF(i.setores_ibge, 0), 2)
+                AS pct_setores_com_populacao,
+            COALESCE(i.setores_com_domicilios, 0) AS setores_com_domicilios,
+            ROUND(100.0 * i.setores_com_domicilios / NULLIF(i.setores_ibge, 0), 2)
+                AS pct_setores_com_domicilios,
+            CASE WHEN r.renda_media_responsavel IS NOT NULL
+                 THEN 1 ELSE 0 END AS possui_renda,
+            COALESCE(v.grupos_ipvs, 0) AS grupos_ipvs,
+            COALESCE(v.pessoas_classificadas_ipvs, 0) AS pessoas_classificadas_ipvs,
+            COALESCE(obs.indicadores_observasampa, 0)
+                AS indicadores_observasampa,
+            COALESCE(obs.periodos_observasampa, 0)
+                AS periodos_observasampa,
+            COALESCE(obs.registros_observasampa, 0)
+                AS registros_observasampa,
+            COALESCE(obs.observasampa_valores_preenchidos, 0)
+                AS observasampa_valores_preenchidos,
+            ROUND(
+                100.0 * obs.observasampa_valores_preenchidos
+                / NULLIF(obs.registros_observasampa, 0), 2
+            ) AS pct_observasampa_valores_preenchidos,
+            COALESCE(o.pontos_overture, 0) AS pontos_overture,
+            COALESCE(o.pontos_overture_alta_confianca, 0)
+                AS pontos_overture_alta_confianca,
+            COALESCE(o.pontos_overture_com_confianca, 0)
+                AS pontos_overture_com_confianca,
+            COALESCE(o.pontos_overture_nome_preenchido, 0)
+                AS pontos_overture_nome_preenchido,
+            COALESCE(o.pontos_overture_categoria_preenchida, 0)
+                AS pontos_overture_categoria_preenchida,
+            COALESCE(o.categorias_basicas, 0) AS categorias_basicas,
+            COALESCE(o.categorias_especificas, 0) AS categorias_especificas,
+            ROUND(100.0 * o.pontos_overture_alta_confianca
+                  / NULLIF(o.pontos_overture, 0), 2)
+                AS pct_overture_confianca_alta,
+            ROUND(100.0 * o.pontos_overture_nome_preenchido
+                  / NULLIF(o.pontos_overture, 0), 2)
+                AS pct_overture_nome_preenchido,
+            ROUND(100.0 * o.pontos_overture_categoria_preenchida
+                  / NULLIF(o.pontos_overture, 0), 2)
+                AS pct_overture_categoria_preenchida
+        FROM core.distritos d
+        LEFT JOIN ibge i ON i.cd_dist = d.cd_dist
+        LEFT JOIN core.renda_distritos_ibge r ON r.cd_dist = d.cd_dist
+        LEFT JOIN ipvs v ON v.cd_dist = d.cd_dist
+        LEFT JOIN observasampa obs ON obs.cd_dist = d.cd_dist
+        LEFT JOIN overture o ON o.cd_dist = d.cd_dist
+        ORDER BY d.cd_dist
+    """)
+
+    exigir(
+        len(cobertura) == 96 and cobertura["cd_dist"].nunique() == 96,
+        "Cobertura territorial: esperados 96 distritos distintos"
+    )
+    exigir(
+        int(cobertura["setores_ibge"].sum()) == 27301,
+        "Cobertura IBGE divergente"
+    )
+    exigir(
+        int(cobertura["registros_observasampa"].sum()) == 295948,
+        "Cobertura ObservaSampa divergente"
+    )
+    exigir(
+        int(cobertura["pontos_overture"].sum()) == 483250,
+        "Cobertura Overture divergente"
+    )
+    exigir(
+        int(cobertura["grupos_ipvs"].sum()) == 576,
+        "Cobertura IPVS divergente"
+    )
+    exigir(
+        int(cobertura["possui_renda"].sum()) == 96,
+        "Falta renda em um ou mais distritos"
+    )
+    for coluna in ["pct_setores_com_populacao",
+                   "pct_setores_com_domicilios",
+                   "pct_observasampa_valores_preenchidos",
+                   "pct_overture_confianca_alta",
+                   "pct_overture_nome_preenchido",
+                   "pct_overture_categoria_preenchida"]:
+        valores = cobertura[coluna].dropna()
+        exigir(
+            valores.between(0, 100).all(),
+            f"Percentuais fora da faixa 0-100: {coluna}"
+        )
+    return cobertura
+
+
 def executar():
     print("\n=== APOKET | FECHAMENTO DETALHADO ETL v1 ===", flush=True)
-    print("[1/5] Auditoria de tabelas...", flush=True)
+    print("[1/6] Auditoria de tabelas...", flush=True)
     auditoria = consultar("""
         SELECT
           (SELECT COUNT(*) FROM core.distritos) AS distritos,
@@ -350,7 +652,7 @@ def executar():
         exigir(obtido == esperado, f"{campo}: esperado {esperado}, encontrado {obtido}")
         print(f"  [OK] {campo}: {_fmt(obtido)}", flush=True)
 
-    print("[2/5] Extraindo snapshots distritais...", flush=True)
+    print("[2/6] Extraindo snapshots distritais...", flush=True)
     distritos = consultar("SELECT * FROM mart.perfil_socioeconomico_distritos ORDER BY cd_dist")
     ofertas = consultar("""
         SELECT * FROM mart.perfil_comercial_categorias
@@ -371,7 +673,7 @@ def executar():
     exigir(int(distritos.renda_media_responsavel_2022.notna().sum()) == 96,
            "Nem todos os distritos possuem renda")
 
-    print("[3/5] Conferindo series do ObservaSampa...", flush=True)
+    print("[3/6] Conferindo series do ObservaSampa...", flush=True)
     observasampa = consultar("""
         SELECT cd_dist, codigo_indicador, nome_indicador, periodo, valor_original
         FROM core.observasampa_observacoes
@@ -403,12 +705,23 @@ def executar():
         distritos[f"ano_{nome}"] = ano
         print(f"  [OK] {codigo}: {nome}, ano {ano}", flush=True)
 
-    print("[4/5] Exportando Parquets e manifesto...", flush=True)
+    print("[4/6] Auditando cobertura territorial das fontes...", flush=True)
+    cobertura_fontes = extrair_cobertura_fontes()
+    print(
+        "  [OK] 96 distritos, "
+        f"{_fmt(int(cobertura_fontes['setores_ibge'].sum()))} setores IBGE, "
+        f"{_fmt(int(cobertura_fontes['registros_observasampa'].sum()))} registros Obs., "
+        f"{_fmt(int(cobertura_fontes['pontos_overture'].sum()))} POIs.",
+        flush=True,
+    )
+
+    print("[5/6] Exportando Parquets, CSV e manifesto...", flush=True)
     SAIDA.mkdir(parents=True, exist_ok=True)
     arquivos = {
         "distritos_eda_ml.parquet": distritos,
         "oferta_categorias.parquet": ofertas,
         "observasampa_economia_historico.parquet": observasampa,
+        "cobertura_fontes_distritos.parquet": cobertura_fontes,
     }
     manifesto = {
         "projeto": "Apoket", "versao": "etl_v1",
@@ -424,13 +737,25 @@ def executar():
             "sha256": hash_arquivo(destino),
         }
         print(f"  [OK] {nome}: {_fmt(len(dados))} linhas", flush=True)
+    # CSV humano para colegas que preferem Excel/LibreOffice.
+    arquivo_csv = SAIDA / "cobertura_fontes_distritos.csv"
+    cobertura_fontes.to_csv(
+        arquivo_csv, sep=";", decimal=",", index=False, encoding="utf-8-sig"
+    )
+    manifesto["arquivos"][arquivo_csv.name] = {
+        "linhas": len(cobertura_fontes),
+        "colunas": len(cobertura_fontes.columns),
+        "sha256": hash_arquivo(arquivo_csv),
+    }
+    print(f"  [OK] {arquivo_csv.name}: 96 linhas", flush=True)
+
     (SAIDA / "manifesto.json").write_text(
         json.dumps(manifesto, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print("[5/5] Gerando documentacao tecnica com tabelas reais...", flush=True)
+    print("[6/6] Gerando documentacao tecnica com tabelas reais...", flush=True)
     relatorio = gerar_relatorio(
         consultar, auditoria, distritos, ofertas, observasampa,
-        anos, arquivos, manifesto, ROOT,
+        anos, arquivos, manifesto, cobertura_fontes, ROOT,
     )
     print(f"  [OK] {relatorio}", flush=True)
     print("\nETL FINALIZADO COM SUCESSO!", flush=True)

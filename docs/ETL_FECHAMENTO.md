@@ -1,6 +1,6 @@
 # Apoket — Relatório técnico de fechamento do ETL (v1)
 
-**Gerado automaticamente:** 13/11/2026 19:43 UTC  
+**Gerado automaticamente:** 13/11/2026 20:25 UTC  
 **Recorte geográfico:** município de São Paulo (96 distritos)  
 **Objetivo:** integrar registros territoriais, demográficos, socioeconômicos e comerciais em bases confiáveis para análises exploratórias, ML e a plataforma Apoket.
 
@@ -90,9 +90,103 @@ As migrações anteriores produziram as tabelas de ingestão e as geometrias. Co
 | hardware_home_and_garden_store | 11.275 |
 | food_and_beverage_store | 10.678 |
 
-## 7. Comparações reproduzidas das migrações
+## 7. Cobertura territorial e completude das fontes — EDA 0
 
-### 7.1 Água Rasa, Itaquera e Moema — três atividades
+Esta análise documenta **quais informações estão disponíveis em cada distrito**. É uma auditoria de cobertura, **não** um ranking de qualidade ou potencial de investimento. Os resultados abaixo são consultados diretamente no PostgreSQL em cada execução e exportados para consulta posterior.
+
+### 7.1 Abrangência das fontes com associação distrital
+
+| Fonte | Distritos cobertos | Volume total | Unidade contabilizada |
+| --- | --- | --- | --- |
+| IBGE (setores) | 96 | 27.301 | setores com distrito associado |
+| IBGE (renda) | 96 | 96 | distritos com V06004 disponível |
+| IPVS | 96 | 576 | grupos distrito × vulnerabilidade |
+| ObservaSampa | 96 | 295.948 | observações históricas |
+| Overture consolidado | 96 | 483.250 | POIs mapeados e consolidados |
+
+A **Receita Federal não entra na contagem por distrito**, porque seus 2.760.370 registros foram filtrados para o município, mas **não foram geocodificados nem associados com segurança a distritos**. Sua ausência nesta tabela não significa falta de dados de CNPJ.
+
+### 7.2 Variação da disponibilidade entre distritos
+
+| Métrica | Mínimo | Mediana | Máximo |
+| --- | --- | --- | --- |
+| Setores IBGE por distrito | 44 | 253,0 | 1.107 |
+| Códigos de indicadores ObservaSampa por distrito | 81 | 101,0 | 104 |
+| Períodos ObservaSampa por distrito | 30 | 30,0 | 30 |
+| Pontos Overture por distrito | 118 | 4.085,5 | 20.705 |
+| Categorias básicas Overture por distrito | 46 | 161,0 | 208 |
+
+- **IBGE:** número de setores por distrito indica granularidade/recorte territorial e depende da configuração populacional e geográfica, não é nota de qualidade. A presença de `populacao=0` não é automaticamente ausência do dado.
+- **IPVS:** seis grupos são classes de vulnerabilidade; **não** são seis indicadores independentes. A contagem de grupos não mede qualidade metodológica.
+- **ObservaSampa:** códigos distintos e períodos documentam disponibilidade do histórico; presença de um período não implica que todos os indicadores tenham valores naquele período.
+- **Overture:** a quantidade de POIs e a diversidade de categorias refletem simultaneamente atividade local e intensidade de mapeamento. Confiança elevada não é sinônimo de cobertura completa nem estabelecimento em funcionamento.
+
+### 7.3 Vinte distritos em destaque no inventário ObservaSampa
+
+**Ordenação transparente:** número de códigos de indicadores ObservaSampa (decrescente), número de períodos (decrescente) e porcentagem de pontos Overture com confiança ≥ 0,7 (desempate). O resultado é **prioridade de disponibilidade aparente**, não um ranking único de qualidade.
+
+| Distrito | Setores IBGE | Grupos IPVS | Indicadores Obs. | Períodos Obs. | Registros Obs. | POIs Overture | Categorias básicas | POIs confiança ≥ 0,7 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| São Miguel | 166 | 6 | 104 | 30 | 3.124 | 3.627 | 158 | 47,1 |
+| Santana | 297 | 6 | 104 | 30 | 3.128 | 10.416 | 190 | 47,0 |
+| Jaraguá | 565 | 6 | 104 | 30 | 3.148 | 3.714 | 157 | 44,2 |
+| Pirituba | 487 | 6 | 104 | 30 | 3.134 | 5.068 | 167 | 44,1 |
+| Liberdade | 195 | 6 | 104 | 30 | 3.106 | 4.103 | 176 | 43,6 |
+| Sapopemba | 478 | 6 | 104 | 30 | 3.122 | 5.230 | 150 | 41,7 |
+| Cidade Tiradentes | 428 | 6 | 104 | 30 | 3.148 | 2.665 | 140 | 41,6 |
+| Santo Amaro | 242 | 6 | 103 | 30 | 3.123 | 11.658 | 192 | 48,4 |
+| Vila Guilherme | 110 | 6 | 101 | 30 | 3.081 | 3.481 | 163 | 50,1 |
+| Mooca | 177 | 6 | 101 | 30 | 3.087 | 6.669 | 177 | 49,6 |
+| Campo Grande | 280 | 6 | 101 | 30 | 3.107 | 4.885 | 173 | 49,3 |
+| Jaguaré | 140 | 6 | 101 | 30 | 3.107 | 1.847 | 143 | 49,2 |
+| Vila Sônia | 318 | 6 | 101 | 30 | 3.077 | 4.056 | 171 | 49,1 |
+| Morumbi | 145 | 6 | 101 | 30 | 3.093 | 3.048 | 153 | 48,9 |
+| Cursino | 283 | 6 | 101 | 30 | 3.107 | 4.068 | 164 | 47,6 |
+| Campo Belo | 252 | 6 | 101 | 30 | 3.107 | 6.009 | 186 | 47,5 |
+| Vila Leopoldina | 133 | 6 | 101 | 30 | 3.081 | 3.946 | 167 | 47,4 |
+| Cidade Dutra | 381 | 6 | 101 | 30 | 3.107 | 5.216 | 174 | 47,3 |
+| Ipiranga | 294 | 6 | 101 | 30 | 3.107 | 7.151 | 174 | 47,3 |
+| Butantã | 156 | 6 | 101 | 30 | 3.100 | 4.142 | 177 | 47,2 |
+
+### 7.4 Dez distritos com menor disponibilidade aparente de códigos ObservaSampa
+
+**Ordenação:** códigos de indicadores e períodos crescentes, seguida de confiança Overture crescente. São distritos a examinar quanto à **completude das variáveis**, não locais necessariamente piores para instalar um negócio.
+
+| Distrito | Indicadores Obs. | Períodos Obs. | Registros Obs. | POIs Overture | POIs confiança ≥ 0,7 (%) |
+| --- | --- | --- | --- | --- | --- |
+| Marsilac | 81 | 30 | 2.882 | 118 | 44,9 |
+| Alto de Pinheiros | 82 | 30 | 2.870 | 2.500 | 51,6 |
+| Barra Funda | 84 | 30 | 2.884 | 5.015 | 43,5 |
+| Brás | 93 | 30 | 3.010 | 5.953 | 33,5 |
+| República | 93 | 30 | 2.999 | 11.011 | 39,5 |
+| Jardim Paulista | 93 | 30 | 3.003 | 16.176 | 39,7 |
+| Consolação | 93 | 30 | 3.004 | 8.719 | 41,4 |
+| Santa Cecília | 93 | 30 | 2.999 | 5.195 | 44,0 |
+| Cambuci | 93 | 30 | 3.014 | 2.388 | 45,6 |
+| Lapa | 95 | 30 | 3.005 | 7.393 | 49,0 |
+
+### 7.5 Definição das métricas de completude
+
+| Coluna no snapshot | Como é calculada | Interpretação correta |
+| --- | --- | --- |
+| `setores_ibge` | Quantidade de setores associados ao distrito | Desagregação territorial disponível |
+| `pct_setores_com_populacao` | Setores com valor não nulo / setores × 100 | Presença da variável, não validade estatística |
+| `possui_renda` | Existência do rendimento V06004 no distrito | Cobertura do indicador de renda |
+| `grupos_ipvs` | Grupos de vulnerabilidade presentes | Cobertura das classes IPVS |
+| `indicadores_observasampa` | Códigos distintos na fonte `indicadores` | Variedade de indicadores disponíveis |
+| `periodos_observasampa` | Períodos distintos em ambas as fontes ObservaSampa | Extensão do histórico, não completude por indicador |
+| `pct_observasampa_valores_preenchidos` | Valores originais não vazios / linhas × 100 | Preenchimento textual; não valida todos os valores numéricos |
+| `pontos_overture` | Pontos consolidados por distrito | Volume mapeado, não censo de empresas |
+| `categorias_basicas` | Categorias básicas distintas não vazias | Diversidade de classes no mapeamento |
+| `pct_overture_nome_preenchido` | POIs com nome não vazio / POIs × 100 | Presença de nome |
+| `pct_overture_categoria_preenchida` | POIs com categoria básica não vazia / POIs × 100 | Completude da categoria |
+| `pct_overture_confianca_alta` | POIs com confiança ≥ 0,7 / POIs × 100 | Parcela com confiança elevada na fonte |
+
+**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet` e `cobertura_fontes_distritos.csv` (96 linhas; CSV separado por ponto e vírgula). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+
+## 8. Comparações reproduzidas das migrações
+
+### 8.1 Água Rasa, Itaquera e Moema — três atividades
 
 Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=gym`), restaurantes (`basica=restaurant`) e serviços de beleza (`basica=personal_or_beauty_service`). A densidade corresponde a pontos mapeados por **10 mil residentes**.
 
@@ -108,7 +202,7 @@ Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=g
 | Itaquera | restaurant | 210.960 | 3.209,90 | 15,15 | 380 | 174 | 18,01 |
 | Moema | restaurant | 81.899 | 16.312,52 | 0,00 | 699 | 401 | 85,35 |
 
-### 7.2 Restaurantes — menor densidade, mínimo de 30 mil residentes
+### 8.2 Restaurantes — menor densidade, mínimo de 30 mil residentes
 
 **Razão versus município:** densidade distrital dividida pela densidade municipal da mesma categoria; 0,40 significa 40% da oferta mapeada por residente na referência municipal, e não probabilidade de sucesso ou lucro.
 
@@ -130,7 +224,7 @@ Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=g
 | Jaraguá | 211.617 | 245 | 11,58 | 26,31 | 0,440 |
 | Brasilândia | 243.273 | 282 | 11,59 | 26,31 | 0,441 |
 
-### 7.3 Academias — apenas confiança ≥ 0,7
+### 8.3 Academias — apenas confiança ≥ 0,7
 
 | Distrito | População | Academias ≥ 0,7 | Por 10 mil | Razão |
 | --- | --- | --- | --- | --- |
@@ -145,7 +239,7 @@ Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=g
 | Jardim Ângela | 311.432 | 34 | 1,09 | 0,499 |
 | Jaraguá | 211.617 | 24 | 1,13 | 0,518 |
 
-### 7.4 Beleza e estética — oferta, renda e vulnerabilidade
+### 8.4 Beleza e estética — oferta, renda e vulnerabilidade
 
 | Distrito | População | Renda V06004 (R$) | IPVS alta/muito alta (%) | Pontos | Confiança ≥ 0,7 | Por 10 mil | Razão |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -162,7 +256,7 @@ Esta comparação demonstra que a mesma estrutura atende academias (`taxonomia=g
 
 Essas tabelas são **evidências de validação funcional**, não análises causais ou recomendações finais. Os EDAs posteriores investigarão distribuições, cobertura, vieses e relações entre variáveis.
 
-## 8. Distribuição dos grupos IPVS
+## 9. Distribuição dos grupos IPVS
 
 | Grupo | Distritos | Pessoas | Domicílios |
 | --- | --- | --- | --- |
@@ -175,7 +269,7 @@ Essas tabelas são **evidências de validação funcional**, não análises caus
 
 A base IPVS cobre 11.341.162 pessoas classificadas, enquanto os setores censitários integram 11.451.999 moradores. Os denominadores não são intercambiáveis.
 
-## 9. ObservaSampa — séries históricas selecionadas
+## 10. ObservaSampa — séries históricas selecionadas
 
 | Código | Indicador | Ano mais recente disponível |
 | --- | --- | --- |
@@ -186,7 +280,7 @@ A base IPVS cobre 11.341.162 pessoas classificadas, enquanto os setores censitá
 
 Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e 96 distritos por período, perfazendo 6.144 registros. O snapshot `distritos_eda_ml.parquet` recebe o último ano efetivamente disponível de cada série, acompanhado por `ano_*` para explicitar a referência temporal.
 
-## 10. Limitações metodológicas
+## 11. Limitações metodológicas
 
 - **Subcobertura:** poucos POIs não comprovam ausência real de estabelecimentos; há negócios informais, atualizações e possíveis omissões.
 - **Confiança:** o atributo de confiança do Overture não é certificado de operação atual.
@@ -199,13 +293,15 @@ Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e
 - **Duplicações:** a regra de consolidação agrupa possíveis duplicatas e pode conter casos ambíguos.
 - **Taxonomias:** não somar pontos de categoria básica com pontos da taxonomia.
 
-## 11. Entregáveis para EDA e ML
+## 12. Entregáveis para EDA e ML
 
 | Arquivo | Conteúdo | Quantidade de linhas |
 | --- | --- | --- |
 | `data/exports/etl_v1/distritos_eda_ml.parquet` | Perfil distrital e quatro indicadores econômicos | 96 |
 | `data/exports/etl_v1/oferta_categorias.parquet` | Oferta por categoria × distrito | 148.704 |
 | `data/exports/etl_v1/observasampa_economia_historico.parquet` | Séries econômicas | 6.144 |
+| `data/exports/etl_v1/cobertura_fontes_distritos.parquet` | Cobertura e qualidade observável por distrito | 96 |
+| `data/exports/etl_v1/cobertura_fontes_distritos.csv` | Mesma cobertura, em CSV para inspeção | 96 |
 | `data/exports/etl_v1/manifesto.json` | Linhas, hashes SHA-256 e anos das séries | 1 |
 
 **Como reproduzir**, a partir da raiz do repositório:
@@ -217,7 +313,7 @@ python -u src/citizentech/etl/fechar_etl.py
 
 O processo consulta o PostgreSQL, valida os dados e atualiza os arquivos exportados; não recarrega tabelas `core`. Os hashes do manifesto permitem conferir a identidade exata dos snapshots.
 
-## 12. Próximas fases
+## 13. Próximas fases
 
 1. **EDA:** distribuições, séries temporais, mapas, correlações e análise da cobertura dos dados.
 2. **Features para ML:** selecionar atributos, avaliar escalas, valores faltantes e diferenças temporais.
