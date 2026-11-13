@@ -1,398 +1,482 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="CitizenTech | Global Solution FIAP 2026" width="100%">
+  <img src="assets/banner.svg" alt="APOKET | CitizenTech - FIAP Global Solution 2026" width="100%">
 </p>
 
 <p align="center">
   <img alt="FIAP Global Solution 2026" src="https://img.shields.io/badge/FIAP-Global%20Solution%202026-ED145B?style=for-the-badge">
-  <img alt="Semestre" src="https://img.shields.io/badge/Semestre-2%C2%BA%20de%202026-0B1F3A?style=for-the-badge">
-  <img alt="Fase" src="https://img.shields.io/badge/Fase-Desenvolvimento-0E6F78?style=for-the-badge">
-  <img alt="Documento" src="https://img.shields.io/badge/Documento-Rascunho%20v0.2-6B7280?style=for-the-badge">
+  <img alt="CitizenTech" src="https://img.shields.io/badge/Desafio-CitizenTech-0B1F3A?style=for-the-badge">
+  <img alt="Projeto" src="https://img.shields.io/badge/Projeto-APOKET-0E6F78?style=for-the-badge">
+  <img alt="Participação" src="https://img.shields.io/badge/P%C3%B3dio-QUERO%20CONCORRER-269B60?style=for-the-badge">
 </p>
 
-# QUERO CONCORRER
+# APOKET
 
-> **Grupo:** (**A definir**: nome do grupo)
-> **Turma:** (**A definir**)
+## Inteligência territorial para aproximar oportunidades de quem mais precisa delas.
 
-> Este repositório reúne a proposta, as decisões, o código e a documentação do nosso grupo para o desafio CitizenTech do Global Solution FIAP 2026. O material está em construção. Os pontos ainda sem resposta estão marcados como **A definir** ou **TODO**.
+> **E se os dados pudessem ajudar um empreendedor a descobrir não apenas onde já existe comércio, mas onde um novo negócio também pode fazer diferença na vida das pessoas?**
 
-## Sumário
+O **APOKET** é uma plataforma gratuita de inteligência territorial que ajuda pequenos e médios empreendedores a explorar regiões para abrir estabelecimentos físicos. A solução combina dados populacionais, contexto socioeconômico, oferta comercial e informações territoriais para revelar características, oportunidades e pontos de atenção de cada região.
 
-1. [A competição](#1-a-competição)
-2. [O desafio](#2-o-desafio)
-3. [Nossa proposta](#3-nossa-proposta)
-4. [História e motivação](#4-história-e-motivação)
-5. [O problema](#5-o-problema)
-6. [Como o app funciona](#6-como-o-app-funciona)
-7. [Por que esta proposta é adequada ao desafio](#7-por-que-esta-proposta-é-adequada-ao-desafio)
-8. [Objetivos de Desenvolvimento Sustentável](#8-objetivos-de-desenvolvimento-sustentável)
-9. [Integração entre disciplinas](#9-integração-entre-disciplinas)
-10. [Tecnologias](#10-tecnologias)
-11. [Fontes de dados candidatas](#11-fontes-de-dados-candidatas)
-12. [Riscos e cuidados](#12-riscos-e-cuidados)
-13. [Testes e limitações](#13-testes-e-limitações)
-14. [Como executar](#14-como-executar)
-15. [Cronograma e próximos passos](#15-cronograma-e-próximos-passos)
-16. [Equipe e responsabilidades](#16-equipe-e-responsabilidades)
-17. [Mensagem para cada integrante](#17-mensagem-para-cada-integrante)
-18. [Entrega](#18-entrega)
-19. [Documentação complementar](#19-documentação-complementar)
-20. [Referências](#20-referências)
+A experiência é conduzida pela **Lupa**, uma assistente conversacional que transforma análises em explicações simples, personalizadas e transparentes. Em vez de entregar apenas um mapa cheio de números, o APOKET ajuda o usuário a entender o que aqueles números significam para a decisão que está tentando tomar.
+
+**Nosso propósito:** tornar informações territoriais mais acessíveis, apoiar decisões empreendedoras mais conscientes e contribuir para uma distribuição mais equilibrada de serviços e atividades econômicas nas cidades.
 
 ---
 
-## 1. A competição
+## A ideia em uma frase
 
-O Global Solution é uma competição acadêmica da FIAP aberta a estudantes das graduações presencial, online e semipresencial. Nesta edição, referente ao segundo semestre de 2026, o tema é **CitizenTech**. Os vencedores recebem brindes exclusivos FIAP, e a página oficial menciona Claro e CIX Brasil como parceiros.
+**O APOKET conecta quem deseja empreender aos lugares onde seu negócio pode encontrar contexto, necessidade e espaço para contribuir com a comunidade.**
 
-**Datas principais:**
+## 1. O problema: oportunidades e serviços não se distribuem igualmente
 
-| Data | Evento |
-| --- | --- |
-| 03/11, 19h30 | Live de orientações gerais |
-| 04/11, 19h | Abertura da entrega na plataforma e kickoff geral |
-| 17/11, 19h30 | Plantão de dúvidas gerais (não avalia projetos) |
-| **19/11** | **Prazo final da entrega** |
+Uma cidade pode oferecer realidades muito diferentes a poucos quilômetros de distância. Em algumas regiões, determinados estabelecimentos estão presentes em várias ruas; em outras, moradores podem precisar percorrer distâncias maiores para encontrar o mesmo tipo de serviço.
 
-Página oficial: [experience.fiap.com.br/global-solution-citizen-tech](https://experience.fiap.com.br/global-solution-citizen-tech)
+Ao mesmo tempo, pequenos empreendedores precisam tomar decisões importantes com informações limitadas. Escolher onde abrir um negócio costuma envolver pesquisa dispersa, observação local e ferramentas que nem sempre são simples ou acessíveis. Grandes empresas podem ter acesso a estudos especializados de localização; pequenos negócios nem sempre dispõem dos mesmos recursos.
 
-## 2. O desafio
+O resultado é um desafio com duas dimensões conectadas:
 
-CitizenTech designa tecnologias criadas a partir das necessidades reais das pessoas. A pergunta central do desafio é: **como os conhecimentos de inteligência artificial e das disciplinas cursadas podem solucionar um problema real e melhorar a vida das pessoas?**
+- **Para quem empreende:** entender a população, o comércio existente, a concorrência e as características de uma região exige reunir informações de muitas fontes.
+- **Para quem mora na região:** necessidades cotidianas podem não aparecer nos dados comerciais disponíveis, e a comunidade nem sempre encontra um canal simples para expressar o que sente falta.
 
-O produto exigido é uma **POC demonstrável**, seguindo o método: observar o cenário, entender quem é afetado, levantar dados, prototipar e validar, e mostrar o impacto. Cada projeto deve também identificar os ODS aos quais se conecta e explicar como contribui para as metas.
+O APOKET parte de uma pergunta: **como tornar a inteligência territorial mais acessível para que decisões comerciais considerem tanto o contexto econômico quanto as necessidades das pessoas?**
 
-Os detalhes estão em [docs/desafio.md](docs/desafio.md).
+> Uma quantidade pequena de estabelecimentos mapeados não prova, por si só, que um serviço está ausente. Por isso, o APOKET apresenta sinais, fontes e limitações, em vez de transformar dados incompletos em certezas.
 
-## 3. Nossa proposta
+## 2. Para quem estamos construindo
 
-**Nome:** (**A definir**)
-**Personagem:** (**A definir**)
+### Empreendedores: informação para decidir melhor
 
-Um **app com um personagem de IA** que conversa com o usuário e entrega diagnósticos e recomendações. O app atende dois usuários com a mesma base de informação:
+O público prioritário são pequenos e médios empreendedores que desejam abrir ou expandir negócios físicos, especialmente atividades que atendem clientes presencialmente.
 
-| Usuário | O que o app oferece |
-| --- | --- |
-| **Empreendedor** | Recomendação de onde abrir um negócio (academia, farmácia, mercado), com indicadores bons e ruins do local apresentados pelo personagem em formato de carta. |
-| **Morador** | Um canal para dizer o que sente falta na sua região. O personagem recebe o feedback e devolve um retorno. |
-| **Poder público e organizações locais** | Mapa de demanda real dos moradores, para priorizar incentivos, parcerias e ações. |
+O APOKET ajuda esse público a investigar perguntas como:
 
-**Pergunta que guia o projeto:** como decentralizar as regiões comerciais e democratizar serviços essenciais?
+- Quais regiões merecem uma análise mais cuidadosa para o tipo de negócio que desejo abrir?
+- Quantos estabelecimentos semelhantes estão mapeados na região?
+- Como a oferta comercial se compara à de outros distritos?
+- Qual é o contexto populacional e socioeconômico do território?
+- Quais fatores favorecem ou exigem atenção antes de escolher um local?
+- Como duas regiões se comparam quando considero o mesmo tipo de negócio?
 
-**Princípio central.** A recomendação combina a lacuna de oferta com a demanda potencial. Considerar apenas a primeira apontaria regiões sem viabilidade econômica. Considerar apenas a segunda reproduziria a concentração de investimentos em áreas nobres. O feedback dos moradores é o que traz a demanda real para a análise.
+O sistema não escolhe pelo empreendedor e não promete rentabilidade. Ele organiza evidências para que a decisão seja mais informada.
 
-## 4. História e motivação
+### Moradores: participação e descoberta local
 
-A ideia surgiu de uma observação cotidiana feita por integrantes do grupo. Um de nós mora na Mooca, em São Paulo, e tem três academias na rua de trás de casa e farmácias a poucos quarteirões. Em bairros da zona leste, como Teotônio Vilela, relatos indicam que pode haver apenas uma academia, a cerca de um quilômetro de distância. Esse relato é uma observação inicial e será verificado com dados.
+O morador é o segundo público da plataforma. Ele poderá procurar serviços em sua região e registrar necessidades locais, como um tipo de estabelecimento que gostaria de encontrar mais perto de casa.
 
-Essa diferença é vivida diariamente, mas raramente é medida e apresentada de forma comparável. Ainda precisamos confirmar se existem ferramentas semelhantes, como soluções de geomarketing, e definir o nosso diferencial.
+Esses relatos, quando coletados, serão armazenados com cuidado e apresentados de forma agregada. Assim, a experiência do morador pode contribuir para que necessidades que não aparecem nos cadastros comerciais sejam consideradas em análises futuras.
 
-A ideia evoluiu em duas etapas: de um mapa de desertos de serviços para uma plataforma que também orienta o empreendedor, e depois para um app com personagem de IA, após a live de orientações. O histórico das decisões está em [docs/decisoes.md](docs/decisoes.md).
+**A prioridade da POC é a jornada do empreendedor.** A experiência do morador será mais simples e limitada ao que a equipe conseguir implementar e testar dentro do escopo acadêmico.
 
-## 5. O problema
+## 3. A solução: dados que ganham contexto com a Lupa
 
-**Desigualdade territorial.** Observada por quatro sinais, que viram indicadores no painel:
+O APOKET reúne dados territoriais e comerciais, aplica análises para identificar padrões e apresenta os resultados em uma experiência visual e conversacional.
 
-1. **Monopólio regional.** Quando um único prestador atende uma grande população, há menos competição, o que pode afetar preço e qualidade.
-2. **Alta demanda, comprovada com feedbacks.** Moradores dizem o que falta e a demanda aparece no mapa.
-3. **Movimentação de locais.** Fluxo de pessoas e de estabelecimentos em cada área.
-4. **Aumento de emprego na região.** Novos empreendimentos podem gerar vagas próximas à moradia e reduzir deslocamentos para o trabalho.
+A plataforma não pretende substituir uma pesquisa de mercado completa, uma consultoria especializada ou a avaliação presencial de um imóvel. Seu papel é oferecer um primeiro diagnóstico territorial, comparável e explicável.
 
-**Falta de informação para empreender.** Pequenos empreendedores decidem a localização com poucos dados, o que favorece áreas que já são bem atendidas.
+### O papel da Lupa
 
-Essas hipóteses serão verificadas com dados e com conversas com pessoas afetadas.
+A **Lupa** é a assistente do APOKET e a personagem que acompanha o usuário durante a experiência. Seu conceito visual é uma lupa antropomórfica em estilo 3D, com olhos e boca, presença amigável e expressiva. Ela pode aparecer discretamente na interface e conversar por mensagens, sem competir com os dados, o mapa ou as decisões do usuário.
 
-## 6. Como o app funciona
+A personalidade combina proximidade e objetividade:
 
-### Fluxo do empreendedor: "onde abrir?"
+- Com o empreendedor, é consultiva, direta e analítica. Explica vantagens, riscos, concorrência e incertezas sem transformar a análise em promessa de lucro.
+- Com o morador, é acolhedora, simples e respeitosa. Ajuda a encontrar informações e a registrar necessidades sem infantilizar a conversa.
 
-1. Escolhe a região e o tipo de negócio.
-2. O sistema analisa cinco fatores: **movimentação na área, competitividade, valuation do local, valor do m² e riscos do local**.
-3. O personagem apresenta o resultado como indicadores **bons e ruins** do local, em formato de carta.
-4. Saída: **recomendação de empreendimento**, com o motivo de cada indicador.
+A Lupa não é o modelo de Machine Learning. Ela é a camada conversacional que interpreta a intenção do usuário, aciona consultas e ferramentas do APOKET e explica os resultados recebidos.
 
-### Fluxo do morador: "o que falta aqui?"
+**Regra central:** a Lupa só pode apresentar números e conclusões sustentados pelos dados e serviços consultados. Quando uma informação não estiver disponível, deve dizer isso claramente, sem inventar valores ou completar lacunas por conta própria.
 
-1. Informa o que sente falta na sua área.
-2. O personagem recebe o feedback e devolve um retorno.
-3. Os feedbacks se somam e alimentam a análise de demanda.
-4. Saída: **descentralização urbana**, com a demanda real visível no mapa.
+## 4. Como funciona: jornada do empreendedor
 
-### Conexão entre os dois lados
+A experiência começa com uma conversa, mas termina com algo concreto: uma comparação fundamentada e uma **Carta de Oportunidade** que reúne os principais elementos da análise.
 
-O feedback dos moradores vira o dado de **demanda** que o empreendedor vê. Com isso, a demanda não vem só de estatística, mas de pessoas reais.
+### 1. Conhecer o APOKET
 
-### O personagem
+O usuário chega à landing page, entende a proposta e escolhe conversar com a Lupa.
 
-O personagem é a "cara" da IA. Ele explica os resultados em linguagem simples, para o empreendedor e para o morador. Regra de ouro: **ele só fala com base nos números do banco, sem inventar dados**.
+### 2. Identificar o objetivo
 
-## 7. Por que esta proposta é adequada ao desafio
+A Lupa pergunta o que a pessoa deseja fazer e apresenta duas opções: **Empreender** ou **Sou morador**.
 
-| O que o desafio pede | Como a proposta responde |
-| --- | --- |
-| Começar pela vida real | O ponto de partida é uma situação observada no cotidiano, com hipóteses a validar junto aos afetados. |
-| Problema real com público definido | Moradores de territórios com menor oferta e pequenos empreendedores locais. |
-| Dados com origem e limitações | Dados públicos de população, estabelecimentos e deslocamento, com a qualidade medida e informada. |
-| Programa funcional com conteúdo das disciplinas | App com banco de dados, agrupamento, recomendação, IA e nuvem. |
-| Tabela, indicador ou gráfico | Painel de indicadores e mapa de demanda. |
-| Testes e limitações | Seção própria neste README e no PDF. |
-| Conexão com os ODS | ODS 10 e 11 como principais. |
-| Problema local com oportunidade em escala | O método independe do bairro e pode ser aplicado a qualquer município com dados abertos. |
+### 3. Entender o negócio e a região
 
-## 8. Objetivos de Desenvolvimento Sustentável
+No fluxo do empreendedor, a Lupa conduz perguntas iniciais para contextualizar a análise:
 
-<p>
-  <img alt="ODS 10" src="https://img.shields.io/badge/ODS%2010-Redu%C3%A7%C3%A3o%20das%20Desigualdades-DD1367?style=for-the-badge&labelColor=DD1367">
-  <img alt="ODS 11" src="https://img.shields.io/badge/ODS%2011-Cidades%20e%20Comunidades%20Sustent%C3%A1veis-FD9D24?style=for-the-badge&labelColor=FD9D24">
-  <img alt="ODS 9" src="https://img.shields.io/badge/ODS%209-Ind%C3%BAstria%2C%20Inova%C3%A7%C3%A3o%20e%20Infraestrutura-F36D25?style=for-the-badge&labelColor=F36D25">
-  <img alt="ODS 3" src="https://img.shields.io/badge/ODS%203-Sa%C3%BAde%20e%20Bem--Estar-4C9F38?style=for-the-badge&labelColor=4C9F38">
-</p>
+- Qual tipo de negócio você deseja abrir?
+- Você já tem uma região em mente?
 
-| ODS | Relevância | Como medimos o impacto (exemplos) |
-| --- | --- | --- |
-| **10. Redução das desigualdades** | Principal | Diferença de oferta por habitante entre territórios e distância média até o serviço mais próximo |
-| **11. Cidades e comunidades sustentáveis** | Principal | Feedbacks por região e percentual de moradores com serviço a distância aceitável |
-| **9. Indústria, inovação e infraestrutura** | Complementar | Recomendações geradas para pequenos empreendedores |
-| **3. Saúde e bem-estar** | Complementar | Farmácias e academias por mil habitantes |
+A região pode ser indicada pelo usuário ou deixada em aberto para explorar o município. Outras informações, como orçamento, poderão ser solicitadas quando forem necessárias e estiverem dentro do escopo implementado.
 
-O ODS 8 (trabalho decente) pode entrar como complementar, ligado ao sinal "aumento de emprego". As metas, justificativas e indicadores estão em [docs/ods.md](docs/ods.md).
+### 4. Explorar o mapa de São Paulo
 
-## 9. Integração entre disciplinas
+A plataforma apresenta um mapa interativo do município de São Paulo, destacando regiões candidatas conforme os critérios e resultados analíticos disponíveis para a categoria escolhida.
 
-A live informou que integrar o máximo de disciplinas pesa no pódio. Esta é a nossa integração:
+O mapa não deve comunicar que uma região é universalmente a melhor. Ele mostra quais territórios merecem investigação para aquele contexto específico.
 
-| Disciplina estudada | Onde aparece no projeto |
-| --- | --- |
-| SQL e MongoDB | Armazenar estabelecimentos, territórios, feedbacks e indicadores, com JOIN, agregação e subconsultas |
-| Pipeline de dados para IA | Transformar os dados brutos em dataset para análise |
-| Machine Learning não supervisionado | K-Means para agrupar territórios por perfil de acesso |
-| Sistemas de recomendação | Score de recomendação de local para o empreendedor |
-| Algoritmos genéticos (opcional) | Escolher onde abrir N novos pontos |
-| IA generativa e serviços cognitivos AWS | Personagem que explica resultados e responde ao morador |
-| AWS | Hospedagem do app e do banco |
-| Cibersegurança e Direito Digital (LGPD) | Dados agregados, proteção de credenciais e cuidado com os feedbacks |
-| Visualização interativa | Mapa de demanda e painel de indicadores |
+### 5. Entender uma região
 
-## 10. Tecnologias
+Ao selecionar um distrito, o usuário visualiza uma ficha com indicadores e cartões de oportunidade. A interface pode utilizar barras, escalas e estados visuais para facilitar a leitura, desde que cada indicador tenha definição e origem conhecidas.
 
-| Camada | Escolha | Situação |
-| --- | --- | --- |
-| Banco | SQL (Oracle) e/ou MongoDB | A definir |
-| Análise e modelagem | Python, pandas, scikit-learn (K-Means) | Provável |
-| Visualização e app | Streamlit com Folium ou Plotly | Provável |
-| Personagem | IA generativa e/ou serviços AWS (Translate, Polly) | A definir |
-| Nuvem | AWS | A definir |
-| Opcional | Algoritmo genético | Se sobrar tempo |
+A ficha deve destacar, quando disponíveis:
 
-As tecnologias priorizam o que foi visto nas fases 5 a 7, conforme a live. A justificativa está em [docs/decisoes.md](docs/decisoes.md).
+- População e características do território.
+- Estabelecimentos da categoria selecionada e contexto competitivo.
+- Oferta em relação à população e à referência municipal.
+- Informações socioeconômicas e vulnerabilidade, com seus respectivos denominadores e períodos.
+- Distâncias e acessibilidade, deixando explícito o método utilizado.
+- Limitações, dados ausentes e qualidade das fontes.
 
-## 11. Fontes de dados candidatas
+### 6. Receber a explicação da Lupa
 
-| Fonte | Uso previsto | Observação |
-| --- | --- | --- |
-| IBGE, Censo Demográfico 2022 | População por setor ou bairro | Confirmar formato e nível de detalhe |
-| OpenStreetMap | Pontos de interesse (academias, farmácias) e malha viária | Completude varia conforme o território |
-| Feedbacks de moradores | Demanda real | Formulário coletado pelo grupo. Se simulado, declarar |
-| Estimativas de valor do m² e de risco | Indicadores do empreendedor | Aproximações por bairro, declaradas como estimativas |
-| Receita Federal, cadastro de CNPJ | Estabelecimentos por atividade (CNAE) | Trabalho futuro, pois exige geocodificar os endereços |
+A Lupa explica por que a região apareceu na análise, quais fatores pesaram, quais pontos merecem atenção e o que ainda não é possível concluir.
 
-## 12. Riscos e cuidados
+A explicação deve estar vinculada aos indicadores retornados pelo sistema. A interface apresenta os dados; a Lupa oferece contexto e interpretação em linguagem natural.
 
-- **Estimativas de demanda e retorno.** Apresentadas em faixas, com premissas visíveis, nunca como valor único ou promessa de rendimento.
-- **Feedbacks simulados.** Se os feedbacks da POC forem simulados, isso será declarado no PDF e no vídeo.
-- **Qualidade dos dados.** Endereços e pontos de interesse podem conter erros. A qualidade será medida e informada.
-- **Valorização imobiliária.** Novos empreendimentos podem elevar custos locais. O projeto discute o efeito e propõe formas de mitigar.
-- **Privacidade.** Apenas dados públicos e agregados, em conformidade com a LGPD. Feedbacks sem identificação pessoal.
-- **O personagem inventando dados.** Ele só fala com base nos números do banco.
-- **Negócios já existentes.** Prestadores locais fazem parte do território e não são tratados apenas como concorrentes.
-- **Escopo.** A POC começa por uma região e uma ou duas categorias.
+### 7. Comparar regiões
 
-## 13. Testes e limitações
+O empreendedor pode escolher uma segunda região e comparar os dois territórios para a mesma categoria de negócio. A comparação deve manter os mesmos indicadores, métodos, períodos e critérios sempre que possível.
 
-> **TODO:** preencher durante o desenvolvimento. A GS proíbe apresentar como funcional o que a equipe não testou.
+### 8. Simular custos com premissas explícitas
 
-**Testes realizados**
+A experiência poderá incluir uma simulação de custos em que o usuário informa seus próprios valores, como aluguel estimado e despesas iniciais. O APOKET apresenta o resultado como **simulação**, deixando visíveis as premissas utilizadas.
 
-| Teste | Resultado | Evidência |
-| --- | --- | --- |
-| (A definir) | (A definir) | (A definir) |
+A POC não possui uma base validada de aluguel, faturamento ou rentabilidade. Portanto, não deve apresentar esses valores como fatos nem prever lucro.
 
-**O que o protótipo ainda não faz**
+### 9. Gerar a Carta de Oportunidade
 
-- (A definir)
+Ao final, o usuário poderá gerar um PDF que reúna a região analisada, os indicadores, os fatores favoráveis, os pontos de atenção, a comparação (quando realizada), as premissas de simulação e as fontes consultadas.
 
-## 14. Como executar
+A carta funciona como um resumo da investigação, não como garantia de sucesso comercial.
 
-> **TODO:** preencher com as instruções reais assim que houver código.
+## 5. A experiência do morador
 
-```bash
-# 1. Clonar o repositório
-# 2. Criar o ambiente e instalar as dependências
-# 3. Configurar as credenciais (nunca versionar chaves no repositório)
-# 4. Executar o app
+O fluxo do morador é intencionalmente mais enxuto na POC:
+
+1. O morador seleciona sua região.
+2. Pode procurar um serviço ou estabelecimento disponível nos dados consultados.
+3. A aplicação apresenta os resultados encontrados, respeitando a cobertura e a atualidade das fontes.
+4. Quando fizer sentido, a Lupa convida o morador a informar se sente falta de algum serviço na região.
+5. O morador pode enviar um feedback simples, sem necessidade de fornecer dados pessoais.
+6. Os registros poderão ser agregados por região e categoria para análises futuras.
+
+O feed comunitário, anúncios de estabelecimentos e divulgação de eventos foram retirados do escopo atual para concentrar o desenvolvimento na proposta principal.
+
+## 6. O que torna o APOKET diferente
+
+O diferencial não está em afirmar que um algoritmo consegue prever o sucesso de qualquer negócio. Está em aproximar informações que geralmente ficam dispersas e apresentá-las em uma experiência acessível, com contexto e transparência.
+
+**O APOKET combina quatro perspectivas:**
+
+1. **Território:** onde a região está, como se organiza e qual população reside nela.
+2. **Oferta:** quais estabelecimentos estão mapeados e como se distribuem por categoria.
+3. **Contexto social e econômico:** quais características socioeconômicas e sinais de vulnerabilidade ajudam a compreender o território.
+4. **Participação:** o que os moradores relatam que precisam ou gostariam de encontrar na região, quando houver feedbacks coletados.
+
+Essas perspectivas não devem ser reduzidas a uma única nota sem explicação. Necessidade social, potencial territorial e contexto competitivo são dimensões diferentes e devem permanecer identificáveis na recomendação.
+
+## 7. Inteligência por trás das recomendações
+
+A camada analítica do APOKET combina análise exploratória, engenharia de atributos, métodos de Machine Learning e regras de recomendação explicáveis.
+
+### Análise exploratória de dados
+
+A EDA investiga a distribuição dos estabelecimentos, a disponibilidade das fontes, as diferenças entre distritos, as características populacionais e socioeconômicas e as limitações dos dados. Ela ajuda a entender quais variáveis são úteis e quais conclusões não podem ser sustentadas.
+
+### Machine Learning
+
+A abordagem planejada inclui **clustering com K-Means** para identificar perfis de distritos com características semelhantes. O número de grupos e a qualidade dos agrupamentos devem ser avaliados com métricas apropriadas, como Silhouette Score, além de análise de estabilidade e interpretação dos grupos.
+
+Os agrupamentos são exploratórios: identificam semelhanças entre territórios, mas não comprovam demanda nem sucesso financeiro.
+
+### Recomendação explicável
+
+A recomendação deverá combinar dimensões distintas, como:
+
+- **Necessidade social:** indicadores relacionados às condições e necessidades do território.
+- **Potencial territorial:** população e características relevantes para a atividade escolhida.
+- **Contexto competitivo:** oferta mapeada e comparação com referências territoriais.
+
+Os critérios, pesos, cortes e limitações devem ser documentados. Os resultados precisam ser apresentados como apoio à investigação, e não como previsão de lucro.
+
+### Por que não prometemos prever rentabilidade
+
+Não há, no projeto, uma variável-alvo validada que informe faturamento, sobrevivência ou sucesso de novos negócios. Sem dados históricos adequados para treinar e validar esse tipo de previsão, seria incorreto afirmar que o APOKET prevê se um estabelecimento será lucrativo.
+
+O que a POC busca demonstrar é a capacidade de organizar sinais territoriais, encontrar padrões e apoiar uma decisão mais consciente.
+
+## 8. Fontes de dados e transparência
+
+O APOKET utiliza ou investiga fontes públicas e abertas, além de bases de pontos de interesse, respeitando o escopo, a licença e as limitações de cada conjunto.
+
+| Fonte | Uso no projeto | Cuidados de interpretação |
+|---|---|---|
+| **IBGE — Censo 2022 e malhas territoriais** | População, domicílios e geometrias de setores e distritos | Respeitar o ano de referência, a unidade geográfica e a definição de cada variável |
+| **Overture Maps** | Pontos de interesse, categorias e contexto de oferta comercial | Cobertura incompleta; confiança não comprova funcionamento atual; preservar proveniência e licença por registro |
+| **OpenStreetMap** | Fonte complementar para auditoria e comparação de cobertura | Mapeamento colaborativo desigual; contagens baixas não provam ausência de estabelecimentos |
+| **IPVS** | Contexto de vulnerabilidade social | A população classificada pelo índice pode diferir do total do Censo; usar o denominador correto |
+| **ObservaSampa** | Indicadores históricos de economia e emprego por distrito | As séries têm períodos de referência próprios e podem estar defasadas |
+| **Receita Federal — CNPJ** | Fonte complementar investigada para contexto cadastral | CNPJ ativo não comprova operação presencial; registros sem geocodificação validada não devem ser atribuídos a distritos |
+| **Feedbacks de moradores** | Sinais locais de necessidades relatadas, caso coletados | Identificar se são reais ou simulados; agregar resultados e evitar dados pessoais |
+
+As fontes não representam um censo perfeito de todos os estabelecimentos ou de toda a demanda da cidade. A interface e a Carta de Oportunidade devem mostrar as fontes e ressalvas relevantes para cada resultado.
+
+## 9. Arquitetura da solução
+
+O fluxo conceitual do APOKET é:
+
+```text
+FONTES DE DADOS
+IBGE · Overture · OpenStreetMap · IPVS · ObservaSampa · feedbacks
+        |
+        v
+ENGENHARIA DE DADOS
+Coleta · limpeza · padronização · integração espacial · qualidade
+        |
+        v
+BANCO E CAMADA ANALÍTICA
+PostgreSQL · PostGIS · indicadores · consultas territoriais
+        |
+        v
+EDA E MACHINE LEARNING
+Features · análise exploratória · clustering · score explicável
+        |
+        v
+CAMADA DE SERVIÇOS
+Ranking · ficha territorial · comparação · busca de estabelecimentos
+        |
+        +--------------------------+
+        |                          |
+        v                          v
+AGENTE LUPA                 APLICAÇÃO APOKET
+Interpretação e diálogo     Landing · mapa · cartões · formulários
+        |                          |
+        +-------------+------------+
+                      |
+                      v
+           EXPERIÊNCIA DO USUÁRIO
+       Recomendação · comparação · Carta de Oportunidade
 ```
 
-## 15. Cronograma e próximos passos
+A Lupa deverá consultar serviços estruturados e receber resultados prontos, com fontes, status dos dados e limitações. Ela não deve consultar ou interpretar tabelas brutas livremente para inventar indicadores.
 
-| Período | Entrega |
-| --- | --- |
-| 04 a 06/11 | Território e categorias definidos, dados coletados, personagem esboçado |
-| 07 a 11/11 | Banco pronto, indicadores calculados, telas básicas |
-| 12 a 15/11 | Personagem integrado, app funcionando de ponta a ponta |
-| 16 a 17/11 | Testes, limitações e vídeo gravado |
-| 18/11 | PDF final revisado e enviado (1 dia de folga) |
-| 19/11 | Prazo final. Atraso significa SUB GS |
+### Integração entre os módulos
 
-A plataforma costuma ficar instável perto do prazo. Enviar em 18/11 ou antes.
+- A engenharia de dados disponibiliza bases tratadas e indicadores rastreáveis.
+- A camada analítica prepara atributos e executa os modelos.
+- A camada de serviços disponibiliza operações para ranking, ficha, comparação e busca de concorrentes.
+- A Lupa interpreta a intenção do usuário, consulta essas operações e explica os resultados.
+- A aplicação apresenta mapa, indicadores, cartões e ações do usuário.
+- A Carta de Oportunidade reúne o resultado e as evidências apresentadas.
 
-**Próximos passos**
+## 10. Impacto esperado e conexão com os ODS
 
-- [ ] Definir o nome do projeto e do personagem
-- [ ] Escolher o território e as categorias de serviço
-- [ ] Verificar a viabilidade e a qualidade dos dados (OpenStreetMap, Censo 2022)
-- [ ] Pesquisar ferramentas semelhantes e definir o diferencial
-- [ ] Definir como estimar demanda e como comunicar a incerteza
-- [ ] Cada integrante conversar com ao menos uma pessoa afetada
-- [ ] Confirmar com as tutoras no Teams os critérios de avaliação
-- [ ] Confirmar o acesso da conta `fiap-tutoria` ao repositório
-- [ ] Gravar o vídeo (até 5 minutos, YouTube "Não listado")
+O APOKET se conecta aos Objetivos de Desenvolvimento Sustentável da ONU porque busca aproximar informação, empreendedorismo e necessidades territoriais.
 
-## 16. Equipe e responsabilidades
+### ODS 10 — Redução das desigualdades
 
-| # | Integrante | RM | Papel | Disciplinas principais |
-| --- | --- | --- | --- | --- |
-| 1 | Renan | (TODO) | Dados e Banco | SQL, NoSQL, pipeline de dados |
-| 2 | JV | (TODO) | Análise e Machine Learning | ML não supervisionado, recomendação, algoritmos genéticos |
-| 3 | Kevin | (TODO) | Personagem de IA | IA generativa, serviços cognitivos AWS, agentes |
-| 4 | Talles | (TODO) | App e Interface | Visualização interativa, Python |
-| 5 | Thiese | (TODO) | Nuvem, Segurança, Testes e Entrega | AWS, cibersegurança, direito digital |
+**Contribuição pretendida:** tornar informações sobre oferta comercial e características territoriais mais acessíveis e apoiar a identificação de diferenças entre regiões.
 
-**Dependência principal:** Renan destrava JV e Talles. Nos primeiros dias, ele entrega um CSV pequeno de teste para os outros começarem em paralelo.
+**Como acompanhar:** diferenças de oferta por habitante entre distritos, distâncias até estabelecimentos mapeados e distribuição territorial das oportunidades analisadas.
 
-**Tarefas de todos:** gravar no vídeo a explicação da própria parte, conversar com um morador ou empreendedor e fazer revisão cruzada do PDF.
+### ODS 11 — Cidades e comunidades sustentáveis
 
-## 17. Mensagem para cada integrante
+**Contribuição pretendida:** apoiar uma leitura mais inclusiva do território e dar visibilidade a necessidades locais que podem orientar decisões de empreendedores e, futuramente, de organizações e gestores.
 
-Cada mensagem diz o que você é responsável por fazer, o que pesquisar primeiro e o que entregar primeiro. Se algo não fizer sentido ou travar, avise o grupo cedo.
+**Como acompanhar:** número de regiões e categorias analisadas, feedbacks agregados por região (se coletados) e mudanças observáveis na oferta e na acessibilidade ao longo do tempo, caso existam dados comparáveis.
 
-### 1. Renan: Dados e Banco
+### ODS 8 — Trabalho decente e crescimento econômico
 
-Você é a base do projeto. Sem dados no banco, o JV e o Talles ficam parados, então o ritmo dos primeiros dias depende de você.
+**Contribuição pretendida:** apoiar pequenos empreendedores com informações que ajudem a investigar oportunidades e considerar a atividade econômica local.
 
-**Pesquise primeiro:**
+**Como acompanhar:** número de pequenos empreendedores que utilizam as análises, recomendações exploradas e, em uma implementação futura, negócios e empregos acompanhados com dados verificáveis.
 
-- O OpenStreetMap tem academias e farmácias suficientes na Mooca e em Teotônio Vilela? A completude é parecida entre as duas regiões?
-- O Censo 2022 está disponível por setor censitário ou bairro, e em que formato?
-- Como modelar o banco (MER) para estabelecimentos, territórios, feedbacks e indicadores? O que fica em SQL e o que fica em MongoDB?
-- Onde achar dados de valor do m² e de risco por bairro, mesmo que aproximados?
+### ODS 3 — Saúde e bem-estar (complementar, quando aplicável)
 
-**Primeira entrega:** um CSV pequeno de teste, em até dois dias. Depois, o banco modelado e as consultas com JOIN, agregação e subconsultas.
+Categorias como farmácias e espaços de atividade física permitem discutir o acesso territorial a serviços relacionados à saúde e ao bem-estar. Essa conexão deve ser utilizada apenas quando a categoria e os indicadores apresentados sustentarem a relação.
 
-**No PDF:** origem e tratamento dos dados, e a qualidade de cada fonte.
+**Importante:** a POC demonstra potencial de contribuição. Ela não deve afirmar que já reduziu desigualdades, criou empregos ou melhorou o acesso sem evidências observadas desses resultados.
 
-### 2. JV: Análise e Machine Learning
+## 11. Privacidade, segurança e responsabilidade
 
-Você transforma os dados em decisão. É o que dá a parte "inteligente" e comprovável da recomendação.
+- Utilizar dados agregados sempre que possível.
+- Não solicitar dados pessoais desnecessários nos formulários de feedback.
+- Não enviar relatos pessoais ou sensíveis para serviços externos de IA sem avaliação de privacidade, termos e base legal.
+- Proteger credenciais em variáveis de ambiente; nunca versionar chaves ou tokens.
+- Registrar a origem, a referência temporal e as limitações das fontes.
+- Identificar dados simulados, hipóteses e estimativas de forma visível.
+- Não apresentar dados ausentes como zero.
+- Não tratar vulnerabilidade social como sinônimo de baixa viabilidade comercial.
+- Não apresentar score, cluster ou recomendação como garantia de retorno financeiro.
 
-**Pesquise primeiro:**
+## 12. Escopo da prova de conceito
 
-- Como medir "monopólio regional" com os dados disponíveis (por exemplo, habitantes por estabelecimento)?
-- Como combinar os cinco fatores do empreendedor em um score, e como pesar cada um?
-- Quantos grupos usar no K-Means e como justificar essa escolha?
-- Como apresentar incerteza em faixas, sem prometer retorno?
-- Opcional: como um algoritmo genético escolheria onde abrir N pontos?
+O Global Solution exige uma prova de conceito demonstrável. O APOKET concentra sua POC na jornada do empreendedor e na conexão entre dados, análise e explicação conversacional.
 
-**Primeira entrega:** uma função em Python que recebe um território e devolve os indicadores. Depois, o K-Means e o score.
+| Componente | Objetivo da POC | Situação a confirmar na demonstração final |
+|---|---|---|
+| Dados territoriais e comerciais | Organizar fontes e produzir indicadores por território | Demonstrar as bases e os resultados efetivamente carregados e testados |
+| EDA e Machine Learning | Identificar padrões territoriais e apoiar a segmentação | Mostrar os experimentos, métricas e interpretações realmente executados |
+| Recomendação | Ordenar regiões com critérios claros e explicáveis | Demonstrar o score, os fatores e as limitações |
+| Lupa | Interpretar a solicitação e explicar resultados consultados | Demonstrar consultas reais e respostas fundamentadas |
+| Mapa e ficha | Explorar e comparar regiões | Demonstrar apenas as telas e dados funcionais |
+| Simulação de custos | Permitir cenários com valores informados pelo usuário | Identificar toda saída como simulação e expor as premissas |
+| Carta de Oportunidade | Gerar um resumo da análise | Demonstrar geração e conteúdo do PDF, caso implementado |
+| Fluxo do morador | Buscar serviços e registrar necessidades | Apresentar somente o que estiver implementado e testado |
 
-**No PDF:** pelo menos uma tabela e um gráfico com o resultado.
+O status de cada componente deve ser atualizado antes da gravação do vídeo. **Planejado não significa implementado; implementado não significa testado.**
 
-### 3. Kevin: Personagem de IA
+### Evidências técnicas já registradas pela equipe
 
-Você cuida da alma do projeto e do maior diferencial. É o personagem que o grupo vai mostrar no vídeo.
+Os registros de desenvolvimento disponíveis apontam os seguintes resultados. Eles devem ser reconfirmados na versão integrada que será usada na demonstração:
 
-**Pesquise primeiro:**
+- **Pipeline v0 de dados:** geração de arquivos de setores, distritos e estabelecimentos para o município de São Paulo; a amostra versionada contém 817 setores e 410 registros de estabelecimentos, enquanto as exportações completas abrangem 27.301 setores, 96 distritos e 13.704 registros de estabelecimentos.
+- **Testes da v0:** a equipe registrou 29 testes aprovados, cobrindo regras do pipeline, regressão com dados reais e integração básica com PostgreSQL/PostGIS.
+- **ETL v1 do JV:** o relatório de fechamento registra a carga de dados territoriais, socioeconômicos e comerciais no PostgreSQL/PostGIS, além de funções e visões analíticas. A reprodução dessas cargas e a compatibilidade com a versão integrada devem ser confirmadas antes de apresentá-las como parte funcional da demonstração.
+- **EDA e Machine Learning:** a preparação de dados e os diagnósticos de cobertura estão documentados; os experimentos de EDA e os modelos devem ser apresentados conforme seu estado efetivamente executado e avaliado. Não afirmar que um modelo está concluído apenas porque o dataset está preparado.
 
-- Qual IA usar (generativa via API ou serviços AWS) e qual o custo e o limite de uso?
-- Como instruir o personagem para falar **apenas** com base nos números recebidos, sem inventar dados?
-- Como ele responde ao morador que envia um feedback?
-- Como adaptar o estilo de cartas com indicadores bons e ruins para o nosso contexto?
-- Opcional: voz com Polly e tradução com Translate.
+O vídeo e o PDF devem utilizar evidências da mesma versão do repositório. Caso algum número ou módulo não possa ser reproduzido durante a validação final, ele deve ser descrito como resultado anterior, experimento ou trabalho em andamento, conforme o caso.
 
-**Primeira entrega:** a ficha do personagem (nome, personalidade, tom de voz) e um prompt que transforma uma lista de indicadores em uma fala. Depois, a arte do personagem e das cartas.
+## 13. Tecnologias e conhecimentos aplicados
 
-**No PDF:** como o personagem foi construído e como evitamos que ele invente dados.
+A solução integra conhecimentos de engenharia de software, dados, inteligência artificial e desenvolvimento de aplicações:
 
-### 4. Talles: App e Interface
+| Área | Aplicação no APOKET |
+|---|---|
+| Python e tratamento de dados | Coleta, limpeza, transformação e análise das fontes |
+| SQL e PostgreSQL | Modelagem, armazenamento e consultas |
+| PostGIS e dados geoespaciais | Operações espaciais, associação de estabelecimentos e análise territorial |
+| Análise exploratória | Distribuições, comparação de fontes, qualidade e interpretação dos indicadores |
+| Machine Learning | Agrupamento de territórios e apoio à recomendação |
+| IA generativa e agentes | Lupa, interpretação da intenção e explicação de resultados |
+| Visualização de dados | Mapa, cartões, indicadores e comparação de regiões |
+| Cibersegurança e privacidade | Proteção de credenciais, minimização de dados e cuidados com feedbacks |
+| Nuvem e integração | Arquitetura e disponibilização dos componentes, conforme implementação demonstrada |
 
-Você é o que o usuário vê. Se o app estiver bonito e funcionando, o vídeo se explica sozinho.
+As escolhas finais de bibliotecas, serviços de IA e infraestrutura devem refletir o código efetivamente utilizado na versão entregue.
 
-**Pesquise primeiro:**
+## 14. Equipe e colaboração
 
-- Como fazer um mapa com Folium ou Plotly dentro do Streamlit?
-- Como desenhar a carta do personagem com indicadores bons e ruins?
-- Como montar o formulário do morador e gravar no banco?
-- Quais telas vão aparecer no vídeo de 5 minutos?
+| Integrante | Responsabilidade principal |
+|---|---|
+| **Renan** | Engenharia de dados, banco, arquitetura de dados, integração das fontes e camada de serviços |
+| **JV** | Análise exploratória, preparação complementar de atributos e Machine Learning |
+| **Kevin** | Agente conversacional Lupa, comportamento, prompts e integração da IA |
+| **Talles** | Aplicação, experiência do usuário, mapas, cartões e visualização |
+| **Thiese** | Infraestrutura, segurança, testes integrados, documentação final e coordenação da entrega e do vídeo |
 
-**Primeira entrega:** um protótipo de tela com dados falsos, para o grupo aprovar o formato. Depois, a integração com o banco, a análise e o personagem.
+A solução é construída de forma colaborativa. Cada módulo precisa entregar dados, interfaces e critérios de aceite que permitam a integração com os demais. O objetivo não é somar cinco trabalhos isolados, mas demonstrar uma experiência única.
 
-**No PDF:** imagens das telas e o registro do funcionamento.
+## 15. Roteiro sugerido para o vídeo demonstrativo — até 5 minutos
 
-### 5. Thiese: Nuvem, Segurança, Testes e Entrega
+> O vídeo deve começar com o nome do grupo e a frase **“QUERO CONCORRER”**, conforme a orientação da FIAP. Substituir os trechos entre colchetes antes da gravação. Mostrar somente funcionalidades que tenham sido testadas pela equipe.
 
-Você garante que o projeto funciona de verdade e que a entrega chega completa. É o papel que mais protege a nota do grupo.
+| Tempo | Conteúdo | O que mostrar |
+|---|---|---|
+| **0:00–0:20** | Abertura e gancho | Nome do grupo, “QUERO CONCORRER” e logo APOKET. Abrir com a pergunta: “E se um novo negócio pudesse encontrar oportunidades em lugares onde ele também faz falta?” |
+| **0:20–0:55** | Problema e pessoas beneficiadas | Contrastar a concentração de estabelecimentos em algumas regiões com a dificuldade de pequenos empreendedores em reunir informações para escolher onde abrir. Apresentar empreendedores como público prioritário e moradores como beneficiários da dimensão cidadã. |
+| **0:55–1:25** | Apresentação da solução | Mostrar a landing page e apresentar a Lupa: uma assistente que transforma dados territoriais em explicações acessíveis. Explicar que o APOKET apoia a decisão, não promete lucro. |
+| **1:25–2:00** | Dados e inteligência | Mostrar rapidamente as fontes, o mapa de São Paulo e um resultado real da EDA/ML. Explicar como engenharia de dados, análise e Machine Learning se conectam. |
+| **2:00–3:35** | Demonstração do empreendedor | Percorrer a jornada: escolher negócio e região, visualizar as regiões candidatas, abrir uma ficha, entender indicadores, pedir uma explicação à Lupa e comparar duas regiões. Mostrar simulação ou Carta de Oportunidade apenas se estiverem funcionais. |
+| **3:35–4:05** | Dimensão do morador | Demonstrar a busca de serviço e/ou o formulário de necessidade local, se implementados. Explicar como os feedbacks podem contribuir para análises agregadas, sem expor dados pessoais. |
+| **4:05–4:35** | Impacto e responsabilidade | Relacionar a proposta aos ODS 10, 11 e 8, com ODS 3 complementar quando aplicável. Mencionar indicadores de impacto que poderão ser acompanhados e reconhecer as limitações dos dados. |
+| **4:35–5:00** | Integração e encerramento | Mostrar a integração entre dados, Machine Learning, Lupa e aplicação. Encerrar com a ideia: “O APOKET não escolhe pelo empreendedor. Ele ajuda a enxergar melhor o território e as possibilidades que existem nele.” |
 
-**Pesquise primeiro:**
+### Texto-base para a narração
 
-- Qual é a arquitetura mínima na AWS que dá para demonstrar dentro do que temos de acesso?
-- Como tratar a LGPD nos feedbacks (dados agregados, sem identificação pessoal)?
-- Qual é a estrutura exata do PDF exigida pela live?
-- O convite à conta **`fiap-tutoria`** está enviado e funcionando? Sem acesso, o trabalho fica sem nota.
+**Abertura**
 
-**Primeira entrega:** o esqueleto do PDF e a confirmação do acesso da `fiap-tutoria`. Depois, a seção de testes e limitações e a coordenação do vídeo.
+“Somos o grupo [NOME DO GRUPO] e queremos concorrer. Imagine querer abrir um pequeno negócio, mas não saber qual região realmente merece sua atenção. Agora imagine que, ao mesmo tempo, existam bairros onde moradores sentem falta de serviços que já estão concentrados em outras partes da cidade. Foi a partir dessa conexão que nasceu o APOKET.”
 
-**No PDF:** evidências dos testes, limitações, ODS e links do vídeo e do repositório.
+**Problema**
 
-### Para todos
+“Pequenos empreendedores muitas vezes precisam reunir informações de população, comércio, concorrência e contexto social em diferentes lugares. Sem uma visão integrada, a escolha de localização pode depender de dados incompletos ou de tentativa e erro. E as necessidades de quem mora no território nem sempre aparecem nos cadastros comerciais.”
 
-- Converse com pelo menos uma pessoa afetada (morador ou empreendedor) e registre a conversa. Isso é o passo 2 do método e vira evidência.
-- Prepare 40 a 60 segundos para explicar a sua parte no vídeo.
-- Escreva o código do seu papel com comentários claros. O PDF exige códigos explicados, e código em print é proibido.
-- Faça commits pequenos e frequentes. O repositório congela após o prazo.
+**Solução**
 
-## 18. Entrega
+“O APOKET conecta essas informações em uma plataforma de inteligência territorial. O usuário conversa com a Lupa, informa o tipo de negócio que deseja abrir e a região que tem em mente. A plataforma apresenta territórios para investigar, explica os indicadores e permite comparar alternativas.”
 
-A entrega oficial é um único PDF, enviado na plataforma por um integrante com o RM de todos.
+**Inteligência**
 
-**Checklist final:**
+“Por trás da experiência, integramos dados geográficos, demográficos, socioeconômicos e comerciais. A análise exploratória ajuda a entender a qualidade e a distribuição das informações; o Machine Learning identifica perfis territoriais; e uma camada de recomendação organiza os fatores para que cada resultado possa ser explicado.”
 
-- [ ] Nome completo de todos e a turma na 1ª página
-- [ ] Introdução, Desenvolvimento, Resultados e Conclusões
-- [ ] Problema, público, objetivo, funcionamento e justificativa das tecnologias
-- [ ] Dados (origem e tratamento), códigos explicados e evidências dos testes
-- [ ] Imagens, gráficos, tabelas ou diagramas do protótipo
-- [ ] ODS e como medir o impacto
-- [ ] Link do vídeo (YouTube "Não listado", com "QUERO CONCORRER" no início)
-- [ ] Link do repositório privado, compartilhado com `fiap-tutoria`
-- [ ] Sem código em print, sem .zip, sem vídeo público
-- [ ] Nada apresentado como funcional sem ter sido testado
+**Responsabilidade e impacto**
 
-## 19. Documentação complementar
+“O APOKET não promete rentabilidade nem substitui uma pesquisa de mercado. Ele deixa claros os dados disponíveis, as premissas e as limitações. Nosso objetivo é tornar a inteligência territorial mais acessível e contribuir para decisões que considerem tanto a atividade econômica quanto as necessidades das comunidades.”
 
-| Documento | Conteúdo |
-| --- | --- |
-| [docs/desafio.md](docs/desafio.md) | Resumo do enunciado e da live, requisitos, regras e agenda |
-| [docs/ods.md](docs/ods.md) | ODS escolhidos, metas, indicadores e justificativas |
-| [docs/decisoes.md](docs/decisoes.md) | Alternativas avaliadas, decisões e tarefas de cada integrante |
+**Encerramento**
 
-## 20. Referências
+“Porque uma cidade melhor não depende apenas de criar novos negócios, mas também de compreender onde eles podem fazer sentido. APOKET: oportunidades com contexto, dados com propósito.”
 
-Indicadas na página oficial do desafio:
+**Orientação para o Thiese:** este texto é uma base narrativa. Ajustar as falas ao que estiver realmente implementado, distribuir os trechos entre os integrantes e reservar tempo suficiente para a demonstração prática. A integração entre disciplinas e a execução real devem aparecer no vídeo, não apenas ser mencionadas.
 
-- UN-Habitat. [Diretrizes internacionais para cidades inteligentes centradas nas pessoas](https://unhabitat.org/sites/default/files/2025/03/international_guidelines_on_people_centred_smart_cities_tc_6.3.2025_1.pdf)
-- FAO. [Recursos sobre agricultura digital](https://www.fao.org/e-agriculture/resources)
-- PNUD. [Estratégia de transformação digital inclusiva](https://www.undp.org/digital/Digital-Strategy)
-- ONU. [Objetivo de Desenvolvimento Sustentável 11](https://sdgs.un.org/goals/goal11)
+### Distribuição sugerida das falas
+
+| Integrante | Trecho sugerido | Evidência que deve aparecer |
+|---|---|---|
+| **Thiese** | Abertura, contexto da competição e encerramento | Identidade do grupo, problema e conclusão da proposta |
+| **Renan** | Engenharia de dados e confiabilidade das fontes | Pipeline, organização dos dados, banco e validações realmente executadas |
+| **JV** | EDA e Machine Learning | Análise exploratória, features, agrupamentos, métricas e interpretação dos resultados disponíveis |
+| **Kevin** | Lupa e IA generativa | Conversa com a assistente, chamada às ferramentas e exemplo de resposta fundamentada |
+| **Talles** | Experiência e interface | Landing page, mapa, ficha territorial, comparação e demais telas funcionais |
+
+A divisão é uma sugestão para garantir que todos apareçam e expliquem sua contribuição. O Thiese deve ajustar os tempos de acordo com a duração real de cada demonstração. Não é necessário que cada integrante tenha o mesmo tempo de fala, mas todos devem estar representados na integração do projeto.
+
+## 16. Como executar
+
+As instruções de instalação e execução devem refletir a versão integrada e testada do repositório. Preencher esta seção com os comandos definitivos após a consolidação dos módulos de dados, aplicação e Lupa.
+
+```bash
+# Instruções definitivas de instalação e execução serão adicionadas
+# após a validação da versão integrada da POC.
+```
+
+Não publicar credenciais, tokens ou arquivos brutos protegidos. Consultar a documentação técnica em `docs/` para informações sobre dados, fontes e pipeline.
+
+## 17. Entrega da Global Solution
+
+A entrega da FIAP deve incluir:
+
+- Um único PDF com identificação dos integrantes e da turma na primeira página.
+- Introdução, desenvolvimento, resultados obtidos ou esperados e conclusões.
+- Descrição do problema, público beneficiado, objetivo, funcionamento e tecnologias utilizadas.
+- Origem e tratamento dos dados, explicação dos principais códigos e evidências dos testes.
+- Imagens, gráficos, tabelas, diagramas ou registros da aplicação.
+- ODS relacionados e formas de medir a contribuição esperada.
+- Link do vídeo demonstrativo de até cinco minutos, publicado no YouTube como **Não listado**.
+- Link do repositório GitHub privado, compartilhado com a conta `fiap-tutoria`.
+
+**Checklist antes do envio:**
+
+- [ ] Inserir nome completo, RM e turma de todos os integrantes.
+- [ ] Confirmar o nome do grupo.
+- [ ] Atualizar este README para refletir somente funcionalidades realmente implementadas e testadas.
+- [ ] Explicar a integração entre disciplinas no documento e no vídeo.
+- [ ] Confirmar atribuições das fontes e limitações dos dados.
+- [ ] Incluir evidências de testes e resultados.
+- [ ] Incluir o link do vídeo não listado no PDF.
+- [ ] Confirmar que o repositório privado foi compartilhado com `fiap-tutoria`.
+- [ ] Não incluir arquivos `.zip` como substitutos da documentação nem capturas de tela de código.
+- [ ] Não realizar alterações no repositório após o prazo final.
+
+**Prazo informado no enunciado:** 19/11/2026.
+
+## 18. Referências
+
+- [Global Solution FIAP 2026.2 — CitizenTech](https://experience.fiap.com.br/global-solution-citizen-tech)
+- [IBGE — Censo Demográfico 2022](https://censo2022.ibge.gov.br/)
+- [OpenStreetMap — Copyright e licença](https://www.openstreetmap.org/copyright)
+- [Overture Maps — documentação de Places](https://docs.overturemaps.org/guides/places/)
+- [ONU — ODS 8: Trabalho decente e crescimento econômico](https://sdgs.un.org/goals/goal8)
+- [ONU — ODS 10: Redução das desigualdades](https://sdgs.un.org/goals/goal10)
+- [ONU — ODS 11: Cidades e comunidades sustentáveis](https://sdgs.un.org/goals/goal11)
+- [ONU — ODS 3: Saúde e bem-estar](https://sdgs.un.org/goals/goal3)
 
 ---
 
-<sub>Documento em construção. Última atualização: 3 de novembro de 2026.</sub>
+<p align="center">
+  <strong>APOKET — Oportunidades com contexto. Dados com propósito.</strong>
+</p>
+
+<p align="center">
+  <sub>FIAP Global Solution 2026.2 · CitizenTech · Documento de apresentação do projeto</sub>
+</p>
