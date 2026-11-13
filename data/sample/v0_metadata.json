@@ -1,0 +1,83 @@
+{
+  "contract_version": "v0",
+  "generated_at_utc": "2026-11-13T00:04:35+00:00",
+  "municipality_code": "3550308",
+  "demo_district_codes": [
+    "355030837",
+    "355030853",
+    "355030880"
+  ],
+  "confidence_cuts_overture": {
+    "ov50": 0.5,
+    "ov75": 0.75,
+    "ov90": 0.9
+  },
+  "inputs": {
+    "ibge_malha_sp": {
+      "file": "data/raw/ibge/SP_setores_CD2022.gpkg",
+      "sha256": "07affc966f82292d6f9a359adccc49e69ed55d2075936ef6d1e9c346b29a04bc"
+    },
+    "ibge_agregados_basico": {
+      "file": "data/raw/ibge/Agregados_por_setores_basico_BR_20260520.zip",
+      "sha256": "ec04624286233d699ebe69c7b9625744a1cfdfc8352126f30245bdef5e9bdc63"
+    },
+    "osm_overpass": {
+      "file": "data/raw/osm/overpass_pharmacy_gym_sp.json",
+      "sha256": "ec02650fe9f4c79cdeb37c14b08f236abda267961b0c5168abb362350b0128b7"
+    },
+    "overture_places": {
+      "file": "data/raw/overture/places_pharmacy_gym_sp_2026-10-21.0.parquet",
+      "sha256": "53282ff65b79bb656ce869d05c4242f6a644f503e2cfc91175c1a76b526c39fb"
+    }
+  },
+  "osm": {
+    "osm_base": "2026-11-12T23:38:45Z",
+    "elements": 2056,
+    "elements_with_both_tags": 1,
+    "elements_skipped": 0
+  },
+  "overture": {
+    "release": "2026-10-21.0",
+    "schema": "v2.0.0",
+    "rows_in_file": 11648,
+    "rows_kept": 11648
+  },
+  "geometry_fixes": [
+    {
+      "sector_code": "355030842000772",
+      "reason": "Ring Self-intersection[-46.711765 -23.437085]",
+      "type_before": "Polygon",
+      "type_after": "Polygon",
+      "area_ratio_after_before": 0.9999999999999997
+    },
+    {
+      "sector_code": "355030857000168",
+      "reason": "Ring Self-intersection[-46.4510596499999 -23.5752044]",
+      "type_before": "Polygon",
+      "type_after": "Polygon",
+      "area_ratio_after_before": 1.0000000000000004
+    },
+    {
+      "sector_code": "355030858000491",
+      "reason": "Ring Self-intersection[-46.6624605 -23.7113639]",
+      "type_before": "Polygon",
+      "type_after": "Polygon",
+      "area_ratio_after_before": 1.0
+    }
+  ],
+  "rows": {
+    "setores_full": 27301,
+    "setores_sample": 817,
+    "distritos": 96,
+    "estabelecimentos_full": 13704,
+    "estabelecimentos_sample": 410
+  },
+  "limitations": [
+    "Estabelecimentos nao deduplicados",
+    "Overture sem operating_status; 93% dos registros de uma unica origem (Meta)",
+    "OSM com cobertura desigual (sub-registro provavel em Itaquera)",
+    "Distancia em linha reta, nao de caminhada",
+    "Prédios do OSM representados pelo centro da caixa envolvente",
+    "Ponto sobre a fronteira de dois setores nao e atribuido a nenhum (predicate within)"
+  ]
+}
