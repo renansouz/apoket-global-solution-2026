@@ -33,6 +33,92 @@ def _markdown(df, columns):
     return "\n".join(out)
 
 
+def construir_rankings(cobertura_fontes):
+    """Ranking explicito por fonte + painel multifonte exploratorio.
+
+    Rankings representam VOLUME/DISPONIBILIDADE, nunca acuracia dos dados,
+    volume de demanda ou potencial financeiro de um comercio.
+    """
+    df = cobertura_fontes.copy()
+    if len(df) != 96 or df["cd_dist"].nunique() != 96:
+        raise ValueError("Ranking exige os 96 distritos sem duplicidade")
+
+    medidas = {
+        "pos_ibge": "setores_ibge",
+        "pos_ipvs_populacao": "pessoas_classificadas_ipvs",
+        "pos_observasampa": "indicadores_observasampa",
+        "pos_overture_pontos": "pontos_overture",
+        "pos_overture_categorias": "categorias_basicas",
+    }
+    for nome_posicao, coluna in medidas.items():
+        # Empates recebem a mesma colocacao (ranking competitivo).
+        df[nome_posicao] = (
+            df[coluna].rank(method="min", ascending=False).astype("int64")
+        )
+
+    # Ranking multifonte: os tres criterios possuem unidades distintas.
+    # Usar percentis impede que a quantidade absoluta de POIs engula os
+    # indicadores do ObservaSampa. Os pesos sao iguais (1/3 por fonte).
+    # IPVS e renda nao entram: a cobertura basica dessas fontes e 96/96,
+    # com seis grupos IPVS para todos os distritos, sem discriminacao.
+    percentis = [
+        df[coluna].rank(method="average", ascending=True, pct=True)
+        for coluna in (
+            "setores_ibge", "indicadores_observasampa", "categorias_basicas"
+        )
+    ]
+    df["indice_descritivo_multifonte"] = (
+        sum(percentis) / len(percentis) * 100.0
+    ).round(2)
+    df["pos_multifonte"] = df["indice_descritivo_multifonte"].rank(
+        method="min", ascending=False
+    ).astype("int64")
+    return df
+
+
+def comparar_distritos(rankings, nome_a="Itaquera", nome_b="São Miguel"):
+    """Compara disponibilidade das fontes, sem transformar volume em qualidade."""
+    nomes = [nome_a, nome_b]
+    subset = rankings.loc[rankings["distrito"].isin(nomes)]
+    if len(subset) != 2 or subset["distrito"].nunique() != 2:
+        raise ValueError(f"Distritos da comparação ausentes: {nomes}")
+    a = subset.loc[subset["distrito"] == nome_a].iloc[0]
+    b = subset.loc[subset["distrito"] == nome_b].iloc[0]
+
+    descritores = [
+        ("IBGE", "Setores censitários", "setores_ibge", 0),
+        ("IBGE", "Renda distrital disponível (0/1)", "possui_renda", 0),
+        ("IPVS", "Grupos de vulnerabilidade", "grupos_ipvs", 0),
+        ("IPVS", "Pessoas classificadas (não mede completude)", "pessoas_classificadas_ipvs", 0),
+        ("ObservaSampa", "Indicadores distintos", "indicadores_observasampa", 0),
+        ("ObservaSampa", "Períodos distintos", "periodos_observasampa", 0),
+        ("ObservaSampa", "Observações históricas", "registros_observasampa", 0),
+        ("Overture", "Pontos consolidados", "pontos_overture", 0),
+        ("Overture", "Categorias básicas distintas", "categorias_basicas", 0),
+        ("Overture", "Pontos com confiança >= 0,7 (%)", "pct_overture_confianca_alta", 1),
+        ("Multifonte (exploratório)", "Índice de volume/variedade (0-100)", "indice_descritivo_multifonte", 2),
+        ("Multifonte (exploratório)", "Posição entre 96 distritos", "pos_multifonte", 0),
+    ]
+    linhas = []
+    for fonte, metrica, coluna, decimais in descritores:
+        x, y = a[coluna], b[coluna]
+        if pd.isna(x) or pd.isna(y):
+            destaque = "Indisponível"
+        elif x == y:
+            destaque = "Empate"
+        elif coluna == "pos_multifonte":
+            destaque = nome_a if x < y else nome_b
+        else:
+            destaque = nome_a if x > y else nome_b
+        linhas.append({
+            "fonte": fonte, "metrica": metrica,
+            "Itaquera": _fmt(x, decimais),
+            "São Miguel": _fmt(y, decimais),
+            "maior_medida": destaque,
+        })
+    return pd.DataFrame(linhas)
+
+
 def gerar_relatorio(consultar, auditoria, distritos, ofertas, observasampa, anos, arquivos, manifesto, cobertura_fontes, ROOT):
     """Somente leitura PostgreSQL. Executar APOS todas as validacoes do fechamento."""
     ROOT = Path(ROOT)
@@ -119,6 +205,35 @@ def gerar_relatorio(consultar, auditoria, distritos, ofertas, observasampa, anos
     # EDA 0: cobertura territorial e qualidade observavel, sem confundir
     # densidade comercial com completude ou acuracia da fonte.
     cf = cobertura_fontes.copy()
+    rank = construir_rankings(cf)
+
+    ranking_ibge = rank.sort_values(
+        ["setores_ibge", "pct_setores_com_populacao", "distrito"],
+        ascending=[False, False, True], na_position="last"
+    ).head(15)
+    ranking_ipvs = rank.sort_values(
+        ["pessoas_classificadas_ipvs", "distrito"],
+        ascending=[False, True]
+    ).head(15)
+    ranking_observasampa = rank.sort_values(
+        ["indicadores_observasampa", "registros_observasampa",
+         "periodos_observasampa", "distrito"],
+        ascending=[False, False, False, True]
+    ).head(15)
+    ranking_overture = rank.sort_values(
+        ["pontos_overture", "categorias_basicas", "distrito"],
+        ascending=[False, False, True]
+    ).head(15)
+    ranking_diversidade_overture = rank.sort_values(
+        ["categorias_basicas", "categorias_especificas", "distrito"],
+        ascending=[False, False, True]
+    ).head(15)
+    ranking_multifonte = rank.sort_values(
+        ["indice_descritivo_multifonte", "distrito"],
+        ascending=[False, True]
+    ).head(20)
+    comparacao_itaquera_sao_miguel = comparar_distritos(rank)
+
     ranking_cobertura = cf.sort_values(
         ["indicadores_observasampa", "periodos_observasampa",
          "pct_overture_confianca_alta", "distrito"],
@@ -326,7 +441,104 @@ A **Receita Federal não entra na contagem por distrito**, porque seus {_fmt(aud
 | `pct_overture_categoria_preenchida` | POIs com categoria básica não vazia / POIs × 100 | Completude da categoria |
 | `pct_overture_confianca_alta` | POIs com confiança ≥ 0,7 / POIs × 100 | Parcela com confiança elevada na fonte |
 
-**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet` e `cobertura_fontes_distritos.csv` (96 linhas; CSV separado por ponto e vírgula). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet`, `cobertura_fontes_distritos.csv`, `rankings_fontes_distritos.parquet` e `rankings_fontes_distritos.csv` (96 linhas cada). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+
+### 7.6 Ranking explícito por fonte — onde há mais registros e variedade de informações
+
+Os rankings a seguir incluem a **colocação real (1º, 2º, ...)** e são calculados de novo a cada execução. A palavra **mais** indica o critério descrito, não uma avaliação absoluta de qualidade dos dados.
+
+#### 7.6.1 IBGE — distritos com maior número de setores censitários (Top 15)
+
+Mais setores = maior quantidade de recortes territoriais disponíveis. Um distrito maior ou mais populoso pode naturalmente ter mais setores, sem significar dados melhores.
+
+{_markdown(ranking_ibge, [
+    ('pos_ibge','Posição',0),
+    ('distrito','Distrito',None),
+    ('setores_ibge','Setores IBGE',0),
+    ('pct_setores_com_populacao','Setores com população (%)',1),
+    ('pct_setores_com_domicilios','Setores com domicílios (%)',1),
+])}
+
+#### 7.6.2 IPVS — regiões com mais pessoas representadas (Top 15)
+
+**Os 96 distritos possuem os seis grupos do IPVS. Logo, há empate em cobertura de grupos.** A tabela abaixo classifica o número de pessoas representadas pelo índice, que é uma medida de tamanho populacional da base, e não quantidade de indicadores ou qualidade.
+
+{_markdown(ranking_ipvs, [
+    ('pos_ipvs_populacao','Posição por pessoas',0),
+    ('distrito','Distrito',None),
+    ('grupos_ipvs','Grupos IPVS',0),
+    ('pessoas_classificadas_ipvs','Pessoas classificadas',0),
+])}
+
+#### 7.6.3 ObservaSampa — mais indicadores distintos disponíveis (Top 15)
+
+Primeiro considera quantidade de códigos de indicadores distintos. Empates são apresentados por número de registros históricos, sem afirmar que todas as séries são completas.
+
+{_markdown(ranking_observasampa, [
+    ('pos_observasampa','Posição por indicadores',0),
+    ('distrito','Distrito',None),
+    ('indicadores_observasampa','Indicadores',0),
+    ('periodos_observasampa','Períodos',0),
+    ('registros_observasampa','Registros históricos',0),
+    ('pct_observasampa_valores_preenchidos','Valores preenchidos (%)',1),
+])}
+
+#### 7.6.4 Overture — mais pontos comerciais mapeados (Top 15)
+
+Ordenação por quantidade absoluta de POIs. A quantidade depende tanto da atividade comercial quanto da intensidade de mapeamento; não é medida isolada de completude.
+
+{_markdown(ranking_overture, [
+    ('pos_overture_pontos','Posição',0),
+    ('distrito','Distrito',None),
+    ('pontos_overture','POIs consolidados',0),
+    ('categorias_basicas','Categorias básicas',0),
+    ('pct_overture_confianca_alta','Confiança ≥ 0,7 (%)',1),
+])}
+
+#### 7.6.5 Overture — mais categorias comerciais distintas (Top 15)
+
+Um distrito pode possuir relativamente poucos POIs, mas abranger muitas categorias diferentes. Por isso, diversidade e volume aparecem em rankings separados.
+
+{_markdown(ranking_diversidade_overture, [
+    ('pos_overture_categorias','Posição',0),
+    ('distrito','Distrito',None),
+    ('categorias_basicas','Categorias básicas',0),
+    ('categorias_especificas','Taxonomias distintas',0),
+    ('pontos_overture','POIs consolidados',0),
+])}
+
+### 7.7 Ranking multifonte exploratório — maior volume/variedade relativa (Top 20)
+
+Para permitir uma visão comparativa **sem somar coisas incompatíveis**, cada distrito recebe um percentil dentro dos 96 distritos para três dimensões: (1) número de setores IBGE, (2) indicadores ObservaSampa distintos e (3) categorias básicas Overture distintas. O índice é a **média simples dos três percentis × 100**, com peso igual entre essas fontes. O IPVS e a renda são descritos separadamente porque cobrem todos os distritos, não oferecendo variação útil de presença. A composição e os pesos são escolhas exploratórias, não um índice estatisticamente validado.
+
+**Não usar como ranking de qualidade dos dados, demanda, desenvolvimento ou viabilidade de abrir um negócio.** Para avaliar qualidade serão necessárias métricas adicionais de atualidade, precisão, valores faltantes por variável e viés territorial.
+
+{_markdown(ranking_multifonte, [
+    ('pos_multifonte','Posição',0),
+    ('distrito','Distrito',None),
+    ('setores_ibge','Setores IBGE',0),
+    ('indicadores_observasampa','Indicadores Obs.',0),
+    ('categorias_basicas','Categorias Overture',0),
+    ('indice_descritivo_multifonte','Índice descritivo (0-100)',2),
+])}
+
+Os rankings completos dos **96 distritos**, com todas as posições e medidas, são exportados em `rankings_fontes_distritos.parquet` e `rankings_fontes_distritos.csv`.
+
+### 7.8 Comparação direta: Itaquera × São Miguel — qual possui mais informações?
+
+A comparação abaixo responde à pergunta **distrito contra distrito**, incluindo IBGE, IPVS, ObservaSampa e Overture, sem Receita Federal. Em cada linha, «maior medida» significa **maior valor daquela métrica**, não necessariamente mais qualidade ou cobertura estatística.
+
+{_markdown(comparacao_itaquera_sao_miguel, [
+    ('fonte','Fonte',None),
+    ('metrica','Medida',None),
+    ('Itaquera','Itaquera',None),
+    ('São Miguel','São Miguel',None),
+    ('maior_medida','Maior medida',None),
+])}
+
+**Como interpretar o resultado combinado:** o índice multifonte é uma síntese **exploratória** dos percentis de três medidas comparáveis por ranking: setores IBGE, indicadores distintos ObservaSampa e categorias básicas Overture, cada fonte com peso 1/3. A renda e os seis grupos IPVS estão presentes nos 96 distritos e, portanto, empatam em disponibilidade básica; adicionar esses campos ao índice não mudaria a ordem. O ranking não mede quantos tipos distintos de informação existem no conteúdo integral de cada arquivo.
+
+**Exemplo de cautela:** um distrito maior pode ter mais setores IBGE e mais pontos comerciais sem ter cobertura superior. Uma porcentagem maior de pontos com confiança ≥ 0,7 também não comprova ausência de estabelecimentos não mapeados. Para uma escolha de modelo ML, compare as variáveis efetivamente disponíveis, sua atualidade e os valores faltantes, além desse inventário.
 
 ## 8. Comparações reproduzidas das migrações
 
@@ -386,6 +598,8 @@ Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e
 | `data/exports/etl_v1/observasampa_economia_historico.parquet` | Séries econômicas | {_fmt(len(observasampa))} |
 | `data/exports/etl_v1/cobertura_fontes_distritos.parquet` | Cobertura e qualidade observável por distrito | {_fmt(len(cobertura_fontes))} |
 | `data/exports/etl_v1/cobertura_fontes_distritos.csv` | Mesma cobertura, em CSV para inspeção | {_fmt(len(cobertura_fontes))} |
+| `data/exports/etl_v1/rankings_fontes_distritos.parquet` | Rankings IBGE, IPVS, ObservaSampa e Overture + índice exploratório | {_fmt(len(cobertura_fontes))} |
+| `data/exports/etl_v1/rankings_fontes_distritos.csv` | Mesmos rankings em CSV para compartilhar | {_fmt(len(cobertura_fontes))} |
 | `data/exports/etl_v1/manifesto.json` | Linhas, hashes SHA-256 e anos das séries | 1 |
 
 **Como reproduzir**, a partir da raiz do repositório:
@@ -707,6 +921,23 @@ def executar():
 
     print("[4/6] Auditando cobertura territorial das fontes...", flush=True)
     cobertura_fontes = extrair_cobertura_fontes()
+    rankings_fontes = construir_rankings(cobertura_fontes)
+    comparacao_direta = comparar_distritos(rankings_fontes)
+    print("  [COMPARACAO] Itaquera x Sao Miguel (fontes sem Receita):", flush=True)
+    for _, linha in comparacao_direta.iterrows():
+        if linha["metrica"] in (
+            "Setores censitários", "Grupos de vulnerabilidade",
+            "Indicadores distintos", "Observações históricas",
+            "Pontos consolidados", "Categorias básicas distintas",
+            "Índice de volume/variedade (0-100)",
+            "Posição entre 96 distritos",
+        ):
+            print(
+                f"    {linha['fonte']} | {linha['metrica']}: "
+                f"Itaquera={linha['Itaquera']}; "
+                f"Sao Miguel={linha['São Miguel']}; "
+                f"destaque={linha['maior_medida']}", flush=True
+            )
     print(
         "  [OK] 96 distritos, "
         f"{_fmt(int(cobertura_fontes['setores_ibge'].sum()))} setores IBGE, "
@@ -722,6 +953,7 @@ def executar():
         "oferta_categorias.parquet": ofertas,
         "observasampa_economia_historico.parquet": observasampa,
         "cobertura_fontes_distritos.parquet": cobertura_fontes,
+        "rankings_fontes_distritos.parquet": rankings_fontes,
     }
     manifesto = {
         "projeto": "Apoket", "versao": "etl_v1",
@@ -748,6 +980,20 @@ def executar():
         "sha256": hash_arquivo(arquivo_csv),
     }
     print(f"  [OK] {arquivo_csv.name}: 96 linhas", flush=True)
+
+    ranking_csv = SAIDA / "rankings_fontes_distritos.csv"
+    rankings_fontes.sort_values(
+        ["pos_multifonte", "distrito"]
+    ).to_csv(
+        ranking_csv, sep=";", decimal=",", index=False,
+        encoding="utf-8-sig"
+    )
+    manifesto["arquivos"][ranking_csv.name] = {
+        "linhas": len(rankings_fontes),
+        "colunas": len(rankings_fontes.columns),
+        "sha256": hash_arquivo(ranking_csv),
+    }
+    print(f"  [OK] {ranking_csv.name}: 96 linhas", flush=True)
 
     (SAIDA / "manifesto.json").write_text(
         json.dumps(manifesto, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1,6 +1,6 @@
 # Apoket — Relatório técnico de fechamento do ETL (v1)
 
-**Gerado automaticamente:** 13/11/2026 20:25 UTC  
+**Gerado automaticamente:** 13/11/2026 20:35 UTC  
 **Recorte geográfico:** município de São Paulo (96 distritos)  
 **Objetivo:** integrar registros territoriais, demográficos, socioeconômicos e comerciais em bases confiáveis para análises exploratórias, ML e a plataforma Apoket.
 
@@ -182,7 +182,175 @@ A **Receita Federal não entra na contagem por distrito**, porque seus 2.760.370
 | `pct_overture_categoria_preenchida` | POIs com categoria básica não vazia / POIs × 100 | Completude da categoria |
 | `pct_overture_confianca_alta` | POIs com confiança ≥ 0,7 / POIs × 100 | Parcela com confiança elevada na fonte |
 
-**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet` e `cobertura_fontes_distritos.csv` (96 linhas; CSV separado por ponto e vírgula). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+**Arquivos adicionais para o EDA:** `data/exports/etl_v1/cobertura_fontes_distritos.parquet`, `cobertura_fontes_distritos.csv`, `rankings_fontes_distritos.parquet` e `rankings_fontes_distritos.csv` (96 linhas cada). A análise de seleção de variáveis e os experimentos de ML deverão comparar conjuntos de fontes com regras explícitas, sem usar POIs como gabarito de sucesso comercial.
+
+### 7.6 Ranking explícito por fonte — onde há mais registros e variedade de informações
+
+Os rankings a seguir incluem a **colocação real (1º, 2º, ...)** e são calculados de novo a cada execução. A palavra **mais** indica o critério descrito, não uma avaliação absoluta de qualidade dos dados.
+
+#### 7.6.1 IBGE — distritos com maior número de setores censitários (Top 15)
+
+Mais setores = maior quantidade de recortes territoriais disponíveis. Um distrito maior ou mais populoso pode naturalmente ter mais setores, sem significar dados melhores.
+
+| Posição | Distrito | Setores IBGE | Setores com população (%) | Setores com domicílios (%) |
+| --- | --- | --- | --- | --- |
+| 1 | Grajaú | 1.107 | 100,0 | 100,0 |
+| 2 | Jardim Ângela | 745 | 100,0 | 100,0 |
+| 3 | Sacomã | 603 | 100,0 | 100,0 |
+| 4 | Jabaquara | 578 | 100,0 | 100,0 |
+| 5 | Jaraguá | 565 | 100,0 | 100,0 |
+| 6 | Vila Mariana | 561 | 100,0 | 100,0 |
+| 7 | Jardim São Luís | 558 | 100,0 | 100,0 |
+| 8 | Capão Redondo | 549 | 100,0 | 100,0 |
+| 9 | Cidade Ademar | 543 | 100,0 | 100,0 |
+| 10 | Campo Limpo | 522 | 100,0 | 100,0 |
+| 11 | Brasilândia | 521 | 100,0 | 100,0 |
+| 12 | Pirituba | 487 | 100,0 | 100,0 |
+| 13 | Sapopemba | 478 | 100,0 | 100,0 |
+| 14 | Parelheiros | 455 | 100,0 | 100,0 |
+| 15 | Saúde | 452 | 100,0 | 100,0 |
+
+#### 7.6.2 IPVS — regiões com mais pessoas representadas (Top 15)
+
+**Os 96 distritos possuem os seis grupos do IPVS. Logo, há empate em cobertura de grupos.** A tabela abaixo classifica o número de pessoas representadas pelo índice, que é uma medida de tamanho populacional da base, e não quantidade de indicadores ou qualidade.
+
+| Posição por pessoas | Distrito | Grupos IPVS | Pessoas classificadas |
+| --- | --- | --- | --- |
+| 1 | Grajaú | 6 | 377.998 |
+| 2 | Jardim Ângela | 6 | 308.244 |
+| 3 | Capão Redondo | 6 | 269.104 |
+| 4 | Sapopemba | 6 | 266.116 |
+| 5 | Sacomã | 6 | 260.566 |
+| 6 | Jardim São Luís | 6 | 257.091 |
+| 7 | Cidade Ademar | 6 | 248.255 |
+| 8 | Brasilândia | 6 | 242.301 |
+| 9 | Campo Limpo | 6 | 234.293 |
+| 10 | Jabaquara | 6 | 212.788 |
+| 11 | Itaquera | 6 | 210.249 |
+| 12 | Jaraguá | 6 | 208.774 |
+| 13 | Itaim Paulista | 6 | 204.222 |
+| 14 | Tremembé | 6 | 194.354 |
+| 15 | Cidade Tiradentes | 6 | 191.888 |
+
+#### 7.6.3 ObservaSampa — mais indicadores distintos disponíveis (Top 15)
+
+Primeiro considera quantidade de códigos de indicadores distintos. Empates são apresentados por número de registros históricos, sem afirmar que todas as séries são completas.
+
+| Posição por indicadores | Distrito | Indicadores | Períodos | Registros históricos | Valores preenchidos (%) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Cidade Tiradentes | 104 | 30 | 3.148 | 100,0 |
+| 1 | Jaraguá | 104 | 30 | 3.148 | 100,0 |
+| 1 | Pirituba | 104 | 30 | 3.134 | 100,0 |
+| 1 | Santana | 104 | 30 | 3.128 | 100,0 |
+| 1 | São Miguel | 104 | 30 | 3.124 | 100,0 |
+| 1 | Sapopemba | 104 | 30 | 3.122 | 100,0 |
+| 1 | Liberdade | 104 | 30 | 3.106 | 100,0 |
+| 8 | Santo Amaro | 103 | 30 | 3.123 | 100,0 |
+| 9 | Brasilândia | 101 | 30 | 3.107 | 100,0 |
+| 9 | Cachoeirinha | 101 | 30 | 3.107 | 100,0 |
+| 9 | Campo Belo | 101 | 30 | 3.107 | 100,0 |
+| 9 | Campo Grande | 101 | 30 | 3.107 | 100,0 |
+| 9 | Campo Limpo | 101 | 30 | 3.107 | 100,0 |
+| 9 | Capão Redondo | 101 | 30 | 3.107 | 100,0 |
+| 9 | Carrão | 101 | 30 | 3.107 | 100,0 |
+
+#### 7.6.4 Overture — mais pontos comerciais mapeados (Top 15)
+
+Ordenação por quantidade absoluta de POIs. A quantidade depende tanto da atividade comercial quanto da intensidade de mapeamento; não é medida isolada de completude.
+
+| Posição | Distrito | POIs consolidados | Categorias básicas | Confiança ≥ 0,7 (%) |
+| --- | --- | --- | --- | --- |
+| 1 | Itaim Bibi | 20.705 | 198 | 42,7 |
+| 2 | Jardim Paulista | 16.176 | 200 | 39,7 |
+| 3 | Pinheiros | 14.685 | 208 | 43,8 |
+| 4 | Vila Mariana | 14.437 | 195 | 43,6 |
+| 5 | Tatuapé | 12.886 | 186 | 45,6 |
+| 6 | Moema | 11.996 | 198 | 46,5 |
+| 7 | Santo Amaro | 11.658 | 192 | 48,4 |
+| 8 | República | 11.011 | 181 | 39,5 |
+| 9 | Bela Vista | 10.754 | 191 | 36,9 |
+| 10 | Santana | 10.416 | 190 | 47,0 |
+| 11 | Consolação | 8.719 | 188 | 41,4 |
+| 12 | Saúde | 8.545 | 193 | 46,6 |
+| 13 | Sé | 8.261 | 177 | 34,4 |
+| 14 | Lapa | 7.393 | 182 | 49,0 |
+| 15 | Ipiranga | 7.151 | 174 | 47,3 |
+
+#### 7.6.5 Overture — mais categorias comerciais distintas (Top 15)
+
+Um distrito pode possuir relativamente poucos POIs, mas abranger muitas categorias diferentes. Por isso, diversidade e volume aparecem em rankings separados.
+
+| Posição | Distrito | Categorias básicas | Taxonomias distintas | POIs consolidados |
+| --- | --- | --- | --- | --- |
+| 1 | Pinheiros | 208 | 732 | 14.685 |
+| 2 | Jardim Paulista | 200 | 710 | 16.176 |
+| 3 | Itaim Bibi | 198 | 742 | 20.705 |
+| 3 | Moema | 198 | 679 | 11.996 |
+| 5 | Vila Mariana | 195 | 680 | 14.437 |
+| 6 | Saúde | 193 | 629 | 8.545 |
+| 7 | Santo Amaro | 192 | 669 | 11.658 |
+| 8 | Bela Vista | 191 | 626 | 10.754 |
+| 9 | Santana | 190 | 630 | 10.416 |
+| 10 | Consolação | 188 | 615 | 8.719 |
+| 11 | Tatuapé | 186 | 642 | 12.886 |
+| 11 | Campo Belo | 186 | 570 | 6.009 |
+| 13 | Perdizes | 185 | 598 | 6.949 |
+| 14 | Barra Funda | 183 | 515 | 5.015 |
+| 15 | Lapa | 182 | 604 | 7.393 |
+
+### 7.7 Ranking multifonte exploratório — maior volume/variedade relativa (Top 20)
+
+Para permitir uma visão comparativa **sem somar coisas incompatíveis**, cada distrito recebe um percentil dentro dos 96 distritos para três dimensões: (1) número de setores IBGE, (2) indicadores ObservaSampa distintos e (3) categorias básicas Overture distintas. O índice é a **média simples dos três percentis × 100**, com peso igual entre essas fontes. O IPVS e a renda são descritos separadamente porque cobrem todos os distritos, não oferecendo variação útil de presença. A composição e os pesos são escolhas exploratórias, não um índice estatisticamente validado.
+
+**Não usar como ranking de qualidade dos dados, demanda, desenvolvimento ou viabilidade de abrir um negócio.** Para avaliar qualidade serão necessárias métricas adicionais de atualidade, precisão, valores faltantes por variável e viés territorial.
+
+| Posição | Distrito | Setores IBGE | Indicadores Obs. | Categorias Overture | Índice descritivo (0-100) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Santana | 297 | 104 | 190 | 85,42 |
+| 2 | Pirituba | 487 | 104 | 167 | 83,85 |
+| 3 | Jabaquara | 578 | 101 | 182 | 80,03 |
+| 4 | Jaraguá | 565 | 104 | 157 | 78,99 |
+| 5 | Santo Amaro | 242 | 103 | 192 | 78,12 |
+| 6 | Itaim Bibi | 373 | 101 | 198 | 77,60 |
+| 7 | Grajaú | 1.107 | 101 | 169 | 76,04 |
+| 8 | Sacomã | 603 | 101 | 171 | 75,87 |
+| 9 | Cidade Dutra | 381 | 101 | 174 | 71,88 |
+| 10 | Sapopemba | 478 | 104 | 150 | 71,53 |
+| 11 | Cidade Ademar | 543 | 101 | 165 | 71,01 |
+| 12 | Jardim São Luís | 558 | 101 | 164 | 70,83 |
+| 13 | Vila Mariana | 561 | 100 | 195 | 69,62 |
+| 14 | Liberdade | 195 | 104 | 176 | 68,40 |
+| 15 | Vila Andrade | 378 | 101 | 168 | 68,23 |
+| 16 | Capão Redondo | 549 | 101 | 162 | 68,06 |
+| 17 | Vila Sônia | 318 | 101 | 171 | 67,88 |
+| 18 | Tatuapé | 259 | 101 | 186 | 67,19 |
+| 19 | Ipiranga | 294 | 101 | 174 | 66,84 |
+| 20 | Saúde | 452 | 100 | 193 | 66,15 |
+
+Os rankings completos dos **96 distritos**, com todas as posições e medidas, são exportados em `rankings_fontes_distritos.parquet` e `rankings_fontes_distritos.csv`.
+
+### 7.8 Comparação direta: Itaquera × São Miguel — qual possui mais informações?
+
+A comparação abaixo responde à pergunta **distrito contra distrito**, incluindo IBGE, IPVS, ObservaSampa e Overture, sem Receita Federal. Em cada linha, «maior medida» significa **maior valor daquela métrica**, não necessariamente mais qualidade ou cobertura estatística.
+
+| Fonte | Medida | Itaquera | São Miguel | Maior medida |
+| --- | --- | --- | --- | --- |
+| IBGE | Setores censitários | 381 | 166 | Itaquera |
+| IBGE | Renda distrital disponível (0/1) | 1 | 1 | Empate |
+| IPVS | Grupos de vulnerabilidade | 6 | 6 | Empate |
+| IPVS | Pessoas classificadas (não mede completude) | 210.249 | 80.509 | Itaquera |
+| ObservaSampa | Indicadores distintos | 101 | 104 | São Miguel |
+| ObservaSampa | Períodos distintos | 30 | 30 | Empate |
+| ObservaSampa | Observações históricas | 3.107 | 3.124 | São Miguel |
+| Overture | Pontos consolidados | 5.998 | 3.627 | Itaquera |
+| Overture | Categorias básicas distintas | 161 | 158 | Itaquera |
+| Overture | Pontos com confiança >= 0,7 (%) | 44,3 | 47,1 | São Miguel |
+| Multifonte (exploratório) | Índice de volume/variedade (0-100) | 63,19 | 55,90 | Itaquera |
+| Multifonte (exploratório) | Posição entre 96 distritos | 27 | 40 | Itaquera |
+
+**Como interpretar o resultado combinado:** o índice multifonte é uma síntese **exploratória** dos percentis de três medidas comparáveis por ranking: setores IBGE, indicadores distintos ObservaSampa e categorias básicas Overture, cada fonte com peso 1/3. A renda e os seis grupos IPVS estão presentes nos 96 distritos e, portanto, empatam em disponibilidade básica; adicionar esses campos ao índice não mudaria a ordem. O ranking não mede quantos tipos distintos de informação existem no conteúdo integral de cada arquivo.
+
+**Exemplo de cautela:** um distrito maior pode ter mais setores IBGE e mais pontos comerciais sem ter cobertura superior. Uma porcentagem maior de pontos com confiança ≥ 0,7 também não comprova ausência de estabelecimentos não mapeados. Para uma escolha de modelo ML, compare as variáveis efetivamente disponíveis, sua atualidade e os valores faltantes, além desse inventário.
 
 ## 8. Comparações reproduzidas das migrações
 
@@ -302,6 +470,8 @@ Foram selecionadas **quatro séries de contagem**, com 16 períodos por série e
 | `data/exports/etl_v1/observasampa_economia_historico.parquet` | Séries econômicas | 6.144 |
 | `data/exports/etl_v1/cobertura_fontes_distritos.parquet` | Cobertura e qualidade observável por distrito | 96 |
 | `data/exports/etl_v1/cobertura_fontes_distritos.csv` | Mesma cobertura, em CSV para inspeção | 96 |
+| `data/exports/etl_v1/rankings_fontes_distritos.parquet` | Rankings IBGE, IPVS, ObservaSampa e Overture + índice exploratório | 96 |
+| `data/exports/etl_v1/rankings_fontes_distritos.csv` | Mesmos rankings em CSV para compartilhar | 96 |
 | `data/exports/etl_v1/manifesto.json` | Linhas, hashes SHA-256 e anos das séries | 1 |
 
 **Como reproduzir**, a partir da raiz do repositório:
