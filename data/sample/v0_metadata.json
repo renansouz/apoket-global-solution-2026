@@ -1,6 +1,6 @@
 {
   "contract_version": "v0",
-  "generated_at_utc": "2026-11-13T00:04:35+00:00",
+  "generated_at_utc": "2026-11-13T12:21:40+00:00",
   "municipality_code": "3550308",
   "demo_district_codes": [
     "355030837",
@@ -40,7 +40,13 @@
     "release": "2026-10-21.0",
     "schema": "v2.0.0",
     "rows_in_file": 11648,
-    "rows_kept": 11648
+    "rows_kept": 11648,
+    "providers": {
+      "meta": 10853,
+      "Microsoft": 370,
+      "Foursquare": 365,
+      "AllThePlaces": 60
+    }
   },
   "geometry_fixes": [
     {
@@ -78,6 +84,6 @@
     "OSM com cobertura desigual (sub-registro provavel em Itaquera)",
     "Distancia em linha reta, nao de caminhada",
     "Prédios do OSM representados pelo centro da caixa envolvente",
-    "Ponto sobre a fronteira de dois setores nao e atribuido a nenhum (predicate within)"
+    "Ponto exatamente sobre a fronteira entre setores: atribuido a um deles ou a nenhum, conforme arredondamento numerico (predicate within); nunca duplicado"
   ]
 }

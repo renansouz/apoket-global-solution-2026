@@ -119,26 +119,44 @@ def load_osm():
             lat, lon = center["lat"], center["lon"]
         rows.append({"source": "osm", "source_id": f"{e['type']}/{e['id']}",
                      "category": "pharmacy" if ph else "gym", "name": t.get("name"),
-                     "lon": lon, "lat": lat, "confidence": np.nan})
+                     "lon": lon, "lat": lat, "confidence": np.nan,
+                     "provider": "OpenStreetMap", "license": "ODbL-1.0"})
     meta = {"osm_base": d["osm3s"]["timestamp_osm_base"], "elements": len(d["elements"]),
             "elements_with_both_tags": both, "elements_skipped": skipped}
     return pd.DataFrame(rows), meta
 
 
+def _provider_license(sources):
+    """Provedor de dados do registro: a entrada de `sources` SEM `property` (descreve o
+    registro inteiro). A outra entrada ('/properties/confidence', dataset 'Overture')
+    descreve só a confiança e não é um provedor de dados. Escolhe pelo conteúdo, não pela posição."""
+    for s in sources:
+        if not s.get("property"):
+            return s.get("dataset"), s.get("license")
+    return None, None
+
+
 def load_overture():
     df = pd.read_parquet(INPUTS["overture_places"],
                          columns=["id", "name", "taxonomy_primary", "basic_category",
-                                  "confidence", "lon", "lat"])
+                                  "confidence", "lon", "lat", "sources"])
+    pl = df["sources"].map(_provider_license)
+    provider = pl.map(lambda x: x[0])
+    licence = pl.map(lambda x: x[1])
+    _require(bool(provider.notna().all() and licence.notna().all()),
+             "registro do Overture sem entrada de provedor em sources")
     is_ph = df["basic_category"] == "pharmacy_and_drug_store"
     is_gy = df["taxonomy_primary"] == "gym"
     keep = is_ph | is_gy
     out = pd.DataFrame({
         "source": "overture", "source_id": df["id"],
+        "provider": provider, "license": licence,
         "category": np.where(is_ph, "pharmacy", "gym"),
         "name": df["name"], "lon": df["lon"], "lat": df["lat"],
         "confidence": df["confidence"].astype("float64"),
     })[keep].reset_index(drop=True)
-    return out, {"rows_in_file": len(df), "rows_kept": int(keep.sum())}
+    return out, {"rows_in_file": len(df), "rows_kept": int(keep.sum()),
+                 "providers": out["provider"].value_counts().to_dict()}
 
 
 def assign_sectors(est: pd.DataFrame, sec: gpd.GeoDataFrame) -> pd.DataFrame:
@@ -213,8 +231,8 @@ def build_tables(sec, est, source_label):
             distritos[f"{cat}_per_10k_{v}"] = distritos[f"{cat}_count_{v}"] / pop * 10000
     distritos["is_demo_district"] = distritos["district_code"].isin(DEMO_DISTRICTS)
 
-    estab = est[["source", "source_id", "category", "name", "lon", "lat", "confidence",
-                 "sector_code", "district_code", "in_municipality"]].copy()
+    estab = est[["source", "source_id", "provider", "license", "category", "name", "lon", "lat",
+                 "confidence", "sector_code", "district_code", "in_municipality"]].copy()
     return setores, distritos, estab, count_cols
 
 
@@ -280,7 +298,7 @@ def main() -> None:
             "OSM com cobertura desigual (sub-registro provavel em Itaquera)",
             "Distancia em linha reta, nao de caminhada",
             "Prédios do OSM representados pelo centro da caixa envolvente",
-            "Ponto sobre a fronteira de dois setores nao e atribuido a nenhum (predicate within)",
+            "Ponto exatamente sobre a fronteira entre setores: atribuido a um deles ou a nenhum, conforme arredondamento numerico (predicate within); nunca duplicado",
         ],
     }
     (ROOT / "data" / "sample" / "v0_metadata.json").write_text(
