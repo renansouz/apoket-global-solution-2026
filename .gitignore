@@ -8,6 +8,8 @@ data/raw/*
 data/exports/*
 !data/raw/.gitkeep
 !data/exports/.gitkeep
+data/interim/*
+data/processed/*
 # data/sample/ É versionado: amostra pequena para a banca ver os dados
 
 # --- Python ---
@@ -25,3 +27,11 @@ __pycache__/
 # --- Lixo de sistema ---
 .DS_Store
 Thumbs.db
+
+# .vscode
+.vscode/
+
+# apenas para testes e uso local de desenvolvimento do banco postgress até padronizar
+# Mais adiante, se for utilizar compose para outras questões, editar para caso do banco de testes
+docker-compose.yaml
+
