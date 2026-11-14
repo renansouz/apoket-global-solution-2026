@@ -91,6 +91,8 @@ ESQUEMA = pa.schema([
     ("campo_valor_original", pa.string()),
     ("valor_original", pa.string()),
     ("registro_json", pa.string()),
+    ("resultado_indicador_bruto", pa.string()),
+    ("resultado_indicador_str_bruto", pa.string()),
 ])
 
 
@@ -125,26 +127,33 @@ def texto(valor):
 
 
 def obter_valor(registro):
-    candidatos = [
-        chave
-        for chave in registro
-        if chave.casefold() in CANDIDATOS_VALOR
-    ]
+    # Prioriza o resultado numérico e utiliza
+    # o textual somente quando necessário.
+    for campo in (
+        "ResultadoIndicador",
+        "ResultadoIndicadorStr",
+    ):
+        valor = registro.get(campo)
 
-    # Se houver vários candidatos, não escolher
-    # arbitrariamente um valor.
-    if len(candidatos) != 1:
-        return None, None
+        if valor is None:
+            continue
 
-    chave = candidatos[0]
-    valor = registro[chave]
+        if isinstance(valor, str):
+            valor = valor.strip()
+            if not valor:
+                continue
 
-    if isinstance(valor, (dict, list)):
-        return chave, json.dumps(
-            valor, ensure_ascii=False
-        )
+        if isinstance(valor, (dict, list)):
+            valor = json.dumps(
+                valor,
+                ensure_ascii=False
+            )
+        else:
+            valor = str(valor)
 
-    return chave, texto(valor)
+        return campo, valor
+
+    return None, None
 
 
 def carregar_distritos():
@@ -313,6 +322,12 @@ def processar_fonte(fonte, nome, mapa):
                     "campo_valor_original": valor_campo,
                     "valor_original": valor,
                     "registro_json": linha.rstrip("\r\n"),
+                    "resultado_indicador_bruto": texto(
+                        registro.get("ResultadoIndicador")
+                    ),
+                    "resultado_indicador_str_bruto": texto(
+                        registro.get("ResultadoIndicadorStr")
+                    ),
                 })
 
                 if len(lote) >= TAMANHO_LOTE:

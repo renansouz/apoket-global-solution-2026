@@ -1,475 +1,474 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="APOKET | CitizenTech - FIAP Global Solution 2026" width="100%">
-</p>
-
-<p align="center">
-  <img alt="FIAP Global Solution 2026" src="https://img.shields.io/badge/FIAP-Global%20Solution%202026-ED145B?style=for-the-badge">
-  <img alt="CitizenTech" src="https://img.shields.io/badge/Desafio-CitizenTech-0B1F3A?style=for-the-badge">
-  <img alt="Projeto" src="https://img.shields.io/badge/Projeto-APOKET-0E6F78?style=for-the-badge">
-  <img alt="Participação" src="https://img.shields.io/badge/P%C3%B3dio-QUERO%20CONCORRER-269B60?style=for-the-badge">
-</p>
-
 # APOKET
 
-## Inteligência territorial para aproximar oportunidades de quem mais precisa delas.
+### Inteligência territorial para aproximar oportunidades de quem mais precisa delas.
 
-> **E se os dados pudessem ajudar um empreendedor a descobrir não apenas onde já existe comércio, mas onde um novo negócio também pode fazer diferença na vida das pessoas?**
+![FIAP Global Solution 2026](https://img.shields.io/badge/FIAP-Global%20Solution%202026-ED145B?style=for-the-badge)
+![CitizenTech](https://img.shields.io/badge/Desafio-CitizenTech-0B1F3A?style=for-the-badge)
+![APOKET](https://img.shields.io/badge/Projeto-APOKET-0E6F78?style=for-the-badge)
+![São Paulo](https://img.shields.io/badge/Recorte-S%C3%A3o%20Paulo-269B60?style=for-the-badge)
 
-O **APOKET** é uma plataforma gratuita de inteligência territorial que ajuda pequenos e médios empreendedores a explorar regiões para abrir estabelecimentos físicos. A solução combina dados populacionais, contexto socioeconômico, oferta comercial e informações territoriais para revelar características, oportunidades e pontos de atenção de cada região.
+> **E se os dados pudessem ajudar um empreendedor a descobrir não apenas onde já existe comércio, mas também onde um novo negócio pode atender às necessidades de uma comunidade?**
 
-A experiência é conduzida pela **Lupa**, uma assistente conversacional que transforma análises em explicações simples, personalizadas e transparentes. Em vez de entregar apenas um mapa cheio de números, o APOKET ajuda o usuário a entender o que aqueles números significam para a decisão que está tentando tomar.
+O **APOKET** é uma plataforma de inteligência territorial concebida para apoiar pequenos e médios empreendedores na investigação de regiões para abertura ou expansão de estabelecimentos físicos. A solução integra informações demográficas, socioeconômicas, históricas e comerciais para apresentar diferentes dimensões de cada território e facilitar a comparação entre regiões.
 
-**Nosso propósito:** tornar informações territoriais mais acessíveis, apoiar decisões empreendedoras mais conscientes e contribuir para uma distribuição mais equilibrada de serviços e atividades econômicas nas cidades.
+A experiência é orientada pela **Lupa**, uma assistente conversacional que ajuda o usuário a explorar indicadores, compreender resultados e consultar informações disponibilizadas pela plataforma. Em vez de apresentar apenas números isolados, o APOKET busca oferecer contexto, explicar os critérios utilizados e tornar a análise territorial mais acessível.
+
+**Propósito:** democratizar o acesso à inteligência territorial, apoiar decisões empreendedoras mais conscientes e contribuir para uma distribuição mais equilibrada de serviços e atividades econômicas nas cidades.
 
 ---
 
-## A ideia em uma frase
+**O APOKET conecta quem deseja empreender aos territórios onde seu negócio pode encontrar contexto, necessidade e espaço para contribuir com a comunidade.**
 
-**O APOKET conecta quem deseja empreender aos lugares onde seu negócio pode encontrar contexto, necessidade e espaço para contribuir com a comunidade.**
+## 1. O desafio
 
-## 1. O problema: oportunidades e serviços não se distribuem igualmente
+A distribuição de estabelecimentos e serviços varia entre regiões de uma mesma cidade. Em alguns distritos, determinadas categorias comerciais estão amplamente representadas; em outros, moradores podem percorrer distâncias maiores para acessar serviços semelhantes.
 
-Uma cidade pode oferecer realidades muito diferentes a poucos quilômetros de distância. Em algumas regiões, determinados estabelecimentos estão presentes em várias ruas; em outras, moradores podem precisar percorrer distâncias maiores para encontrar o mesmo tipo de serviço.
+Ao mesmo tempo, pequenos empreendedores precisam reunir informações sobre população, características socioeconômicas, estabelecimentos existentes e contexto territorial. Esses dados costumam estar distribuídos em diferentes fontes, formatos e plataformas, o que torna sua interpretação e comparação mais trabalhosas.
 
-Ao mesmo tempo, pequenos empreendedores precisam tomar decisões importantes com informações limitadas. Escolher onde abrir um negócio costuma envolver pesquisa dispersa, observação local e ferramentas que nem sempre são simples ou acessíveis. Grandes empresas podem ter acesso a estudos especializados de localização; pequenos negócios nem sempre dispõem dos mesmos recursos.
+O desafio possui duas perspectivas complementares:
 
-O resultado é um desafio com duas dimensões conectadas:
+- **Para quem empreende:** compreender o território, a oferta existente e as características da população antes de escolher uma região.
+- **Para quem vive no território:** tornar mais visíveis as necessidades locais e facilitar a descoberta de serviços disponíveis na região.
 
-- **Para quem empreende:** entender a população, o comércio existente, a concorrência e as características de uma região exige reunir informações de muitas fontes.
-- **Para quem mora na região:** necessidades cotidianas podem não aparecer nos dados comerciais disponíveis, e a comunidade nem sempre encontra um canal simples para expressar o que sente falta.
+O APOKET aproxima essas perspectivas por meio de uma base territorial integrada e de uma experiência que combina dados, análise e explicação conversacional.
 
-O APOKET parte de uma pergunta: **como tornar a inteligência territorial mais acessível para que decisões comerciais considerem tanto o contexto econômico quanto as necessidades das pessoas?**
+## 2. A proposta
 
-> Uma quantidade pequena de estabelecimentos mapeados não prova, por si só, que um serviço está ausente. Por isso, o APOKET apresenta sinais, fontes e limitações, em vez de transformar dados incompletos em certezas.
+A plataforma organiza informações em torno de uma unidade territorial comum, permitindo analisar cada distrito sob diferentes dimensões:
 
-## 2. Para quem estamos construindo
+1. **Contexto demográfico:** população, domicílios e características territoriais.
+2. **Contexto socioeconômico:** indicadores de rendimento e distribuição dos grupos de vulnerabilidade social.
+3. **Histórico econômico:** indicadores distritais de estabelecimentos e empregos ao longo do tempo.
+4. **Oferta comercial:** estabelecimentos mapeados, categorias, diversidade e distribuição por habitante.
+5. **Contexto comunitário:** necessidades relatadas por moradores, quando coletadas pela experiência da plataforma.
 
-### Empreendedores: informação para decidir melhor
+Essas dimensões permanecem identificáveis na análise. Necessidade social, potencial demográfico e oferta comercial são perspectivas diferentes e não devem ser reduzidas a uma única medida sem critérios explícitos.
 
-O público prioritário são pequenos e médios empreendedores que desejam abrir ou expandir negócios físicos, especialmente atividades que atendem clientes presencialmente.
+O APOKET oferece informações para apoiar uma investigação territorial. A decisão final continua sendo do empreendedor e deve considerar também fatores externos, como imóvel, aluguel, fluxo de pessoas, concorrência efetiva, custos e características operacionais do negócio.
 
-O APOKET ajuda esse público a investigar perguntas como:
+## 3. Para quem é o APOKET
 
-- Quais regiões merecem uma análise mais cuidadosa para o tipo de negócio que desejo abrir?
-- Quantos estabelecimentos semelhantes estão mapeados na região?
-- Como a oferta comercial se compara à de outros distritos?
-- Qual é o contexto populacional e socioeconômico do território?
-- Quais fatores favorecem ou exigem atenção antes de escolher um local?
-- Como duas regiões se comparam quando considero o mesmo tipo de negócio?
+### Empreendedores
 
-O sistema não escolhe pelo empreendedor e não promete rentabilidade. Ele organiza evidências para que a decisão seja mais informada.
+O público prioritário é formado por pequenos e médios empreendedores que desejam abrir ou expandir negócios físicos e precisam comparar regiões antes de avançar em uma decisão.
 
-### Moradores: participação e descoberta local
+A plataforma foi concebida para apoiar perguntas como:
 
-O morador é o segundo público da plataforma. Ele poderá procurar serviços em sua região e registrar necessidades locais, como um tipo de estabelecimento que gostaria de encontrar mais perto de casa.
+- Quais distritos merecem uma análise mais detalhada para determinada atividade?
+- Quantos estabelecimentos daquela categoria estão mapeados em cada região?
+- Como a oferta por habitante se compara à referência municipal?
+- Quais características demográficas e socioeconômicas ajudam a contextualizar o território?
+- Quais fatores favorecem a investigação de uma região e quais merecem atenção?
+- Como duas regiões se comparam utilizando os mesmos indicadores?
 
-Esses relatos, quando coletados, serão armazenados com cuidado e apresentados de forma agregada. Assim, a experiência do morador pode contribuir para que necessidades que não aparecem nos cadastros comerciais sejam consideradas em análises futuras.
+### Moradores
 
-**A prioridade da POC é a jornada do empreendedor.** A experiência do morador será mais simples e limitada ao que a equipe conseguir implementar e testar dentro do escopo acadêmico.
+A dimensão comunitária considera pessoas que desejam encontrar serviços em sua região ou comunicar necessidades locais. A experiência pode incluir busca de estabelecimentos e registro de feedbacks sobre serviços que gostariam de encontrar mais perto de casa.
 
-## 3. A solução: dados que ganham contexto com a Lupa
+Quando coletados, esses relatos devem ser tratados de forma proporcional à finalidade, com minimização de dados pessoais e apresentação agregada nas análises territoriais.
 
-O APOKET reúne dados territoriais e comerciais, aplica análises para identificar padrões e apresenta os resultados em uma experiência visual e conversacional.
+## 4. Como funciona a experiência
 
-A plataforma não pretende substituir uma pesquisa de mercado completa, uma consultoria especializada ou a avaliação presencial de um imóvel. Seu papel é oferecer um primeiro diagnóstico territorial, comparável e explicável.
+A jornada de referência do APOKET organiza a investigação em etapas conectadas:
 
-### O papel da Lupa
+1. **Conhecer a plataforma:** compreender a proposta e iniciar a exploração com a Lupa.
+2. **Definir o objetivo:** indicar se a intenção é empreender ou consultar informações como morador.
+3. **Contextualizar a busca:** informar a categoria de negócio e, quando houver, a região de interesse.
+4. **Explorar o território:** visualizar o município de São Paulo e consultar os distritos em um mapa interativo.
+5. **Analisar uma região:** acessar indicadores demográficos, socioeconômicos e comerciais associados ao distrito.
+6. **Interpretar os resultados:** compreender os fatores apresentados e suas fontes com apoio da Lupa.
+7. **Comparar alternativas:** observar duas regiões sob critérios equivalentes.
+8. **Consolidar a investigação:** reunir indicadores, premissas e referências em uma síntese da análise, incluindo a Carta de Oportunidade quando disponibilizada pela aplicação.
 
-A **Lupa** é a assistente do APOKET e a personagem que acompanha o usuário durante a experiência. Seu conceito visual é uma lupa antropomórfica em estilo 3D, com olhos e boca, presença amigável e expressiva. Ela pode aparecer discretamente na interface e conversar por mensagens, sem competir com os dados, o mapa ou as decisões do usuário.
+A experiência também contempla uma perspectiva para moradores, com descoberta de serviços e possibilidade de registrar necessidades locais conforme os recursos disponíveis na aplicação.
 
-A personalidade combina proximidade e objetividade:
+## 5. A Lupa: inteligência conversacional com contexto
 
-- Com o empreendedor, é consultiva, direta e analítica. Explica vantagens, riscos, concorrência e incertezas sem transformar a análise em promessa de lucro.
-- Com o morador, é acolhedora, simples e respeitosa. Ajuda a encontrar informações e a registrar necessidades sem infantilizar a conversa.
+A **Lupa** é a assistente conversacional do APOKET. Seu papel é facilitar a interação com os dados e explicar resultados em linguagem acessível.
 
-A Lupa não é o modelo de Machine Learning. Ela é a camada conversacional que interpreta a intenção do usuário, aciona consultas e ferramentas do APOKET e explica os resultados recebidos.
+A Lupa conecta a intenção do usuário aos serviços de consulta da plataforma. Conforme a arquitetura adotada, pode utilizar informações estruturadas, indicadores territoriais, resultados analíticos e consultas espaciais para fundamentar suas respostas.
 
-**Regra central:** a Lupa só pode apresentar números e conclusões sustentados pelos dados e serviços consultados. Quando uma informação não estiver disponível, deve dizer isso claramente, sem inventar valores ou completar lacunas por conta própria.
+Sua atuação é orientada por princípios de transparência:
 
-## 4. Como funciona: jornada do empreendedor
+- Explicar quais indicadores sustentam uma conclusão.
+- Preservar fontes, unidades e períodos de referência.
+- Diferenciar dados observados, estimativas e simulações.
+- Não transformar ausência de informação em valor zero.
+- Explicitar quando uma informação não está disponível.
+- Não apresentar um indicador exploratório como garantia de rentabilidade.
 
-A experiência começa com uma conversa, mas termina com algo concreto: uma comparação fundamentada e uma **Carta de Oportunidade** que reúne os principais elementos da análise.
+A Lupa é a camada conversacional da solução; não substitui os modelos estatísticos nem é, por si só, o mecanismo responsável por calcular os indicadores territoriais.
 
-### 1. Conhecer o APOKET
+## 6. Dados e inteligência territorial
 
-O usuário chega à landing page, entende a proposta e escolhe conversar com a Lupa.
+A inteligência territorial do APOKET é construída a partir da integração de fontes públicas e geoespaciais. O recorte inicial compreende o município de São Paulo, com **96 distritos administrativos** e **27.301 setores censitários**.
 
-### 2. Identificar o objetivo
+### Fontes de dados
 
-A Lupa pergunta o que a pessoa deseja fazer e apresenta duas opções: **Empreender** ou **Sou morador**.
+| Fonte                             | Informações utilizadas                                                           | Aplicação no APOKET                                                |
+| --------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| **IBGE — Censo Demográfico 2022** | População, domicílios, características demográficas, renda e malhas territoriais | Perfil populacional, contexto socioeconômico e referência espacial |
+| **IPVS**                          | Seis grupos de vulnerabilidade social por distrito                               | Contextualização das condições de vulnerabilidade                  |
+| **ObservaSampa**                  | Indicadores e variáveis históricas por distrito                                  | Contexto econômico, estabelecimentos e empregos ao longo do tempo  |
+| **Overture Maps — Places**        | Pontos de interesse, categorias, taxonomias, confiança e proveniência            | Caracterização e comparação da oferta comercial mapeada            |
+| **OpenStreetMap**                 | Elementos geográficos associados a farmácias e academias na consulta utilizada   | Referência geográfica complementar e comparação exploratória       |
+| **Receita Federal — CNPJ**        | Registros cadastrais de estabelecimentos filtrados territorialmente              | Contexto cadastral complementar da atividade econômica             |
 
-### 3. Entender o negócio e a região
+Cada fonte mantém sua própria granularidade, período de referência, proveniência e condições de uso. O OSM e o Overture são tratados como conjuntos distintos, permitindo identificar a origem dos registros e respeitar os respectivos termos de licenciamento.
 
-No fluxo do empreendedor, a Lupa conduz perguntas iniciais para contextualizar a análise:
+### Resultados quantitativos da Engenharia de Dados
 
-- Qual tipo de negócio você deseja abrir?
-- Você já tem uma região em mente?
+O relatório técnico de fechamento do ETL v1, gerado em **13 de novembro de 2026**, registra os seguintes quantitativos para a execução consolidada:
 
-A região pode ser indicada pelo usuário ou deixada em aberto para explorar o município. Outras informações, como orçamento, poderão ser solicitadas quando forem necessárias e estiverem dentro do escopo implementado.
+| Indicador                                      |  Resultado |
+| ---------------------------------------------- | ---------: |
+| Distritos administrativos                      |         96 |
+| Setores censitários                            |     27.301 |
+| População residente de referência              | 11.451.999 |
+| Domicílios                                     |  4.996.529 |
+| Observações detalhadas do IPVS                 |        576 |
+| Pessoas classificadas pelo IPVS                | 11.341.162 |
+| Observações tratadas do ObservaSampa           |    295.948 |
+| Pontos Overture originais incorporados         |    483.495 |
+| Pontos Overture após consolidação              |    483.250 |
+| Registros cadastrais da Receita Federal        |  2.760.370 |
+| Combinações de oferta por categoria e distrito |    148.704 |
 
-### 4. Explorar o mapa de São Paulo
+A consolidação Overture agrupou 245 registros excedentes segundo uma regra determinística. Esse agrupamento é uma etapa técnica de consolidação e não significa que cada registro agrupado corresponda necessariamente a uma duplicidade de estabelecimento confirmada.
 
-A plataforma apresenta um mapa interativo do município de São Paulo, destacando regiões candidatas conforme os critérios e resultados analíticos disponíveis para a categoria escolhida.
+### Preparação para análise
 
-O mapa não deve comunicar que uma região é universalmente a melhor. Ele mostra quais territórios merecem investigação para aquele contexto específico.
+Os dados integrados permitem estruturar conjuntos analíticos na escala dos 96 distritos. Entre os indicadores e atributos disponíveis estão:
 
-### 5. Entender uma região
+- População e quantidade de domicílios.
+- Quantidade de setores censitários por distrito.
+- Distribuição dos seis grupos IPVS.
+- Indicadores de rendimento e entorno.
+- Séries históricas do ObservaSampa.
+- Estabelecimentos mapeados por categoria.
+- Diversidade de categorias e taxonomias.
+- Densidade de pontos por 10 mil habitantes.
+- Comparação da oferta distrital com a referência municipal.
+- Indicadores de cobertura e disponibilidade das fontes.
 
-Ao selecionar um distrito, o usuário visualiza uma ficha com indicadores e cartões de oportunidade. A interface pode utilizar barras, escalas e estados visuais para facilitar a leitura, desde que cada indicador tenha definição e origem conhecidas.
+A seleção das variáveis analíticas considera seus significados, unidades e períodos. Por exemplo, o rendimento `V06004` do IBGE corresponde ao rendimento nominal médio mensal do responsável com rendimento, não à renda per capita.
 
-A ficha deve destacar, quando disponíveis:
+## 7. Análise exploratória e Machine Learning
 
-- População e características do território.
-- Estabelecimentos da categoria selecionada e contexto competitivo.
-- Oferta em relação à população e à referência municipal.
-- Informações socioeconômicas e vulnerabilidade, com seus respectivos denominadores e períodos.
-- Distâncias e acessibilidade, deixando explícito o método utilizado.
-- Limitações, dados ausentes e qualidade das fontes.
+A camada analítica do APOKET utiliza os dados territoriais integrados para investigar padrões e comparar perfis distritais.
 
-### 6. Receber a explicação da Lupa
+### Análise Exploratória de Dados
 
-A Lupa explica por que a região apareceu na análise, quais fatores pesaram, quais pontos merecem atenção e o que ainda não é possível concluir.
+A EDA organiza a investigação por meio de estatísticas descritivas, distribuições, comparações territoriais, análise temporal, correlações e avaliação da disponibilidade das variáveis. Mapas, tabelas e gráficos permitem observar diferenças entre distritos e compreender a contribuição de cada fonte.
 
-A explicação deve estar vinculada aos indicadores retornados pelo sistema. A interface apresenta os dados; a Lupa oferece contexto e interpretação em linguagem natural.
+### Agrupamento de perfis territoriais
 
-### 7. Comparar regiões
+Métodos de agrupamento, como K-Means, podem ser utilizados para identificar distritos com características semelhantes. A escolha do número de grupos deve considerar métricas como Silhouette Score, estabilidade entre execuções e interpretação dos perfis encontrados.
 
-O empreendedor pode escolher uma segunda região e comparar os dois territórios para a mesma categoria de negócio. A comparação deve manter os mesmos indicadores, métodos, períodos e critérios sempre que possível.
+Os agrupamentos são exploratórios: representam semelhanças entre observações segundo as variáveis selecionadas. Não constituem previsão de faturamento, rentabilidade, sobrevivência ou sucesso de um negócio.
 
-### 8. Simular custos com premissas explícitas
+### Indicadores de oportunidade
 
-A experiência poderá incluir uma simulação de custos em que o usuário informa seus próprios valores, como aluguel estimado e despesas iniciais. O APOKET apresenta o resultado como **simulação**, deixando visíveis as premissas utilizadas.
+A análise de oportunidade deve manter separadas dimensões complementares:
 
-A POC não possui uma base validada de aluguel, faturamento ou rentabilidade. Portanto, não deve apresentar esses valores como fatos nem prever lucro.
+- **Necessidade social:** indicadores relacionados às condições do território.
+- **Potencial demográfico:** população e características relevantes à atividade analisada.
+- **Contexto competitivo:** oferta comercial mapeada e comparação com referências territoriais.
 
-### 9. Gerar a Carta de Oportunidade
+Fórmulas, pesos, transformações e critérios de ordenação devem ser documentados para permitir interpretação e reprodução dos resultados.
 
-Ao final, o usuário poderá gerar um PDF que reúna a região analisada, os indicadores, os fatores favoráveis, os pontos de atenção, a comparação (quando realizada), as premissas de simulação e as fontes consultadas.
+## 8. Arquitetura tecnológica
 
-A carta funciona como um resumo da investigação, não como garantia de sucesso comercial.
-
-## 5. A experiência do morador
-
-O fluxo do morador é intencionalmente mais enxuto na POC:
-
-1. O morador seleciona sua região.
-2. Pode procurar um serviço ou estabelecimento disponível nos dados consultados.
-3. A aplicação apresenta os resultados encontrados, respeitando a cobertura e a atualidade das fontes.
-4. Quando fizer sentido, a Lupa convida o morador a informar se sente falta de algum serviço na região.
-5. O morador pode enviar um feedback simples, sem necessidade de fornecer dados pessoais.
-6. Os registros poderão ser agregados por região e categoria para análises futuras.
-
-O feed comunitário, anúncios de estabelecimentos e divulgação de eventos foram retirados do escopo atual para concentrar o desenvolvimento na proposta principal.
-
-## 6. O que torna o APOKET diferente
-
-O diferencial não está em afirmar que um algoritmo consegue prever o sucesso de qualquer negócio. Está em aproximar informações que geralmente ficam dispersas e apresentá-las em uma experiência acessível, com contexto e transparência.
-
-**O APOKET combina quatro perspectivas:**
-
-1. **Território:** onde a região está, como se organiza e qual população reside nela.
-2. **Oferta:** quais estabelecimentos estão mapeados e como se distribuem por categoria.
-3. **Contexto social e econômico:** quais características socioeconômicas e sinais de vulnerabilidade ajudam a compreender o território.
-4. **Participação:** o que os moradores relatam que precisam ou gostariam de encontrar na região, quando houver feedbacks coletados.
-
-Essas perspectivas não devem ser reduzidas a uma única nota sem explicação. Necessidade social, potencial territorial e contexto competitivo são dimensões diferentes e devem permanecer identificáveis na recomendação.
-
-## 7. Inteligência por trás das recomendações
-
-A camada analítica do APOKET combina análise exploratória, engenharia de atributos, métodos de Machine Learning e regras de recomendação explicáveis.
-
-### Análise exploratória de dados
-
-A EDA investiga a distribuição dos estabelecimentos, a disponibilidade das fontes, as diferenças entre distritos, as características populacionais e socioeconômicas e as limitações dos dados. Ela ajuda a entender quais variáveis são úteis e quais conclusões não podem ser sustentadas.
-
-### Machine Learning
-
-A abordagem planejada inclui **clustering com K-Means** para identificar perfis de distritos com características semelhantes. O número de grupos e a qualidade dos agrupamentos devem ser avaliados com métricas apropriadas, como Silhouette Score, além de análise de estabilidade e interpretação dos grupos.
-
-Os agrupamentos são exploratórios: identificam semelhanças entre territórios, mas não comprovam demanda nem sucesso financeiro.
-
-### Recomendação explicável
-
-A recomendação deverá combinar dimensões distintas, como:
-
-- **Necessidade social:** indicadores relacionados às condições e necessidades do território.
-- **Potencial territorial:** população e características relevantes para a atividade escolhida.
-- **Contexto competitivo:** oferta mapeada e comparação com referências territoriais.
-
-Os critérios, pesos, cortes e limitações devem ser documentados. Os resultados precisam ser apresentados como apoio à investigação, e não como previsão de lucro.
-
-### Por que não prometemos prever rentabilidade
-
-Não há, no projeto, uma variável-alvo validada que informe faturamento, sobrevivência ou sucesso de novos negócios. Sem dados históricos adequados para treinar e validar esse tipo de previsão, seria incorreto afirmar que o APOKET prevê se um estabelecimento será lucrativo.
-
-O que a POC busca demonstrar é a capacidade de organizar sinais territoriais, encontrar padrões e apoiar uma decisão mais consciente.
-
-## 8. Fontes de dados e transparência
-
-O APOKET utiliza ou investiga fontes públicas e abertas, além de bases de pontos de interesse, respeitando o escopo, a licença e as limitações de cada conjunto.
-
-| Fonte | Uso no projeto | Cuidados de interpretação |
-|---|---|---|
-| **IBGE — Censo 2022 e malhas territoriais** | População, domicílios e geometrias de setores e distritos | Respeitar o ano de referência, a unidade geográfica e a definição de cada variável |
-| **Overture Maps** | Pontos de interesse, categorias e contexto de oferta comercial | Cobertura incompleta; confiança não comprova funcionamento atual; preservar proveniência e licença por registro |
-| **OpenStreetMap** | Fonte complementar para auditoria e comparação de cobertura | Mapeamento colaborativo desigual; contagens baixas não provam ausência de estabelecimentos |
-| **IPVS** | Contexto de vulnerabilidade social | A população classificada pelo índice pode diferir do total do Censo; usar o denominador correto |
-| **ObservaSampa** | Indicadores históricos de economia e emprego por distrito | As séries têm períodos de referência próprios e podem estar defasadas |
-| **Receita Federal — CNPJ** | Fonte complementar investigada para contexto cadastral | CNPJ ativo não comprova operação presencial; registros sem geocodificação validada não devem ser atribuídos a distritos |
-| **Feedbacks de moradores** | Sinais locais de necessidades relatadas, caso coletados | Identificar se são reais ou simulados; agregar resultados e evitar dados pessoais |
-
-As fontes não representam um censo perfeito de todos os estabelecimentos ou de toda a demanda da cidade. A interface e a Carta de Oportunidade devem mostrar as fontes e ressalvas relevantes para cada resultado.
-
-## 9. Arquitetura da solução
-
-O fluxo conceitual do APOKET é:
+A arquitetura organiza os dados desde a origem até as estruturas consumidas pela aplicação e pelas análises.
 
 ```text
-FONTES DE DADOS
-IBGE · Overture · OpenStreetMap · IPVS · ObservaSampa · feedbacks
-        |
-        v
-ENGENHARIA DE DADOS
-Coleta · limpeza · padronização · integração espacial · qualidade
-        |
-        v
-BANCO E CAMADA ANALÍTICA
-PostgreSQL · PostGIS · indicadores · consultas territoriais
-        |
-        v
-EDA E MACHINE LEARNING
-Features · análise exploratória · clustering · score explicável
-        |
-        v
-CAMADA DE SERVIÇOS
-Ranking · ficha territorial · comparação · busca de estabelecimentos
-        |
-        +--------------------------+
-        |                          |
-        v                          v
-AGENTE LUPA                 APLICAÇÃO APOKET
-Interpretação e diálogo     Landing · mapa · cartões · formulários
-        |                          |
-        +-------------+------------+
-                      |
-                      v
-           EXPERIÊNCIA DO USUÁRIO
-       Recomendação · comparação · Carta de Oportunidade
+Fontes públicas e geoespaciais
+IBGE · IPVS · ObservaSampa · Overture · OSM · Receita Federal
+                         │
+                         ▼
+                 data/raw/
+              Arquivos de origem
+                         │
+                         ▼
+          Auditoria e processamento ETL
+         limpeza · padronização · integração
+                         │
+                         ▼
+                data/processed/
+          Parquet · GeoParquet · JSONL
+                         │
+                         ▼
+                PostgreSQL/PostGIS
+                         │
+              ┌──────────┴──────────┐
+              ▼                     ▼
+             core                  meta
+       dados integrados       controle de cargas
+              │
+              ▼
+             mart
+       indicadores e consultas
+              │
+       ┌──────┴────────┐
+       ▼               ▼
+ Análise e ML     Serviços da aplicação
+                       │
+                 ┌─────┴─────┐
+                 ▼           ▼
+               Lupa       Interface
+                 └─────┬─────┘
+                       ▼
+               Experiência APOKET
 ```
 
-A Lupa deverá consultar serviços estruturados e receber resultados prontos, com fontes, status dos dados e limitações. Ela não deve consultar ou interpretar tabelas brutas livremente para inventar indicadores.
+### Camadas de dados
 
-### Integração entre os módulos
+| Camada            | Responsabilidade                                                            |
+| ----------------- | --------------------------------------------------------------------------- |
+| `data/raw/`       | Preservação dos arquivos originais e dos materiais de coleta                |
+| `data/processed/` | Dados filtrados, padronizados e integrados por fonte                        |
+| `core`            | Entidades territoriais, observações e registros consolidados                |
+| `meta`            | Informações de controle e rastreabilidade das cargas                        |
+| `mart`            | Indicadores, views, views materializadas e funções analíticas               |
+| `data/exports/`   | Amostras, relatórios, snapshots e artefatos destinados ao consumo analítico |
 
-- A engenharia de dados disponibiliza bases tratadas e indicadores rastreáveis.
-- A camada analítica prepara atributos e executa os modelos.
-- A camada de serviços disponibiliza operações para ranking, ficha, comparação e busca de concorrentes.
-- A Lupa interpreta a intenção do usuário, consulta essas operações e explica os resultados.
-- A aplicação apresenta mapa, indicadores, cartões e ações do usuário.
-- A Carta de Oportunidade reúne o resultado e as evidências apresentadas.
+### Tecnologias da Engenharia de Dados
 
-## 10. Impacto esperado e conexão com os ODS
+| Tecnologia                          | Utilização                                           |
+| ----------------------------------- | ---------------------------------------------------- |
+| Python 3.11                         | Processamento, integração e automação do ETL         |
+| pandas e GeoPandas                  | Transformação tabular e geoespacial                  |
+| Shapely e PyProj                    | Operações geométricas e transformação de coordenadas |
+| PyArrow                             | Esquemas, leitura e gravação de Parquet              |
+| DuckDB                              | Consultas analíticas e preparação de dados Parquet   |
+| ijson                               | Leitura em fluxo de arquivos JSON extensos           |
+| PostgreSQL 17                       | Persistência relacional                              |
+| PostGIS 3.7                         | Armazenamento e consultas geoespaciais               |
+| SQLAlchemy, GeoAlchemy2 e psycopg 3 | Integração Python com PostgreSQL/PostGIS             |
+| SciPy                               | Métodos estatísticos e análise de associação         |
+| pytest                              | Testes automatizados                                 |
+| Docker Compose                      | Execução local dos serviços de banco de dados        |
 
-O APOKET se conecta aos Objetivos de Desenvolvimento Sustentável da ONU porque busca aproximar informação, empreendedorismo e necessidades territoriais.
+## 9. Engenharia de Dados, qualidade e reprodutibilidade
 
-### ODS 10 — Redução das desigualdades
+A Engenharia de Dados utiliza rotinas especializadas para auditar arquivos, processar fontes, integrar informações territoriais, carregar o banco e gerar snapshots analíticos.
 
-**Contribuição pretendida:** tornar informações sobre oferta comercial e características territoriais mais acessíveis e apoiar a identificação de diferenças entre regiões.
+Principais componentes:
 
-**Como acompanhar:** diferenças de oferta por habitante entre distritos, distâncias até estabelecimentos mapeados e distribuição territorial das oportunidades analisadas.
+| Componente               | Responsabilidade                                                   |
+| ------------------------ | ------------------------------------------------------------------ |
+| `auditoria_completa.py`  | Inventário, perfil de colunas e diagnóstico territorial das fontes |
+| `processar_bases.py`     | Limpeza, filtragem geográfica e preparação intermediária           |
+| `tratar_ibge.py`         | Integração distrital e setorial do IBGE                            |
+| `tratar_ipvs.py`         | Validação dos seis grupos e consolidação distrital                 |
+| `tratar_observasampa.py` | Integração dos indicadores e variáveis históricas                  |
+| `build_v0.py`            | Geração da amostra geoespacial v0                                  |
+| `carregar_postgres.py`   | Verificação e persistência das bases no PostgreSQL/PostGIS         |
+| `fechar_etl.py`          | Consolidação e exportação dos snapshots do ETL v1                  |
 
-### ODS 11 — Cidades e comunidades sustentáveis
+### Regras de qualidade
 
-**Contribuição pretendida:** apoiar uma leitura mais inclusiva do território e dar visibilidade a necessidades locais que podem orientar decisões de empreendedores e, futuramente, de organizações e gestores.
+- Preservação dos códigos territoriais oficiais como texto.
+- Validação de chaves e cardinalidade das junções.
+- Separação entre valores ausentes e valores numéricos iguais a zero.
+- Preservação da referência temporal de cada indicador.
+- Registro de proveniência e metadados das fontes.
+- Validação de geometrias e sistemas de coordenadas.
+- Associação espacial de pontos aos setores e distritos.
+- Registro de quantidades e hashes dos arquivos exportados.
 
-**Como acompanhar:** número de regiões e categorias analisadas, feedbacks agregados por região (se coletados) e mudanças observáveis na oferta e na acessibilidade ao longo do tempo, caso existam dados comparáveis.
+### Testes automatizados
 
-### ODS 8 — Trabalho decente e crescimento econômico
+A suíte registrada contém **29 testes aprovados**:
 
-**Contribuição pretendida:** apoiar pequenos empreendedores com informações que ajudem a investigar oportunidades e considerar a atividade econômica local.
+| Arquivo                    | Testes | Cobertura                                                                                              |
+| -------------------------- | -----: | ------------------------------------------------------------------------------------------------------ |
+| `tests/test_build_v0.py`   |     23 | Integração espacial, códigos territoriais, confiança, proveniência, contagens e invariantes da amostra |
+| `tests/test_db_smoke.py`   |      3 | Persistência e leitura espacial, SRID e distâncias em metros no PostGIS                                |
+| `tests/test_migrations.py` |      3 | Migrações, schemas e funcionamento do PostGIS                                                          |
+| **Total**                  | **29** | **29 aprovados**                                                                                       |
 
-**Como acompanhar:** número de pequenos empreendedores que utilizam as análises, recomendações exploradas e, em uma implementação futura, negócios e empregos acompanhados com dados verificáveis.
+A execução registrada também confirmou a consistência das dependências Python por meio de `python -m pip check`.
 
-### ODS 3 — Saúde e bem-estar (complementar, quando aplicável)
+## 10. Geoinformação e indicadores
 
-Categorias como farmácias e espaços de atividade física permitem discutir o acesso territorial a serviços relacionados à saúde e ao bem-estar. Essa conexão deve ser utilizada apenas quando a categoria e os indicadores apresentados sustentarem a relação.
+As operações espaciais utilizam a malha censitária do IBGE e os pontos de interesse das fontes comerciais.
 
-**Importante:** a POC demonstra potencial de contribuição. Ela não deve afirmar que já reduziu desigualdades, criou empregos ou melhorou o acesso sem evidências observadas desses resultados.
+A malha geográfica do Censo utiliza SIRGAS 2000, EPSG:4674. Para cálculos de distância, as geometrias são projetadas para um sistema métrico adequado à região de São Paulo, como SIRGAS 2000 / UTM zona 23S, EPSG:31983.
 
-## 11. Privacidade, segurança e responsabilidade
+O processamento contempla:
 
-- Utilizar dados agregados sempre que possível.
-- Não solicitar dados pessoais desnecessários nos formulários de feedback.
-- Não enviar relatos pessoais ou sensíveis para serviços externos de IA sem avaliação de privacidade, termos e base legal.
-- Proteger credenciais em variáveis de ambiente; nunca versionar chaves ou tokens.
-- Registrar a origem, a referência temporal e as limitações das fontes.
-- Identificar dados simulados, hipóteses e estimativas de forma visível.
-- Não apresentar dados ausentes como zero.
-- Não tratar vulnerabilidade social como sinônimo de baixa viabilidade comercial.
-- Não apresentar score, cluster ou recomendação como garantia de retorno financeiro.
+- Associação de setores aos respectivos distritos por códigos oficiais.
+- Validação e correção de geometrias.
+- Geração de pontos representativos internos aos polígonos.
+- Associação espacial de estabelecimentos aos setores.
+- Agregação das contagens por distrito e categoria.
+- Cálculo de densidade por 10 mil habitantes.
+- Comparação da oferta distrital com a referência municipal.
 
-## 12. Escopo da prova de conceito
+A distância calculada entre um ponto representativo e um estabelecimento corresponde à distância espacial em linha reta no sistema projetado. Ela não representa tempo de deslocamento ou rota pela malha viária.
 
-O Global Solution exige uma prova de conceito demonstrável. O APOKET concentra sua POC na jornada do empreendedor e na conexão entre dados, análise e explicação conversacional.
+### Interpretação dos indicadores
 
-| Componente | Objetivo da POC | Situação a confirmar na demonstração final |
-|---|---|---|
-| Dados territoriais e comerciais | Organizar fontes e produzir indicadores por território | Demonstrar as bases e os resultados efetivamente carregados e testados |
-| EDA e Machine Learning | Identificar padrões territoriais e apoiar a segmentação | Mostrar os experimentos, métricas e interpretações realmente executados |
-| Recomendação | Ordenar regiões com critérios claros e explicáveis | Demonstrar o score, os fatores e as limitações |
-| Lupa | Interpretar a solicitação e explicar resultados consultados | Demonstrar consultas reais e respostas fundamentadas |
-| Mapa e ficha | Explorar e comparar regiões | Demonstrar apenas as telas e dados funcionais |
-| Simulação de custos | Permitir cenários com valores informados pelo usuário | Identificar toda saída como simulação e expor as premissas |
-| Carta de Oportunidade | Gerar um resumo da análise | Demonstrar geração e conteúdo do PDF, caso implementado |
-| Fluxo do morador | Buscar serviços e registrar necessidades | Apresentar somente o que estiver implementado e testado |
+A densidade de pontos por 10 mil habitantes é calculada por:
 
-O status de cada componente deve ser atualizado antes da gravação do vídeo. **Planejado não significa implementado; implementado não significa testado.**
+```text
+(pontos mapeados no distrito / população residente) × 10.000
+```
 
-### Evidências técnicas já registradas pela equipe
+A razão em relação à referência municipal compara a densidade distrital com a densidade municipal da mesma categoria. Uma razão inferior a 1 representa uma quantidade de pontos mapeados por habitante inferior à referência municipal para aquela categoria.
 
-Os registros de desenvolvimento disponíveis apontam os seguintes resultados. Eles devem ser reconfirmados na versão integrada que será usada na demonstração:
+Esses indicadores descrevem a distribuição observada nas fontes. Não medem, isoladamente, demanda efetiva, faturamento, fluxo de pessoas ou rentabilidade.
 
-- **Pipeline v0 de dados:** geração de arquivos de setores, distritos e estabelecimentos para o município de São Paulo; a amostra versionada contém 817 setores e 410 registros de estabelecimentos, enquanto as exportações completas abrangem 27.301 setores, 96 distritos e 13.704 registros de estabelecimentos.
-- **Testes da v0:** a equipe registrou 29 testes aprovados, cobrindo regras do pipeline, regressão com dados reais e integração básica com PostgreSQL/PostGIS.
-- **ETL v1 do JV:** o relatório de fechamento registra a carga de dados territoriais, socioeconômicos e comerciais no PostgreSQL/PostGIS, além de funções e visões analíticas. A reprodução dessas cargas e a compatibilidade com a versão integrada devem ser confirmadas antes de apresentá-las como parte funcional da demonstração.
-- **EDA e Machine Learning:** a preparação de dados e os diagnósticos de cobertura estão documentados; os experimentos de EDA e os modelos devem ser apresentados conforme seu estado efetivamente executado e avaliado. Não afirmar que um modelo está concluído apenas porque o dataset está preparado.
+## 11. Responsabilidade e transparência
 
-O vídeo e o PDF devem utilizar evidências da mesma versão do repositório. Caso algum número ou módulo não possa ser reproduzido durante a validação final, ele deve ser descrito como resultado anterior, experimento ou trabalho em andamento, conforme o caso.
+O APOKET apresenta informações territoriais como apoio à investigação e à tomada de decisão. A interpretação considera a cobertura, a atualidade, a unidade e a origem de cada fonte.
 
-## 13. Tecnologias e conhecimentos aplicados
+Princípios adotados:
 
-A solução integra conhecimentos de engenharia de software, dados, inteligência artificial e desenvolvimento de aplicações:
+- **Transparência:** identificar fontes, períodos e critérios utilizados.
+- **Rastreabilidade:** preservar identificadores, metadados e registros de origem relevantes.
+- **Interpretação adequada:** não equiparar população IPVS à população total do Censo nem rendimento do responsável à renda per capita.
+- **Uso responsável de dados geográficos:** reconhecer que pontos de interesse são registros mapeados e não um censo completo de estabelecimentos.
+- **Privacidade:** utilizar dados agregados sempre que possível e minimizar informações pessoais em feedbacks.
+- **Explicabilidade:** apresentar os fatores que sustentam os indicadores e as comparações.
+- **Decisão humana:** oferecer evidências para investigação, sem garantir resultados financeiros.
 
-| Área | Aplicação no APOKET |
-|---|---|
-| Python e tratamento de dados | Coleta, limpeza, transformação e análise das fontes |
-| SQL e PostgreSQL | Modelagem, armazenamento e consultas |
-| PostGIS e dados geoespaciais | Operações espaciais, associação de estabelecimentos e análise territorial |
-| Análise exploratória | Distribuições, comparação de fontes, qualidade e interpretação dos indicadores |
-| Machine Learning | Agrupamento de territórios e apoio à recomendação |
-| IA generativa e agentes | Lupa, interpretação da intenção e explicação de resultados |
-| Visualização de dados | Mapa, cartões, indicadores e comparação de regiões |
-| Cibersegurança e privacidade | Proteção de credenciais, minimização de dados e cuidados com feedbacks |
-| Nuvem e integração | Arquitetura e disponibilização dos componentes, conforme implementação demonstrada |
+A integração de dados do OpenStreetMap observa a licença ODbL e a atribuição `© OpenStreetMap contributors`. Os dados Overture preservam a proveniência por registro e as condições de uso associadas aos respectivos provedores. As fontes permanecem identificadas separadamente.
 
-As escolhas finais de bibliotecas, serviços de IA e infraestrutura devem refletir o código efetivamente utilizado na versão entregue.
+## 12. Conexão com os Objetivos de Desenvolvimento Sustentável
 
-## 14. Equipe e colaboração
+A proposta do APOKET dialoga com os seguintes Objetivos de Desenvolvimento Sustentável da Organização das Nações Unidas:
 
-| Integrante | Responsabilidade principal |
-|---|---|
-| **Renan** | Engenharia de dados, banco, arquitetura de dados, integração das fontes e camada de serviços |
-| **JV** | Análise exploratória, preparação complementar de atributos e Machine Learning |
-| **Kevin** | Agente conversacional Lupa, comportamento, prompts e integração da IA |
-| **Talles** | Aplicação, experiência do usuário, mapas, cartões e visualização |
-| **Thiese** | Infraestrutura, segurança, testes integrados, documentação final e coordenação da entrega e do vídeo |
+| ODS                                                  | Relação com a proposta                                                                                                                              |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ODS 8 — Trabalho decente e crescimento econômico** | Apoiar pequenos empreendedores com informações territoriais que contribuam para investigar oportunidades e compreender a atividade econômica local. |
+| **ODS 10 — Redução das desigualdades**               | Tornar mais acessíveis informações sobre diferenças socioeconômicas e distribuição territorial de serviços.                                         |
+| **ODS 11 — Cidades e comunidades sustentáveis**      | Apoiar uma leitura integrada do território e dar visibilidade a necessidades e serviços em diferentes regiões.                                      |
+| **ODS 3 — Saúde e bem-estar**                        | Permitir investigar a distribuição territorial de categorias relacionadas à saúde e à atividade física, quando sustentada pelas fontes utilizadas.  |
 
-A solução é construída de forma colaborativa. Cada módulo precisa entregar dados, interfaces e critérios de aceite que permitam a integração com os demais. O objetivo não é somar cinco trabalhos isolados, mas demonstrar uma experiência única.
+A contribuição é apresentada como objetivo e potencial de impacto da solução. Resultados sociais ou econômicos devem ser avaliados por indicadores observáveis e evidências apropriadas.
 
-## 15. Roteiro sugerido para o vídeo demonstrativo — até 5 minutos
+## 13. Estrutura do repositório
 
-> O vídeo deve começar com o nome do grupo e a frase **“QUERO CONCORRER”**, conforme a orientação da FIAP. Substituir os trechos entre colchetes antes da gravação. Mostrar somente funcionalidades que tenham sido testadas pela equipe.
+```text
+apoket-global-solution-2026/
+├── assets/                         # Recursos visuais da aplicação e do projeto
+├── data/
+│   ├── raw/                        # Fontes originais
+│   ├── processed/                  # Bases processadas e integradas
+│   ├── sample/                     # Amostras versionadas
+│   └── exports/                    # Relatórios e artefatos analíticos
+├── docs/                           # Documentação técnica do projeto
+│   ├── dados.md
+│   ├── analise-e-machine-learning.md
+│   ├── agente-lupa.md
+│   ├── aplicacao-e-experiencia.md
+│   └── infraestrutura-seguranca-e-entrega.md
+├── infra/                          # Configuração de infraestrutura local
+├── sql/
+│   └── migrations/                 # Migrações do PostgreSQL/PostGIS
+├── src/
+│   └── citizentech/                # Código-fonte da solução
+│       └── etl/                    # Rotinas de Engenharia de Dados
+├── tests/                          # Testes automatizados
+├── requirements.txt                # Dependências Python
+└── readme.md                       # Apresentação principal do APOKET
+```
 
-| Tempo | Conteúdo | O que mostrar |
-|---|---|---|
-| **0:00–0:20** | Abertura e gancho | Nome do grupo, “QUERO CONCORRER” e logo APOKET. Abrir com a pergunta: “E se um novo negócio pudesse encontrar oportunidades em lugares onde ele também faz falta?” |
-| **0:20–0:55** | Problema e pessoas beneficiadas | Contrastar a concentração de estabelecimentos em algumas regiões com a dificuldade de pequenos empreendedores em reunir informações para escolher onde abrir. Apresentar empreendedores como público prioritário e moradores como beneficiários da dimensão cidadã. |
-| **0:55–1:25** | Apresentação da solução | Mostrar a landing page e apresentar a Lupa: uma assistente que transforma dados territoriais em explicações acessíveis. Explicar que o APOKET apoia a decisão, não promete lucro. |
-| **1:25–2:00** | Dados e inteligência | Mostrar rapidamente as fontes, o mapa de São Paulo e um resultado real da EDA/ML. Explicar como engenharia de dados, análise e Machine Learning se conectam. |
-| **2:00–3:35** | Demonstração do empreendedor | Percorrer a jornada: escolher negócio e região, visualizar as regiões candidatas, abrir uma ficha, entender indicadores, pedir uma explicação à Lupa e comparar duas regiões. Mostrar simulação ou Carta de Oportunidade apenas se estiverem funcionais. |
-| **3:35–4:05** | Dimensão do morador | Demonstrar a busca de serviço e/ou o formulário de necessidade local, se implementados. Explicar como os feedbacks podem contribuir para análises agregadas, sem expor dados pessoais. |
-| **4:05–4:35** | Impacto e responsabilidade | Relacionar a proposta aos ODS 10, 11 e 8, com ODS 3 complementar quando aplicável. Mencionar indicadores de impacto que poderão ser acompanhados e reconhecer as limitações dos dados. |
-| **4:35–5:00** | Integração e encerramento | Mostrar a integração entre dados, Machine Learning, Lupa e aplicação. Encerrar com a ideia: “O APOKET não escolhe pelo empreendedor. Ele ajuda a enxergar melhor o território e as possibilidades que existem nele.” |
+## 14. Documentação técnica
 
-### Texto-base para a narração
+A documentação do APOKET está organizada em cinco documentos especializados. Cada arquivo apresenta uma dimensão da solução e complementa esta visão geral.
 
-**Abertura**
+| Documento                                                                             | Conteúdo                                                                                                                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Engenharia de Dados**](docs/dados.md)                                              | Fontes, arquitetura de dados, auditoria, processamento, integração, ETL, PostgreSQL/PostGIS, geoinformação, indicadores, qualidade e testes automatizados. |
+| [**Análise e Machine Learning**](docs/analise-e-machine-learning.md)                  | Análise exploratória, preparação de variáveis, experimentos, modelos, métricas, interpretação e resultados analíticos.                                     |
+| [**Agente Lupa**](docs/agente-lupa.md)                                                | Arquitetura conversacional, modelo de linguagem, contexto, ferramentas, integração, segurança e avaliação do agente.                                       |
+| [**Aplicação e Experiência**](docs/aplicacao-e-experiencia.md)                        | Funcionalidades, interface, frontend, backend, APIs, mapas, fluxos de utilização, acessibilidade e experiência do usuário.                                 |
+| [**Infraestrutura, Segurança e Entrega**](docs/infraestrutura-seguranca-e-entrega.md) | Arquitetura de infraestrutura, ambiente, containers, implantação, segurança, privacidade, LGPD, observabilidade e reprodução.                              |
 
-“Somos o grupo [NOME DO GRUPO] e queremos concorrer. Imagine querer abrir um pequeno negócio, mas não saber qual região realmente merece sua atenção. Agora imagine que, ao mesmo tempo, existam bairros onde moradores sentem falta de serviços que já estão concentrados em outras partes da cidade. Foi a partir dessa conexão que nasceu o APOKET.”
+## 15. Ambiente e execução
 
-**Problema**
+A Engenharia de Dados utiliza Python 3.11, PostgreSQL 17 e PostGIS 3.7. O ambiente local de banco é configurado por Docker Compose e as credenciais são fornecidas por variáveis de ambiente.
 
-“Pequenos empreendedores muitas vezes precisam reunir informações de população, comércio, concorrência e contexto social em diferentes lugares. Sem uma visão integrada, a escolha de localização pode depender de dados incompletos ou de tentativa e erro. E as necessidades de quem mora no território nem sempre aparecem nos cadastros comerciais.”
-
-**Solução**
-
-“O APOKET conecta essas informações em uma plataforma de inteligência territorial. O usuário conversa com a Lupa, informa o tipo de negócio que deseja abrir e a região que tem em mente. A plataforma apresenta territórios para investigar, explica os indicadores e permite comparar alternativas.”
-
-**Inteligência**
-
-“Por trás da experiência, integramos dados geográficos, demográficos, socioeconômicos e comerciais. A análise exploratória ajuda a entender a qualidade e a distribuição das informações; o Machine Learning identifica perfis territoriais; e uma camada de recomendação organiza os fatores para que cada resultado possa ser explicado.”
-
-**Responsabilidade e impacto**
-
-“O APOKET não promete rentabilidade nem substitui uma pesquisa de mercado. Ele deixa claros os dados disponíveis, as premissas e as limitações. Nosso objetivo é tornar a inteligência territorial mais acessível e contribuir para decisões que considerem tanto a atividade econômica quanto as necessidades das comunidades.”
-
-**Encerramento**
-
-“Porque uma cidade melhor não depende apenas de criar novos negócios, mas também de compreender onde eles podem fazer sentido. APOKET: oportunidades com contexto, dados com propósito.”
-
-**Orientação para o Thiese:** este texto é uma base narrativa. Ajustar as falas ao que estiver realmente implementado, distribuir os trechos entre os integrantes e reservar tempo suficiente para a demonstração prática. A integração entre disciplinas e a execução real devem aparecer no vídeo, não apenas ser mencionadas.
-
-### Distribuição sugerida das falas
-
-| Integrante | Trecho sugerido | Evidência que deve aparecer |
-|---|---|---|
-| **Thiese** | Abertura, contexto da competição e encerramento | Identidade do grupo, problema e conclusão da proposta |
-| **Renan** | Engenharia de dados e confiabilidade das fontes | Pipeline, organização dos dados, banco e validações realmente executadas |
-| **JV** | EDA e Machine Learning | Análise exploratória, features, agrupamentos, métricas e interpretação dos resultados disponíveis |
-| **Kevin** | Lupa e IA generativa | Conversa com a assistente, chamada às ferramentas e exemplo de resposta fundamentada |
-| **Talles** | Experiência e interface | Landing page, mapa, ficha territorial, comparação e demais telas funcionais |
-
-A divisão é uma sugestão para garantir que todos apareçam e expliquem sua contribuição. O Thiese deve ajustar os tempos de acordo com a duração real de cada demonstração. Não é necessário que cada integrante tenha o mesmo tempo de fala, mas todos devem estar representados na integração do projeto.
-
-## 16. Como executar
-
-As instruções de instalação e execução devem refletir a versão integrada e testada do repositório. Preencher esta seção com os comandos definitivos após a consolidação dos módulos de dados, aplicação e Lupa.
+### Preparar o ambiente Python
 
 ```bash
-# Instruções definitivas de instalação e execução serão adicionadas
-# após a validação da versão integrada da POC.
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Não publicar credenciais, tokens ou arquivos brutos protegidos. Consultar a documentação técnica em `docs/` para informações sobre dados, fontes e pipeline.
+### Inicializar o banco local
 
-## 17. Entrega da Global Solution
+Com o arquivo `.env` configurado a partir do modelo de ambiente:
 
-A entrega da FIAP deve incluir:
+```bash
+docker compose --env-file .env -f infra/docker-compose.yml up -d
+```
 
-- Um único PDF com identificação dos integrantes e da turma na primeira página.
-- Introdução, desenvolvimento, resultados obtidos ou esperados e conclusões.
-- Descrição do problema, público beneficiado, objetivo, funcionamento e tecnologias utilizadas.
-- Origem e tratamento dos dados, explicação dos principais códigos e evidências dos testes.
-- Imagens, gráficos, tabelas, diagramas ou registros da aplicação.
-- ODS relacionados e formas de medir a contribuição esperada.
-- Link do vídeo demonstrativo de até cinco minutos, publicado no YouTube como **Não listado**.
-- Link do repositório GitHub privado, compartilhado com a conta `fiap-tutoria`.
+### Executar os testes automatizados
 
-**Checklist antes do envio:**
+```bash
+pytest tests/ -v
+```
 
-- [ ] Inserir nome completo, RM e turma de todos os integrantes.
-- [ ] Confirmar o nome do grupo.
-- [ ] Atualizar este README para refletir somente funcionalidades realmente implementadas e testadas.
-- [ ] Explicar a integração entre disciplinas no documento e no vídeo.
-- [ ] Confirmar atribuições das fontes e limitações dos dados.
-- [ ] Incluir evidências de testes e resultados.
-- [ ] Incluir o link do vídeo não listado no PDF.
-- [ ] Confirmar que o repositório privado foi compartilhado com `fiap-tutoria`.
-- [ ] Não incluir arquivos `.zip` como substitutos da documentação nem capturas de tela de código.
-- [ ] Não realizar alterações no repositório após o prazo final.
+### Executar a amostra geoespacial v0
 
-**Prazo informado no enunciado:** 19/11/2026.
+```bash
+python -u src/citizentech/etl/build_v0.py
+```
 
-## 18. Referências
+Os procedimentos completos de auditoria, processamento, tratamento, migração, carga e exportação estão descritos em [docs/dados.md](docs/dados.md). As instruções específicas de execução da aplicação e dos demais serviços devem ser consultadas nos respectivos documentos técnicos.
 
-- [Global Solution FIAP 2026.2 — CitizenTech](https://experience.fiap.com.br/global-solution-citizen-tech)
+## 16. Evolução da solução
+
+A arquitetura foi organizada para permitir a evolução incremental da plataforma, mantendo uma base territorial comum entre os módulos.
+
+As frentes de evolução incluem:
+
+- Ampliar a análise exploratória e avaliar diferentes conjuntos de variáveis territoriais.
+- Comparar agrupamentos e critérios de recomendação, preservando explicabilidade e reprodutibilidade.
+- Expandir a experiência conversacional da Lupa e sua integração com serviços estruturados.
+- Evoluir os recursos de mapa, comparação de distritos e apresentação dos indicadores.
+- Incorporar feedbacks comunitários de forma agregada e responsável.
+- Acompanhar a atualização das fontes e a evolução temporal dos indicadores.
+
+A evolução mantém o mesmo princípio: apresentar informações territoriais com contexto, origem identificável e critérios compreensíveis.
+
+## 17. Referências
+
+### Dados e geoinformação
+
 - [IBGE — Censo Demográfico 2022](https://censo2022.ibge.gov.br/)
+- [IBGE — Portal institucional](https://www.ibge.gov.br/)
 - [OpenStreetMap — Copyright e licença](https://www.openstreetmap.org/copyright)
-- [Overture Maps — documentação de Places](https://docs.overturemaps.org/guides/places/)
+- [OpenStreetMap Wiki — Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API)
+- [Overture Maps — Places](https://docs.overturemaps.org/guides/places/)
+- [Overture Maps — Atribuição](https://docs.overturemaps.org/attribution/)
+- [ObservaSampa — Portal de indicadores](https://observasampa.prefeitura.sp.gov.br/)
+- [Fundação Seade — Índice Paulista de Vulnerabilidade Social](https://www.governoaberto.sp.gov.br/dataset/seade-ipvs-versao-2022)
+
+### Tecnologias
+
+- [Python](https://docs.python.org/3/)
+- [pandas](https://pandas.pydata.org/docs/)
+- [GeoPandas](https://geopandas.org/en/stable/)
+- [Shapely](https://shapely.readthedocs.io/)
+- [Apache Arrow / PyArrow](https://arrow.apache.org/docs/python/)
+- [DuckDB](https://duckdb.org/docs/)
+- [PostgreSQL](https://www.postgresql.org/docs/)
+- [PostGIS](https://postgis.net/documentation/)
+- [pytest](https://docs.pytest.org/)
+
+### Objetivos de Desenvolvimento Sustentável
+
+- [ONU — ODS 3: Saúde e bem-estar](https://sdgs.un.org/goals/goal3)
 - [ONU — ODS 8: Trabalho decente e crescimento econômico](https://sdgs.un.org/goals/goal8)
 - [ONU — ODS 10: Redução das desigualdades](https://sdgs.un.org/goals/goal10)
 - [ONU — ODS 11: Cidades e comunidades sustentáveis](https://sdgs.un.org/goals/goal11)
-- [ONU — ODS 3: Saúde e bem-estar](https://sdgs.un.org/goals/goal3)
 
 ---
 
@@ -478,5 +477,5 @@ A entrega da FIAP deve incluir:
 </p>
 
 <p align="center">
-  <sub>FIAP Global Solution 2026.2 · CitizenTech · Documento de apresentação do projeto</sub>
+  <sub>FIAP Global Solution 2026.2 · CitizenTech</sub>
 </p>
