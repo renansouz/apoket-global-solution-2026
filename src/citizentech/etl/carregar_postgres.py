@@ -1914,7 +1914,7 @@ BEGIN
     IF (
         SELECT COUNT(*)
         FROM apoket_overture_geom
-    ) <> 672388 THEN
+    ) <> 752345 THEN
         RAISE EXCEPTION
             'Quantidade de pontos divergente';
     END IF;
@@ -2081,7 +2081,7 @@ VALUES (
     'overture',
     'core.pontos_overture',
     'places_sp_bbox.parquet',
-    672388,
+    752345,
     (SELECT COUNT(*) FROM core.pontos_overture),
     'concluida',
     CURRENT_TIMESTAMP,
