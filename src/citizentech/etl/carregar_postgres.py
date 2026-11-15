@@ -1736,7 +1736,7 @@ OVERTURE_ARQUIVO = (
     ROOT / "data/raw/overture/places_sp_bbox.parquet"
 )
 
-OVERTURE_ESPERADO = 672388
+OVERTURE_ESPERADO = 748718
 
 
 def verificar_overture():
@@ -1914,7 +1914,7 @@ BEGIN
     IF (
         SELECT COUNT(*)
         FROM apoket_overture_geom
-    ) <> 672388 THEN
+    ) <> 748718 THEN
         RAISE EXCEPTION
             'Quantidade de pontos divergente';
     END IF;
@@ -2081,7 +2081,7 @@ VALUES (
     'overture',
     'core.pontos_overture',
     'places_sp_bbox.parquet',
-    672388,
+    748718,
     (SELECT COUNT(*) FROM core.pontos_overture),
     'concluida',
     CURRENT_TIMESTAMP,
