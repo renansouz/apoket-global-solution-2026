@@ -1736,7 +1736,7 @@ OVERTURE_ARQUIVO = (
     ROOT / "data/raw/overture/places_sp_bbox.parquet"
 )
 
-OVERTURE_ESPERADO = 672388
+OVERTURE_ESPERADO = 752345
 
 
 def verificar_overture():
