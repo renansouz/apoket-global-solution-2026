@@ -1,0 +1,5 @@
+﻿local,tipo_ponto,latitude,longitude,categoria,nivel,populacao_distrital_contexto,oferta_distrital_por_10mil,score_triagem_distrital,concorrentes_mapeados_500m,concorrentes_mapeados_1000m,concorrentes_mapeados_2000m,confianca_alta_1000m,distancia_mais_proxima_m,populacao_estimada_no_raio,verificacao_contagens
+Sé,Coordenada do teste anterior,-23.5505,-46.6333,gym,taxonomia,23832,7.5529,1.367,14,25,108,12,55.4,,APROVADO
+Sé,Coordenada do teste anterior,-23.5505,-46.6333,restaurant,basica,23832,192.1786,1.367,219,666,1820,331,3.9,,APROVADO
+Cidade Tiradentes,Ponto interno representativo da malha,-23.58929267474222,-46.398259921741335,gym,taxonomia,194177,0.9785,76.067,0,3,16,3,748.6,,APROVADO
+Cidade Tiradentes,Ponto interno representativo da malha,-23.58929267474222,-46.398259921741335,restaurant,basica,194177,10.9694,70.164,17,70,176,22,63.9,,APROVADO

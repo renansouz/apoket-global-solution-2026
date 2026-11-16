@@ -1,0 +1,50 @@
+{
+  "versao": "apoket_ml_v2",
+  "status": "candidato_pendente_revisao_humana",
+  "algoritmo": "KMeans",
+  "experimento": "C",
+  "parametro": 2,
+  "features": [
+    "log_pop",
+    "log_renda",
+    "ipvs_alto_pct",
+    "participacao_empregos_comercio"
+  ],
+  "distritos": 96,
+  "seed": 42,
+  "metricas": {
+    "silhouette": 0.3836693230401831,
+    "estabilidade_ari": 0.9666653200340998,
+    "davies_bouldin": 1.0164982804028388,
+    "calinski_harabasz": 76.1777807276357,
+    "menor_grupo": 45,
+    "maior_grupo_pct": 53.125,
+    "pct_ruido": 0.0
+  },
+  "fontes_sha256": {
+    "perfil": {
+      "arquivo": "distritos_eda_ml.parquet",
+      "sha256": "06387d0693edcecf2d50583b980625db69ac8c92eca85dcfae6a93319da08a58"
+    },
+    "oferta": {
+      "arquivo": "oferta_categorias.parquet",
+      "sha256": "4fc46e36bb0a3f9a7e4acb33be25713f4c8814f06a15e51abd8d7c2fa4146f01"
+    },
+    "historico": {
+      "arquivo": "observasampa_economia_historico.parquet",
+      "sha256": "3a0bf7056f685057979ae7ae3aea6d4bed78d6dedd941f41cb9512325c9fd0d7"
+    },
+    "cobertura": {
+      "arquivo": "cobertura_fontes_distritos.parquet",
+      "sha256": "dff8a372db2ffbeebc958d606c3f44366279e011dae4066708b88037217c9a2b"
+    }
+  },
+  "scikit_learn": "1.9.1",
+  "observacoes": [
+    "Não é predição de sucesso comercial.",
+    "Grupos não representam regiões boas ou ruins.",
+    "Indicadores econômicos chegam até 2021.",
+    "Dados IBGE e Overture têm referências diferentes.",
+    "Modelo pendente de interpretação humana."
+  ]
+}
