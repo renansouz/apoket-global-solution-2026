@@ -1,0 +1,12 @@
+langgraph
+langchain-core
+python-dotenv
+psycopg[binary]
+pydantic
+fastapi
+uvicorn
+
+# Instale APENAS o provedor que for usar (todos gratuitos):
+langchain-groq              # LUPA_PROVIDER=groq   (padrão)
+# langchain-google-genai    # LUPA_PROVIDER=gemini
+# langchain-ollama          # LUPA_PROVIDER=ollama
