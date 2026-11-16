@@ -279,14 +279,19 @@ Principais componentes:
 
 ### Testes automatizados
 
-A suíte registrada contém **29 testes aprovados**:
+A suíte integrada contém **54 testes automatizados aprovados** (46 testes de backend e ML em Python + 8 testes de frontend em Node.js):
 
-| Arquivo                    | Testes | Cobertura                                                                                              |
-| -------------------------- | -----: | ------------------------------------------------------------------------------------------------------ |
-| `tests/test_build_v0.py`   |     23 | Integração espacial, códigos territoriais, confiança, proveniência, contagens e invariantes da amostra |
-| `tests/test_db_smoke.py`   |      3 | Persistência e leitura espacial, SRID e distâncias em metros no PostGIS                                |
-| `tests/test_migrations.py` |      3 | Migrações, schemas e funcionamento do PostGIS                                                          |
-| **Total**                  | **29** | **29 aprovados**                                                                                       |
+| Módulo / Arquivo                   | Testes | Cobertura                                                                                              |
+| ---------------------------------- | -----: | ------------------------------------------------------------------------------------------------------ |
+| `tests/test_build_v0.py`          |     23 | Integração espacial, códigos territoriais, confiança, proveniência, contagens e invariantes da amostra |
+| `tests/test_db_smoke.py`          |      3 | Persistência e leitura espacial, SRID e distâncias em metros no PostGIS                                |
+| `tests/test_migrations.py`        |      3 | Migrações SQL 001-010, schemas e funcionamento do PostGIS                                             |
+| `tests/test_mart_funcoes.py`       |      7 | Funções PostGIS de busca de concorrentes por raio e comparação de oferta vs média                      |
+| `tests/test_segmentar_distritos.py`|      5 | Estabilidade do K-Means e preservação de valores nulos sem imputação                                  |
+| `tests/test_apoket_entrega_v2.py`  |      5 | Integridade dos 96 distritos e inferência do recomendador de Machine Learning v2                       |
+| `frontend/tests/lupa.test.js`      |      5 | Contratos de API da Lupa, sanitização de contexto territorial e regras de cautela da IA                 |
+| `frontend/tests/feedback.test.js`  |      3 | Validação de formulários e agregação territorial do Espaço do Morador                                  |
+| **Total Integrado**                | **54** | **54 aprovados (46 Python + 8 Node.js, 1 teste Docker opcional)**                                      |
 
 A execução registrada também confirmou a consistência das dependências Python por meio de `python -m pip check`.
 
@@ -354,26 +359,31 @@ A contribuição é apresentada como objetivo e potencial de impacto da soluçã
 ```text
 apoket-global-solution-2026/
 ├── assets/                         # Recursos visuais da aplicação e do projeto
+├── backend/                        # API FastAPI e Agente LangGraph (Lupa)
 ├── data/
 │   ├── raw/                        # Fontes originais
 │   ├── processed/                  # Bases processadas e integradas
 │   ├── sample/                     # Amostras versionadas
-│   └── exports/                    # Relatórios e artefatos analíticos
+│   └── exports/                    # Relatórios e artefatos analíticos (ETL v1)
 ├── docs/                           # Documentação técnica do projeto
 │   ├── dados.md
 │   ├── analise-e-machine-learning.md
 │   ├── agente-lupa.md
 │   ├── aplicacao-e-experiencia.md
-│   └── infraestrutura-seguranca-e-entrega.md
-├── infra/                          # Configuração de infraestrutura local
+│   ├── infraestrutura-seguranca-e-entrega.md
+│   └── development/                # Relatórios e memórias de cálculo de desenvolvimento
+├── frontend/                       # Aplicação Web React 18 (Vite, Leaflet, LupaChat)
+├── infra/                          # Configuração Docker (PostgreSQL 17 + PostGIS 3.7)
+├── models/                         # Modelos e metadados de Machine Learning v2
+├── notebooks/                      # Notebooks de EDA e modelagem territorial (00 a 05)
+├── reports/                        # Diagnósticos gráficos e espaciais de EDA e ML
 ├── sql/
-│   └── migrations/                 # Migrações do PostgreSQL/PostGIS
+│   └── migrations/                 # Migrações do PostgreSQL/PostGIS (001 a 010)
 ├── src/
-│   └── citizentech/                # Código-fonte da solução
-│       └── etl/                    # Rotinas de Engenharia de Dados
-├── tests/                          # Testes automatizados
-├── requirements.txt                # Dependências Python
-└── readme.md                       # Apresentação principal do APOKET
+│   └── citizentech/                # Código-fonte da solução (ETL, ML, Analytics)
+├── tests/                          # Testes automatizados de backend e ML
+├── requirements.txt                # Dependências Python integradas
+└── README.md                       # Apresentação principal do APOKET
 ```
 
 ## 14. Documentação técnica
@@ -415,11 +425,28 @@ docker compose --env-file .env -f infra/docker-compose.yml up -d
 pytest tests/ -v
 ```
 
-### Executar a amostra geoespacial v0
+### Executar o fechamento oficial do ETL v1
 
 ```bash
-python -u src/citizentech/etl/build_v0.py
+python -u src/citizentech/etl/fechar_etl.py
 ```
+
+### Inicializar o Backend e o Agente Conversacional Lupa
+
+```bash
+cd backend
+uvicorn api:app --reload --port 8000
+```
+Acesse a documentação interativa Swagger em: `http://localhost:8000/docs`.
+
+### Inicializar a Aplicação Web Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Acesse a aplicação no navegador em: `http://localhost:5173`.
 
 Os procedimentos completos de auditoria, processamento, tratamento, migração, carga e exportação estão descritos em [docs/dados.md](docs/dados.md). As instruções específicas de execução da aplicação e dos demais serviços devem ser consultadas nos respectivos documentos técnicos.
 

@@ -1,221 +1,147 @@
 # APOKET | Infraestrutura, Segurança e Entrega
 
 **Projeto:** FIAP Global Solution 2026.2 | CitizenTech  
-**Área:** Infraestrutura, Arquitetura, Segurança e Implantação  
-**Versão:** 1.0
+**Área:** DevOps, Infraestrutura, Segurança da Informação e Garantia de Qualidade (QA)  
+**Versão Operacional:** 2.0.0 Consolidada
 
 ---
 
-## 1. Visão geral
+## 1. Visão Geral da Infraestrutura
 
-Apresentar a infraestrutura tecnológica do APOKET e os mecanismos utilizados para executar, integrar, proteger e disponibilizar seus componentes.
+O ecossistema do **APOKET** é estruturado sobre componentes modulares, conteinerizados e reprodutíveis, permitindo que a solução rode com consistência tanto em ambientes de desenvolvimento local quanto em esteiras de homologação.
 
-Descrever como a arquitetura sustenta o funcionamento da aplicação, do backend, do banco geoespacial, dos serviços de inteligência artificial e das rotinas analíticas.
+### 1.1. Topologia de Serviços
 
-## 2. Arquitetura de infraestrutura
-
-Apresentar um diagrama geral da infraestrutura, incluindo:
-
-- Aplicação frontend.
-- Backend e APIs.
-- PostgreSQL/PostGIS.
-- Serviços de Machine Learning.
-- Integração com o agente Lupa.
-- APIs e serviços externos.
-- Armazenamento de arquivos.
-- Ambientes de execução.
-
-Identificar a comunicação entre os componentes e suas responsabilidades.
-
-## 3. Ambiente tecnológico
-
-Relacionar as tecnologias e respectivas versões:
-
-| Componente              | Tecnologia     | Versão    | Responsabilidade           |
-| ----------------------- | -------------- | --------- | -------------------------- |
-| Linguagem               | Preencher      | Preencher | Preencher                  |
-| Banco de dados          | PostgreSQL     | Preencher | Persistência               |
-| Extensão espacial       | PostGIS        | Preencher | Consultas geoespaciais     |
-| Containers              | Docker         | Preencher | Isolamento dos serviços    |
-| Orquestração local      | Docker Compose | Preencher | Inicialização dos serviços |
-| Frontend                | Preencher      | Preencher | Interface                  |
-| Backend                 | Preencher      | Preencher | APIs e regras de negócio   |
-| Inteligência Artificial | Preencher      | Preencher | Agente Lupa                |
-
-Apresentar os requisitos de hardware e software necessários à execução.
-
-## 4. Containerização e configuração
-
-Explicar a organização dos serviços Docker:
-
-- Arquivos Dockerfile.
-- Arquivos Docker Compose.
-- Imagens utilizadas.
-- Containers e serviços.
-- Portas.
-- Volumes.
-- Redes.
-- Variáveis de ambiente.
-- Inicialização e encerramento.
-
-Incluir os comandos necessários para configurar e iniciar o ambiente:
-
-```bash
-docker compose up -d --build
-docker compose ps
-docker compose logs
-docker compose down
+```text
+                           +------------------------+
+                           |  Navegador do Usuário  |
+                           +------------------------+
+                                       │
+                     HTTP / 5173       │      HTTP / 8000
+                     (Static/Vite)     │      (REST API / JSON)
+                                       ▼
+                   ┌───────────────────────────────────────┐
+                   │    Frontend React 18 (Vite + Leaflet) │
+                   └───────────────────┬───────────────────┘
+                                       │
+                                       │ POST /api/lupa/chat
+                                       ▼
+                   ┌───────────────────────────────────────┐
+                   │  Backend FastAPI (Agente Lupa)        │
+                   └───────────────────┬───────────────────┘
+                                       │
+                    TCP 5433/5432      │ libpq (psycopg 3 / SQL)
+                    (Read-Only Safe)   ▼
+                   ┌───────────────────────────────────────┐
+                   │  Container Docker apoket-db           │
+                   │  PostgreSQL 17 + PostGIS 3.7          │
+                   │  Schemas: core | mart | meta          │
+                   └───────────────────────────────────────┘
 ```
 
-Explicar a função dos arquivos de configuração e apresentar exemplos sem credenciais reais.
+---
 
-## 5. Arquitetura do banco e persistência
+## 2. Banco de Dados e Serviços Conteinerizados
 
-Descrever a infraestrutura PostgreSQL/PostGIS:
+### 2.1. Configuração do Docker Compose
 
-- Configuração do servidor.
-- Banco e schemas.
-- Persistência de dados.
-- Volumes.
-- Índices relacionais e espaciais.
-- Extensões utilizadas.
-- Estratégia de migrações.
-- Gerenciamento de conexões.
+O banco de dados relacional e geoespacial opera isolado no container `apoket-db`:
 
-Apresentar como a infraestrutura suporta consultas territoriais e operações analíticas.
+- **Imagem Base:** `postgis/postgis:17-3.5` (otimizada para arquiteturas arm64 e x86_64).
+- **Mapeamento de Portas:** `127.0.0.1:5433 -> 5432` (evita conflitos com instâncias locais do PostgreSQL na porta 5432).
+- **Healthcheck Automatizado:** `pg_isready -U apoket -d apoket` com intervalo de 10s.
 
-## 6. Segurança da aplicação
+### 2.2. Schemas e Migrações SQL
 
-Documentar os mecanismos de segurança efetivamente implementados:
+O banco é governado por um pipeline determinístico de **10 migrações SQL** versionadas em `sql/migrations/`:
 
-- Autenticação.
-- Autorização.
-- Controle de acesso.
-- Gerenciamento de sessões.
-- Proteção de endpoints.
-- Validação de entradas.
-- Proteção de credenciais.
-- Controle de privilégios no banco.
-- Segurança das comunicações.
-- Proteção contra acessos indevidos.
-
-Quando aplicável, explicar o uso de JWT, RBAC, variáveis de ambiente, HTTPS e políticas de acesso.
-
-## 7. Privacidade e LGPD
-
-Descrever como o APOKET trata dados pessoais e informações territoriais.
-
-Documentar:
-
-- Categorias de dados utilizadas.
-- Finalidade do tratamento.
-- Minimização de dados.
-- Dados agregados e anonimizados.
-- Controle de acesso.
-- Retenção e descarte.
-- Compartilhamento com serviços externos.
-- Cuidados no uso de APIs de inteligência artificial.
-- Medidas aplicadas para proteger informações pessoais.
-
-Relacionar as práticas adotadas aos princípios da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
-
-## 8. Disponibilização e implantação
-
-Explicar como os componentes são construídos e disponibilizados.
-
-Documentar:
-
-- Processo de build.
-- Configuração por ambiente.
-- Publicação do frontend.
-- Deploy do backend.
-- Provisionamento do banco.
-- Configuração de serviços externos.
-- Migrações.
-- Variáveis de ambiente.
-- Domínios e endpoints.
-- Processo de atualização.
-
-Apresentar as plataformas efetivamente utilizadas e seus respectivos papéis.
-
-## 9. Automação e integração contínua
-
-Quando aplicável, descrever:
-
-- Repositório e estratégia de versionamento.
-- Branches.
-- Pull requests.
-- Verificações automatizadas.
-- Testes no processo de integração.
-- Build e publicação.
-- Versionamento de imagens.
-- Gestão de dependências.
-
-Incluir os fluxos automatizados que realmente fazem parte da entrega.
-
-## 10. Observabilidade e manutenção
-
-Explicar como os serviços são acompanhados e mantidos.
-
-Documentar:
-
-- Logs.
-- Monitoramento.
-- Verificação de disponibilidade.
-- Indicadores de execução.
-- Health checks.
-- Acompanhamento do banco.
-- Rastreamento de operações.
-- Estratégias de backup.
-- Recuperação e continuidade.
-
-Apresentar comandos e ferramentas utilizados na operação.
-
-## 11. Configuração e reprodução do ambiente
-
-Criar um roteiro que permita reproduzir a infraestrutura a partir de um clone limpo do repositório.
-
-Apresentar:
-
-1. Pré-requisitos.
-2. Instalação das dependências.
-3. Configuração das variáveis de ambiente.
-4. Inicialização dos containers.
-5. Criação e migração do banco.
-6. Inicialização da aplicação.
-7. Verificação dos serviços.
-8. Execução dos testes.
-
-Incluir comandos completos e a ordem correta das operações.
-
-## 12. Entrega e artefatos
-
-Apresentar os componentes disponibilizados na entrega:
-
-- Repositório.
-- Aplicação executável ou demonstração.
-- Banco e estrutura de dados.
-- Artefatos de análise.
-- Modelos e resultados de ML.
-- Documentação técnica.
-- Arquivos de configuração necessários.
-- Evidências de execução.
-
-Incluir links de acesso, imagens da solução e instruções para reprodução.
-
-## 13. Referências técnicas e normativas
-
-Incluir documentação oficial das tecnologias utilizadas, documentação de implantação, orientações de segurança e referências à legislação aplicável, especialmente a LGPD.
+| Migração | Objeto / Finalidade                                                              | Schema                 |
+| :------- | :------------------------------------------------------------------------------- | :--------------------- |
+| `001`    | Habilitação da extensão PostGIS e criação dos schemas                            | `core`, `mart`, `meta` |
+| `002`    | Tabelas de ingestão de distritos, setores censitários e IPVS                     | `core`                 |
+| `003`    | Tabelas históricas do ObservaSampa (indicadores e variáveis)                     | `core`                 |
+| `004`    | Carga de geometrias oficiais dos 96 distritos de SP (EPSG:4326 / 31983)          | `core`                 |
+| `005`    | Geometrias e população dos 27.301 setores censitários do IBGE                    | `core`                 |
+| `006`    | Pontos de interesse georreferenciados do Overture Maps (752.345 POIs)            | `core`                 |
+| `007`    | Consolidação conservadora e cálculo de oferta comercial geral e por categoria    | `mart`                 |
+| `008`    | Função geoespacial `mart.buscar_concorrentes(...)` por raio e confiança          | `mart`                 |
+| `009`    | Tabela `core.renda_distritos_ibge` e view `mart.perfil_socioeconomico_distritos` | `core`, `mart`         |
+| `010`    | Função de diagnóstico `mart.comparar_oferta_comercial(...)` vs média municipal   | `mart`                 |
 
 ---
 
-**Diretrizes editoriais**
+## 3. Diretrizes de Segurança da Informação
 
-- Documentar a infraestrutura efetivamente utilizada.
-- Apresentar diagramas de arquitetura e implantação.
-- Identificar versões, responsabilidades e dependências.
-- Nunca incluir tokens, senhas, chaves privadas ou credenciais.
-- Apresentar comandos reproduzíveis.
-- Diferenciar configurações locais, homologação e produção.
-- Relacionar as medidas de segurança aos mecanismos realmente implementados.
-- Priorizar evidências de execução, configuração e implantação.
+O projeto implementa princípios de **Segurança por Padrão (Security by Default)** e conformidade com a LGPD:
+
+1. **Prevenção de Injeção SQL e Defesa em Profundidade:**
+   - As consultas executadas pela IA são pré-validadas por analisador léxico (`re.compile`), rejeitando ativamente qualquer instrução diferente de `SELECT` ou `WITH`.
+   - Palavras-chave destrutivas (`DROP`, `DELETE`, `ALTER`, `TRUNCATE`, `INSERT`, `COPY`, `PG_SLEEP`) disparam exceção imediata.
+   - Toda sessão aberta pelo agente executa `SET TRANSACTION READ ONLY`.
+   - Limite rígido de tempo de execução com `SET LOCAL statement_timeout = 15000` (15s).
+2. **Gestão de Segredos e Chaves de API:**
+   - Nenhuma credencial reside no código-fonte ou no frontend.
+   - As chaves de LLM (`GROQ_API_KEY`, `GOOGLE_API_KEY`) e senhas do banco são carregadas exclusivamente no servidor via arquivo `backend/.env`.
+   - O arquivo `.gitignore` bloqueia a submissão acidental de `.env`, `.env.local` e chaves privadas.
+3. **Privacidade e Proteção de Dados Pessoais (LGPD):**
+   - Os dados demográficos do IBGE e do IPVS são estritamente agregados por setores censitários ou distritos, impedindo qualquer reidentificação individual de cidadãos.
+   - O formulário do **Espaço do Morador** não coleta CPF, e-mail obrigatório ou dados biométricos; os registros são armazenados localmente e agregados por território.
+4. **Isolamento de Sessões Conversacionais:**
+   - As conversas da Lupa utilizam identificadores pseudoaleatórios (`session_id`), impedindo vazamento de histórico entre diferentes abas ou usuários.
+
+---
+
+## 4. Garantia de Qualidade e Suíte de Testes Automatizados
+
+O sistema conta com **54 testes automatizados** distribuídos entre testes de backend/dados/ML e testes de frontend, garantindo que nenhuma alteração quebre os contratos estabelecidos.
+
+### 4.1. Testes de Backend e Machine Learning (Python / pytest)
+
+- **Comando:** `pytest -v`
+- **Total de Testes:** 47 (46 aprovados, 1 opcional com Docker)
+- **Escopo Coberto:**
+  - `test_build_v0.py`: Validação de atribuição espacial ponto-em-polígono, invariantes de contagem do Overture e reparo de geometrias inválidas.
+  - `test_migrations.py`: Idempotência das migrações SQL 001-010 e integridade do PostGIS.
+  - `test_mart_funcoes.py`: Comportamento das funções espaciais `mart.buscar_concorrentes` e `mart.comparar_oferta_comercial`.
+  - `test_segmentar_distritos.py`: Estabilidade matemática do algoritmo K-Means e preservação de valores nulos sem imputação arbitrária.
+  - `test_apoket_entrega_v2.py`: Integridade dos 96 distritos, inferência do recomendador de ML v2 e validação de nomes distritais.
+
+### 4.2. Testes de Interface e Contratos (Node.js / node --test)
+
+- **Comando:** `cd frontend && npm test`
+- **Total de Testes:** 8 (8 aprovados, 0 falhas)
+- **Escopo Coberto:**
+  - `lupa.test.js`: Validação dos contratos de payload de envio e recepção da Lupa, rejeição de requisições malformadas e aderência às regras de cautela.
+  - `feedback.test.js`: Validação de preenchimento, agregação distrital e persistência do Espaço do Morador.
+
+---
+
+## 5. Guia Rápido de Reprodução de Ponta a Ponta
+
+Para inicializar a solução completa em uma máquina limpa:
+
+### Passo 1: Subir o Banco PostGIS (Docker)
+
+```bash
+docker compose -f infra/docker-compose.yml up -d
+```
+
+### Passo 2: Inicializar o Backend e Agente Lupa
+
+```bash
+# Em um novo terminal:
+cd backend
+source ../.venv/bin/activate  # ou .venv\\Scripts\\activate no Windows
+uvicorn api:app --reload --port 8000
+```
+
+### Passo 3: Inicializar a Aplicação Web Frontend
+
+```bash
+# Em outro terminal:
+cd frontend
+npm install
+npm run dev
+```
+
+Acesse no navegador: **`http://localhost:5173`** para explorar os distritos, navegar no mapa territorial e conversar com a Lupa em tempo real.
