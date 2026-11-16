@@ -1,6 +1,6 @@
 # Apoket — Relatório técnico de fechamento do ETL (v1)
 
-**Gerado automaticamente:** 15/11/2026 14:20 UTC  
+**Gerado automaticamente:** 16/11/2026 20:51 UTC  
 **Recorte geográfico:** município de São Paulo (96 distritos)  
 **Objetivo:** integrar registros territoriais, demográficos, socioeconômicos e comerciais em bases confiáveis para análises exploratórias, ML e a plataforma Apoket.
 
@@ -30,7 +30,7 @@ Contagens consultadas no momento do fechamento:
 | setores | 27.301 |
 | ipvs | 576 |
 | observasampa | 295.948 |
-| receita | 2.760.370 |
+| receita | 0 |
 | overture | 483.495 |
 | consolidados | 483.250 |
 | renda | 96 |
@@ -104,7 +104,7 @@ Esta análise documenta **quais informações estão disponíveis em cada distri
 | ObservaSampa | 96 | 295.948 | observações históricas |
 | Overture consolidado | 96 | 483.250 | POIs mapeados e consolidados |
 
-A **Receita Federal não entra na contagem por distrito**, porque seus 2.760.370 registros foram filtrados para o município, mas **não foram geocodificados nem associados com segurança a distritos**. Sua ausência nesta tabela não significa falta de dados de CNPJ.
+A **Receita Federal não entra na contagem por distrito**, porque seus 0 registros foram filtrados para o município, mas **não foram geocodificados nem associados com segurança a distritos**. Sua ausência nesta tabela não significa falta de dados de CNPJ.
 
 ### 7.2 Variação da disponibilidade entre distritos
 

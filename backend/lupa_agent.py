@@ -52,7 +52,7 @@ STATEMENT_TIMEOUT_MS = int(os.getenv("LUPA_SQL_TIMEOUT_MS", "15000"))
 # Tabelas/views geradas pelos modelos de ML começam com este prefixo (ajuste ao seu banco)
 ML_TABLE_PREFIX = os.getenv("LUPA_ML_PREFIX", "ml_")
 # Esquemas liberados para consulta
-ALLOWED_SCHEMAS = tuple(os.getenv("LUPA_SCHEMAS", "public,analytics,ml").split(","))
+ALLOWED_SCHEMAS = tuple(os.getenv("LUPA_SCHEMAS", "core,mart,meta,public,analytics,ml").split(","))
 
 # --- Provedor de LLM (100% gratuito) ---------------------------------------
 # LUPA_PROVIDER = groq (padrão) | gemini | ollama
@@ -291,7 +291,48 @@ def consultar_sql(
     )
 
 
-TOOLS = [descrever_esquema, consultar_sql]
+
+# --- Integracao com Machine Learning v2 (JV) ---
+import sys
+_ROOT_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_ROOT_DIR / "src/citizentech/ml"))
+try:
+    import apoket_ml_v2
+except ImportError:
+    apoket_ml_v2 = None
+
+@tool
+def consultar_ml_territorial(
+    categoria: str,
+    nivel: str = "taxonomia",
+    distrito: Optional[str] = None,
+    tool_call_id: Annotated[str, InjectedToolCallId] = None,
+) -> Command:
+    """Consulta o modelo de Machine Learning v2 do APOKET (experimento C do JV).
+    Retorna o score de triagem distrital (0 a 100), a lacuna relativa de oferta comercial
+    e a populacao relativa. Retorna ESTIMATIVA DE MODELO, nao garantia de lucro."""
+    if apoket_ml_v2 is None:
+        content = json.dumps({"erro": "Modulo de ML nao disponivel"})
+        return Command(update={"messages": [ToolMessage(content=content, tool_call_id=tool_call_id)]})
+    try:
+        resultado = apoket_ml_v2.recomendar(nivel=nivel, categoria=categoria, distrito=distrito, salvar=False)
+        content = json.dumps(resultado, ensure_ascii=False, default=_json_default)
+    except Exception as e:
+        content = json.dumps({"erro": str(e)}, ensure_ascii=False)
+    meta = {
+        "finalidade": f"Estimativa ML de prioridade para {categoria} em {distrito or SP}",
+        "tabelas": ["mart.perfil_comercial_categorias", "models/apoket_v2/clusters_v2.parquet"],
+        "tipo": "estimativa_modelo_ml",
+        "linhas_retornadas": 1 if distrito else 10,
+        "colunas_com_nulos": {},
+        "truncado": False,
+        "tempo_ms": 0,
+        "status": "ok",
+        "erro": None,
+    }
+    return Command(update={"messages": [ToolMessage(content=content, tool_call_id=tool_call_id)], "queries": [meta]})
+
+TOOLS = [descrever_esquema, consultar_sql, consultar_ml_territorial]
 llm_with_tools = llm.bind_tools(TOOLS)
 
 

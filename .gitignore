@@ -68,3 +68,5 @@ Thumbs.db
 # Arquivos ML que não subirão no github
 
 
+frontend/node_modules/
+frontend/dist/

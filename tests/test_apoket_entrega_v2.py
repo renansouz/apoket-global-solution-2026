@@ -11,7 +11,10 @@ sys.path.insert(
     str(ROOT / "src/citizentech/ml"),
 )
 
-import apoket_entrega_v2 as ml
+try:
+    import apoket_ml_v2 as ml
+except ImportError:
+    import apoket_entrega_v2 as ml
 
 
 def test_normalizacao_distrito():
