@@ -1,0 +1,33 @@
+{
+  "versao": "apoket_eda_v2",
+  "distritos": 96,
+  "registros_oferta": 148704,
+  "registros_historico": 6144,
+  "pontos_overture_por_nivel": 483250,
+  "sinalizacoes_iqr": 35,
+  "distritos_com_sinalizacoes": 21,
+  "avisos": [
+    "Categorias básicas e taxonômicas não são somadas.",
+    "Valores extremos não foram eliminados.",
+    "Correlações são descritivas e não causais.",
+    "Referências temporais das fontes são diferentes."
+  ],
+  "arquivos_origem_sha256": {
+    "perfil": {
+      "arquivo": "distritos_eda_ml.parquet",
+      "sha256": "06387d0693edcecf2d50583b980625db69ac8c92eca85dcfae6a93319da08a58"
+    },
+    "oferta": {
+      "arquivo": "oferta_categorias.parquet",
+      "sha256": "4fc46e36bb0a3f9a7e4acb33be25713f4c8814f06a15e51abd8d7c2fa4146f01"
+    },
+    "historico": {
+      "arquivo": "observasampa_economia_historico.parquet",
+      "sha256": "3a0bf7056f685057979ae7ae3aea6d4bed78d6dedd941f41cb9512325c9fd0d7"
+    },
+    "cobertura": {
+      "arquivo": "cobertura_fontes_distritos.parquet",
+      "sha256": "dff8a372db2ffbeebc958d606c3f44366279e011dae4066708b88037217c9a2b"
+    }
+  }
+}

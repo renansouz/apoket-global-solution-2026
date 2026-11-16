@@ -12,6 +12,32 @@ data/interim/*
 data/processed/*
 # data/sample/ É versionado: amostra pequena para a banca ver os dados
 
+# Arquivos geográficos grandes
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+
+# ============================================================
+# Modelos binários locais
+# ============================================================
+
+*.joblib
+*.pkl
+*.pickle
+
+# ============================================================
+# Logs e arquivos temporários
+# ============================================================
+
+*.log
+logs/
+tmp/
+temp/
+
+# Backups gerados durante correções
+*.backup_*.py
+*.backup_*.ipynb
+
 # --- Python ---
 .venv/
 venv/
@@ -31,7 +57,14 @@ Thumbs.db
 # .vscode
 .vscode/
 
-# apenas para testes e uso local de desenvolvimento do banco postgress até padronizar
-# Mais adiante, se for utilizar compose para outras questões, editar para caso do banco de testes
-docker-compose.yaml
+# ============================================================
+# Jupyter Notebook
+# ============================================================
+
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.jupyter/
+
+# Arquivos ML que não subirão no github
+
 

@@ -1,0 +1,20 @@
+{
+  "versao": "apoket_espacial_v2",
+  "tipo": "competitividade_local_mapeada",
+  "categoria": "restaurant",
+  "nivel": "basica",
+  "latitude": -23.58929267474222,
+  "longitude": -46.398259921741335,
+  "distrito": "Cidade Tiradentes",
+  "pontos_500m": 17,
+  "pontos_1000m": 70,
+  "pontos_2000m": 176,
+  "pontos_1000m_confianca_alta": 22,
+  "distancia_mais_proxima_ate_2km_m": 63.9,
+  "avisos": [
+    "Contagem de pontos Overture mapeados.",
+    "Distâncias geodésicas em metros.",
+    "Não representa trajeto por ruas.",
+    "Nenhum ponto em 2 km não significa ausência comprovada de estabelecimentos."
+  ]
+}

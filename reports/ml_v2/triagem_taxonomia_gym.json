@@ -1,0 +1,195 @@
+{
+  "versao": "apoket_recomendacao_v2",
+  "tipo": "triagem_distrital",
+  "categoria": "gym",
+  "nivel": "taxonomia",
+  "pesos_renormalizados": {
+    "lacuna": 0.5625,
+    "populacao": 0.4375
+  },
+  "competitividade_local_disponivel": false,
+  "total_pontos_categoria": 3591,
+  "referencia_municipal_10mil": 3.1357,
+  "resultados": [
+    {
+      "cd_dist": "355030825",
+      "distrito": "Cidade Tiradentes",
+      "populacao_censo_2022": 194177,
+      "pontos_categoria": 19,
+      "pontos_confianca_alta": 14,
+      "percentual_confianca_alta": 73.68,
+      "oferta_por_10mil": 0.9785,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.688,
+      "populacao_relativa": 0.8542,
+      "score_triagem_0_100": 76.067,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030876",
+      "distrito": "Sapopemba",
+      "populacao_censo_2022": 266715,
+      "pontos_categoria": 36,
+      "pontos_confianca_alta": 27,
+      "percentual_confianca_alta": 75.0,
+      "oferta_por_10mil": 1.3498,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.5696,
+      "populacao_relativa": 0.9688,
+      "score_triagem_0_100": 74.42,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030843",
+      "distrito": "Jardim Ângela",
+      "populacao_censo_2022": 311432,
+      "pontos_categoria": 45,
+      "pontos_confianca_alta": 34,
+      "percentual_confianca_alta": 75.56,
+      "oferta_por_10mil": 1.4449,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.5392,
+      "populacao_relativa": 0.9896,
+      "score_triagem_0_100": 73.624,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030875",
+      "distrito": "São Rafael",
+      "populacao_censo_2022": 148145,
+      "pontos_categoria": 15,
+      "pontos_confianca_alta": 12,
+      "percentual_confianca_alta": 80.0,
+      "oferta_por_10mil": 1.0125,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.6771,
+      "populacao_relativa": 0.7604,
+      "score_triagem_0_100": 71.355,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030842",
+      "distrito": "Jaraguá",
+      "populacao_censo_2022": 211617,
+      "pontos_categoria": 29,
+      "pontos_confianca_alta": 24,
+      "percentual_confianca_alta": 82.76,
+      "oferta_por_10mil": 1.3704,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.563,
+      "populacao_relativa": 0.8958,
+      "score_triagem_0_100": 70.86,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030868",
+      "distrito": "Sacomã",
+      "populacao_censo_2022": 261436,
+      "pontos_categoria": 42,
+      "pontos_confianca_alta": 31,
+      "percentual_confianca_alta": 73.81,
+      "oferta_por_10mil": 1.6065,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.4877,
+      "populacao_relativa": 0.9583,
+      "score_triagem_0_100": 69.359,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030830",
+      "distrito": "Grajaú",
+      "populacao_censo_2022": 384873,
+      "pontos_categoria": 70,
+      "pontos_confianca_alta": 51,
+      "percentual_confianca_alta": 72.86,
+      "oferta_por_10mil": 1.8188,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.42,
+      "populacao_relativa": 1.0,
+      "score_triagem_0_100": 67.374,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030811",
+      "distrito": "Brasilândia",
+      "populacao_censo_2022": 243273,
+      "pontos_categoria": 40,
+      "pontos_confianca_alta": 26,
+      "percentual_confianca_alta": 65.0,
+      "oferta_por_10mil": 1.6442,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.4756,
+      "populacao_relativa": 0.9271,
+      "score_triagem_0_100": 67.314,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030819",
+      "distrito": "Capão Redondo",
+      "populacao_censo_2022": 270767,
+      "pontos_categoria": 49,
+      "pontos_confianca_alta": 36,
+      "percentual_confianca_alta": 73.47,
+      "oferta_por_10mil": 1.8097,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.4229,
+      "populacao_relativa": 0.9792,
+      "score_triagem_0_100": 66.626,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    },
+    {
+      "cd_dist": "355030858",
+      "distrito": "Pedreira",
+      "populacao_censo_2022": 163586,
+      "pontos_categoria": 23,
+      "pontos_confianca_alta": 15,
+      "percentual_confianca_alta": 65.22,
+      "oferta_por_10mil": 1.406,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.5516,
+      "populacao_relativa": 0.8021,
+      "score_triagem_0_100": 66.12,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ]
+    }
+  ]
+}
