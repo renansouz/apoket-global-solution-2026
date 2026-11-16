@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data" / "raw"
 INPUTS = {
     "ibge_malha_sp": RAW / "ibge" / "SP_setores_CD2022.gpkg",
-    "ibge_agregados_basico": RAW / "ibge" / "Agregados_por_setores_basico_BR_20260520.zip",
+    "ibge_agregados_basico": RAW / "ibge" / "Agregados_por_setores_basico_BR.csv",
     "osm_overpass": RAW / "osm" / "overpass_pharmacy_gym_sp.json",
     "overture_places": RAW / "overture" / "places_pharmacy_gym_sp_2026-10-21.0.parquet",
 }
