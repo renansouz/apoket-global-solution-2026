@@ -612,4 +612,114 @@ A análise espacial demonstrou que o APOKET consegue diferenciar a oferta comerc
 A solução, portanto, apresenta uma base analítica funcional para apoiar a identificação de regiões que merecem investigação comercial, mantendo separadas as evidências disponíveis das hipóteses sobre viabilidade de novos negócios.
 
 **Situação:** validação técnica concluída para os cenários executados. Homologação científica e comercial ampla ainda depende de análises adicionais e confirmação da qualidade dos dados em campo.
+
+## 14. Validação operacional final
+
+### 14.1. Ambiente e versão utilizada
+
+A validação do módulo de Análise Exploratória de Dados e Machine Learning v2 foi realizada em ambiente Debian, utilizando Python 3.11.2 e scikit-learn 1.9.1.
+
+O código foi executado a partir da branch `main`, sincronizada com `origin/main`, no commit `7a38c18`.
+
+O módulo principal utilizado foi `src/citizentech/ml/apoket_ml_v2.py`.
+
+### 14.2. Integridade e reprodutibilidade dos dados
+
+Foram verificados quatro conjuntos analíticos exportados pelo ETL:
+
+| Conjunto | Registros |
+|---|---:|
+| `distritos_eda_ml.parquet` | 96 |
+| `oferta_categorias.parquet` | 148.704 |
+| `observasampa_economia_historico.parquet` | 6.144 |
+| `cobertura_fontes_distritos.parquet` | 96 |
+
+A auditoria confirmou a integridade dos 96 códigos distritais, a compatibilidade dos hashes SHA-256 com os metadados do treinamento e a reprodução das 35 sinalizações IQR em 21 distritos.
+
+Essas evidências demonstram consistência da execução com o snapshot analisado. Comparações entre máquinas dependem da utilização das mesmas versões dos arquivos de origem.
+
+### 14.3. Treinamento e avaliação
+
+Foram registrados 102 experimentos, contemplando diferentes conjuntos de atributos e configurações dos algoritmos K-Means, agrupamento aglomerativo e HDBSCAN.
+
+O modelo candidato selecionado permaneceu o experimento C, com K-Means e dois clusters, apresentando os seguintes resultados:
+
+| Métrica | Resultado |
+|---|---:|
+| Silhouette Score | 0,383669 |
+| Estabilidade ARI | 0,966665 |
+| Davies–Bouldin | 1,016498 |
+| Calinski–Harabasz | 76,177781 |
+| Distritos no cluster 0 | 45 |
+| Distritos no cluster 1 | 51 |
+| Ruído | 0% |
+
+A seleção considerou a separação, a estabilidade, o equilíbrio dos agrupamentos e sua interpretabilidade. A configuração permanece identificada como `candidato_pendente_revisao_humana`.
+
+### 14.4. Validação do recomendador
+
+A função `apoket_ml_v2.recomendar()` foi executada diretamente em Python, utilizando dados reais do projeto.
+
+Os testes confirmaram que a função aceita os parâmetros de nível, categoria, distrito e controle de gravação, e retorna um dicionário compatível com serialização JSON.
+
+Os scores de triagem para os 96 distritos foram recalculados e comparados com os valores retornados pelo recomendador, respeitando tolerâncias de arredondamento.
+
+A fórmula utilizada é:
+
+**Score = 100 × (0,5625 × lacuna relativa + 0,4375 × população relativa)**
+
+A ausência de dados de competitividade local por endereço exige a utilização apenas dos dois componentes distritais observados. O resultado não constitui previsão de faturamento, lucratividade ou sucesso empresarial.
+
+### 14.5. Três exemplos reais de recomendação
+
+Foram produzidas recomendações para a categoria `gym`, no nível `taxonomia`, considerando três distritos de São Paulo.
+
+| Indicador | Cidade Tiradentes | Itaquera | Moema |
+|---|---:|---:|---:|
+| População — Censo 2022 | 194.177 | 210.960 | 81.899 |
+| Academias mapeadas | 19 | 54 | 124 |
+| Registros de confiança alta | 14 | 43 | 75 |
+| Oferta por 10 mil habitantes | 0,9785 | 2,5597 | 15,1406 |
+| Lacuna relativa | 0,6880 | 0,1837 | 0,0000 |
+| Score de triagem | 76,067 | 49,069 | 14,128 |
+| Cluster ML v2 | 0 | 0 | 1 |
+
+A referência municipal da categoria foi de 3,1357 academias mapeadas por 10 mil habitantes.
+
+Cidade Tiradentes apresentou a maior lacuna relativa entre os três exemplos, indicando menor disponibilidade comercial registrada por habitante. Itaquera apresentou uma posição intermediária na triagem. Moema apresentou oferta mapeada por habitante superior à referência municipal, não recebendo contribuição do componente de lacuna relativa.
+
+Os resultados demonstram a capacidade do APOKET de distinguir situações comerciais entre distritos. Entretanto, não comprovam demanda reprimida nem a viabilidade econômica de abertura de estabelecimentos.
+
+Os exemplos foram exportados em:
+
+- `reports/ml_v2/exemplos_recomendacoes_3_distritos.json`
+- `reports/ml_v2/exemplos_recomendacoes_3_distritos.csv`
+
+### 14.6. Testes automatizados
+
+Foi executado o arquivo `tests/test_apoket_entrega_v2.py`.
+
+**Resultado:** cinco testes aprovados, um ignorado e nenhuma falha.
+
+Os testes aprovados cobriram normalização de nomes distritais, integridade dos 96 distritos, rejeição de agrupamento excessivamente desequilibrado, consulta por nome e tratamento de categoria inválida.
+
+O teste `test_competitividade_postgis` foi ignorado nessa execução. Portanto, a cobertura automatizada espacial não deve ser apresentada como integralmente aprovada nessa rodada.
+
+### 14.7. Integração com a aplicação e o agente Lupa
+
+O módulo disponibiliza a função `apoket_ml_v2.recomendar()` para consumo por componentes Python.
+
+Foi identificada no backend a ferramenta `consultar_ml_territorial`, registrada em `backend/lupa_agent.py`, com chamada direta ao recomendador utilizando `salvar=False`.
+
+A importação e o funcionamento isolado do recomendador foram validados. Também foram corrigidos erros de sintaxe em arquivos do backend, posteriormente aprovados pela compilação Python.
+
+A execução completa do fluxo HTTP, agente Lupa, ferramenta de ML e frontend não foi homologada nesta rodada, pois depende do ambiente e das credenciais administradas pelo integrante responsável pelo agente.
+
+Assim, **a interface do ML está validada e disponível; a homologação ponta a ponta da Lupa permanece sob responsabilidade da equipe de integração**.
+
+### 14.8. Conclusão operacional
+
+A validação confirmou que o módulo APOKET EDA e ML v2 apresenta resultados consistentes e reproduzíveis para o snapshot utilizado, com treinamento executável, artefatos íntegros, avaliação dos agrupamentos e recomendações distritais calculadas a partir de dados reais.
+
+Os resultados estão disponíveis para análise, integração e apresentação, observadas as limitações metodológicas e as pendências específicas de homologação do sistema completo.
 <!-- APOKET_V2_FIM -->

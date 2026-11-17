@@ -1450,43 +1450,7 @@ Não continue para as próximas migrations se a anterior falhar.
 
 ---
 
-# FASE 15 — Checklist de conclusão
-
-Antes de entregar os dados ao outro integrante, confirme:
-
-- [ ] Ambiente Python configurado.
-- [ ] Docker Desktop funcionando.
-- [ ] Arquivos brutos corretamente distribuídos em `data/raw`.
-- [ ] Oito CSVs do IBGE disponíveis.
-- [ ] Dois GeoPackages do IBGE disponíveis.
-- [ ] IPVS disponível.
-- [ ] Dois JSONs ObservaSampa disponíveis.
-- [ ] Dez arquivos originais da Receita disponíveis.
-- [ ] Overture versionado disponível.
-- [ ] Auditoria concluída.
-- [ ] Processamento das fontes concluído.
-- [ ] Integração IBGE concluída.
-- [ ] Tratamento IPVS concluído.
-- [ ] Tratamento ObservaSampa concluído.
-- [ ] Tratamento Receita Federal concluído.
-- [ ] Migrations 001–006 aplicadas.
-- [ ] Distritos e setores carregados.
-- [ ] Geometrias carregadas e válidas.
-- [ ] IPVS, demografia e ObservaSampa carregados.
-- [ ] Receita e Overture carregados.
-- [ ] Migrations 007, 008 e 009 aplicadas.
-- [ ] Renda distrital carregada.
-- [ ] Migration 010 aplicada.
-- [ ] Funções e indicadores comerciais disponíveis.
-- [ ] `fechar_etl.py` concluído.
-- [ ] Snapshots Parquet verificados.
-- [ ] Manifesto de fechamento disponível.
-- [ ] ML v2 consegue ler os dados.
-- [ ] Nenhuma fonte original foi alterada.
-
----
-
-# FASE 16 — Resumo da ordem de execução
+# FASE 15 — Resumo da ordem de execução
 
 **Use esta seção como roteiro depois de compreender as fases anteriores.**
 

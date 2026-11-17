@@ -24,12 +24,8 @@ import pandas as pd
 import sklearn
 from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import (
-    adjusted_rand_score,
-    calinski_harabasz_score,
-    davies_bouldin_score,
-    silhouette_score,
-)
+from sklearn.metrics import (adjusted_rand_score, calinski_harabasz_score,
+                             davies_bouldin_score, silhouette_score)
 from sklearn.preprocessing import RobustScaler
 
 try:

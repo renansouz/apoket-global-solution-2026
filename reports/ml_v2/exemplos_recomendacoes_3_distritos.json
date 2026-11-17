@@ -1,0 +1,71 @@
+{
+  "versao": "apoket_recomendacao_v2",
+  "tipo": "triagem_distrital",
+  "categoria": "gym",
+  "nivel": "taxonomia",
+  "pesos_renormalizados": {
+    "lacuna": 0.5625,
+    "populacao": 0.4375
+  },
+  "competitividade_local_disponivel": false,
+  "referencia_municipal_10mil": 3.1357,
+  "resultados": [
+    {
+      "cd_dist": "355030825",
+      "distrito": "Cidade Tiradentes",
+      "populacao_censo_2022": 194177,
+      "pontos_categoria": 19,
+      "pontos_confianca_alta": 14,
+      "percentual_confianca_alta": 73.68,
+      "oferta_por_10mil": 0.9785,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.688,
+      "populacao_relativa": 0.8542,
+      "score_triagem_0_100": 76.067,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ],
+      "cluster_ml_v2": 0
+    },
+    {
+      "cd_dist": "355030837",
+      "distrito": "Itaquera",
+      "populacao_censo_2022": 210960,
+      "pontos_categoria": 54,
+      "pontos_confianca_alta": 43,
+      "percentual_confianca_alta": 79.63,
+      "oferta_por_10mil": 2.5597,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.1837,
+      "populacao_relativa": 0.8854,
+      "score_triagem_0_100": 49.069,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ],
+      "cluster_ml_v2": 0
+    },
+    {
+      "cd_dist": "355030832",
+      "distrito": "Moema",
+      "populacao_censo_2022": 81899,
+      "pontos_categoria": 124,
+      "pontos_confianca_alta": 75,
+      "percentual_confianca_alta": 60.48,
+      "oferta_por_10mil": 15.1406,
+      "referencia_municipal_por_10mil": 3.1357,
+      "lacuna_relativa": 0.0,
+      "populacao_relativa": 0.3229,
+      "score_triagem_0_100": 14.128,
+      "avisos": [
+        "Oferta mapeada não corresponde necessariamente ao total real de estabelecimentos.",
+        "Índice exploratório não prevê lucro.",
+        "Concorrência por raio não foi calculada neste diagnóstico distrital."
+      ],
+      "cluster_ml_v2": 1
+    }
+  ]
+}

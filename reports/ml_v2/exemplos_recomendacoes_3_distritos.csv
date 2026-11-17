@@ -1,0 +1,4 @@
+﻿distrito,cd_dist,cluster_ml_v2,populacao_censo_2022,pontos_categoria,pontos_confianca_alta,oferta_por_10mil,referencia_municipal_por_10mil,lacuna_relativa,populacao_relativa,score_triagem_0_100
+Cidade Tiradentes,355030825,0,194177,19,14,0.9785,3.1357,0.688,0.8542,76.067
+Itaquera,355030837,0,210960,54,43,2.5597,3.1357,0.1837,0.8854,49.069
+Moema,355030832,1,81899,124,75,15.1406,3.1357,0.0,0.3229,14.128

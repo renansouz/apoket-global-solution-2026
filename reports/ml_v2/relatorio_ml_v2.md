@@ -12,7 +12,7 @@ Métricas:
 
 ```json
 {
-  "silhouette": 0.3836693230401831,
+  "silhouette": 0.38366932304018314,
   "estabilidade_ari": 0.9666653200340998,
   "davies_bouldin": 1.0164982804028388,
   "calinski_harabasz": 76.1777807276357,
