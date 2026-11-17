@@ -34,6 +34,7 @@ logs/
 tmp/
 temp/
 
+
 # Backups gerados durante correções
 *.backup_*.py
 *.backup_*.ipynb
@@ -70,3 +71,8 @@ Thumbs.db
 frontend/node_modules/
 node_modules/
 frontend/dist/
+
+# Diretórios locais de ETL, modelos e relatórios
+src/etl/
+models/apoket_v2
+reports/

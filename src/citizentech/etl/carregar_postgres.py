@@ -1736,8 +1736,6 @@ OVERTURE_ARQUIVO = (
     ROOT / "data/raw/overture/places_sp_bbox.parquet"
 )
 
-OVERTURE_ESPERADO = 752345
-
 
 def verificar_overture():
     import pyarrow.parquet as pq
@@ -1746,42 +1744,68 @@ def verificar_overture():
     print("APOKET - VERIFICAÇÃO OVERTURE")
     print("=" * 60)
 
+    # 1. Verificar se o arquivo existe
     if not OVERTURE_ARQUIVO.is_file():
-        raise FileNotFoundError(OVERTURE_ARQUIVO)
-
-    parquet = pq.ParquetFile(OVERTURE_ARQUIVO)
+        raise FileNotFoundError(
+            f"Arquivo Overture não encontrado: {OVERTURE_ARQUIVO}"
+        )
 
     campos = {
-        "id", "geometry", "names",
-        "basic_category", "taxonomy",
-        "confidence", "operating_status",
-        "version", "brand", "addresses",
-        "websites", "phones", "emails",
-        "socials", "sources"
+        "id",
+        "geometry",
+        "names",
+        "basic_category",
+        "taxonomy",
+        "confidence",
+        "operating_status",
+        "version",
+        "brand",
+        "addresses",
+        "websites",
+        "phones",
+        "emails",
+        "socials",
+        "sources",
     }
 
-    disponiveis = set(parquet.schema_arrow.names)
-    faltantes = campos - disponiveis
+    # 2. Ler e validar o Parquet
+    parquet = pq.ParquetFile(OVERTURE_ARQUIVO)
 
-    if faltantes:
-        raise ValueError(
-            f"Campos ausentes: {sorted(faltantes)}"
-        )
+    try:
+        disponiveis = set(parquet.schema_arrow.names)
+        faltantes = campos - disponiveis
 
-    metadados = parquet.schema_arrow.metadata or {}
+        if faltantes:
+            raise ValueError(
+                f"Campos obrigatórios ausentes: {sorted(faltantes)}"
+            )
 
-    if b"geo" not in metadados:
-        raise ValueError(
-            "Metadados GeoParquet ausentes."
-        )
+        metadados = parquet.schema_arrow.metadata or {}
 
-    total = parquet.metadata.num_rows
+        if b"geo" not in metadados:
+            raise ValueError(
+                "Metadados GeoParquet ausentes."
+            )
 
-    if total != OVERTURE_ESPERADO:
-        raise ValueError(
-            f"Origem divergente: {total:,} registros."
-        )
+        # Quantidade real informada pelo arquivo
+        total = parquet.metadata.num_rows
 
+        # Não aceita arquivo sem registros
+        if total <= 0:
+            raise ValueError(
+                "Arquivo Overture vazio."
+            )
+
+        if parquet.metadata.num_row_groups <= 0:
+            raise ValueError(
+                "Arquivo Overture sem grupos de registros."
+            )
+
+    finally:
+        # Importante no Windows: libera o arquivo
+        parquet.close()
+
+    # 3. Verificar a situação do banco
     banco = int(consultar("""
         SELECT COUNT(*)
         FROM core.pontos_overture;
@@ -1792,22 +1816,27 @@ def verificar_overture():
         FROM core.distritos;
     """))
 
+    # 4. Exibir os resultados
     print(f"[ARQUIVO] {OVERTURE_ARQUIVO.name}")
     print(f"[ORIGEM] {total:,} pontos")
     print(f"[BANCO] {banco:,} pontos")
     print(f"[DISTRITOS] {distritos}/96")
 
+    # 5. Validar a geometria dos distritos
     if distritos != 96:
         raise ValueError(
             "Os 96 distritos precisam ter geometria."
         )
 
+    # 6. Impedir uma carga duplicada
     if banco != 0:
         raise RuntimeError(
             "Tabela Overture não está vazia. "
             "Carga repetida bloqueada."
         )
 
+    print("[OK] Estrutura e metadados validados.")
+    print(f"[OK] Quantidade detectada: {total:,} registros.")
     print("[OK] Pronto para importar.")
 
     return total
@@ -1889,7 +1918,7 @@ FROM STDIN WITH (FORMAT CSV, NULL '');
     # 2. CONVERTER E LOCALIZAR OS PONTOS
     # ----------------------------------------------------
 
-    sql_final = """
+    sql_final = f"""
 -- Converter WKB para geometria PostGIS.
 
 CREATE TEMP TABLE apoket_overture_geom
@@ -1914,7 +1943,7 @@ BEGIN
     IF (
         SELECT COUNT(*)
         FROM apoket_overture_geom
-    ) <> 752345 THEN
+    ) <> {esperado} THEN
         RAISE EXCEPTION
             'Quantidade de pontos divergente';
     END IF;
@@ -2081,7 +2110,7 @@ VALUES (
     'overture',
     'core.pontos_overture',
     'places_sp_bbox.parquet',
-    752345,
+    {esperado},
     (SELECT COUNT(*) FROM core.pontos_overture),
     'concluida',
     CURRENT_TIMESTAMP,

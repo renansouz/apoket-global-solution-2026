@@ -2,11 +2,10 @@ langgraph
 langchain-core
 python-dotenv
 psycopg[binary]
+duckdb
 pydantic
 fastapi
 uvicorn
-
-# Instale APENAS o provedor que for usar (todos gratuitos):
-langchain-groq              # LUPA_PROVIDER=groq   (padrão)
+langchain-groq              # provedor padrão (grátis)
 # langchain-google-genai    # LUPA_PROVIDER=gemini
 # langchain-ollama          # LUPA_PROVIDER=ollama
