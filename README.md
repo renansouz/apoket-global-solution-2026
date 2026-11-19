@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo-slogan.jpeg" alt="APOKET: Onde abrir. Onde falta. Onde importa." width="360">
+<img src="assets/logo-slogan.jpeg" alt="APOKET: Onde abrir. Onde falta. Onde importa." width="560">
 
 <br><br>
 
