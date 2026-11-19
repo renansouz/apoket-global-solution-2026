@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../../shared/ui/Button.jsx';
 import useInView from '../hooks/useInView.js';
-import greeting from '../../../assets/landing/lupa/lupa-greeting.webp';
-import listening from '../../../assets/landing/lupa/lupa-listening.webp';
-import thinking from '../../../assets/landing/lupa/lupa-thinking.webp';
-import speaking from '../../../assets/landing/lupa/lupa-speaking.webp';
-import success from '../../../assets/landing/lupa/lupa-success.webp';
-import uncertain from '../../../assets/landing/lupa/lupa-uncertain.webp';
-import capture from '../../../assets/landing/captures/mapa-ficha.webp';
+import greeting from '../../../assets/landing/lupa/lupa-greeting.png';
+import listening from '../../../assets/landing/lupa/lupa-listening.png';
+import thinking from '../../../assets/landing/lupa/lupa-thinking.png';
+import speaking from '../../../assets/landing/lupa/lupa-speaking.png';
+import success from '../../../assets/landing/lupa/lupa-success.png';
+import uncertain from '../../../assets/landing/lupa/lupa-uncertain.png';
+import capture from '../../../assets/landing/captures/mapa-ficha.png';
 
 const STATES = [
   { key: 'greeting', label: 'Boas-vindas', img: greeting, text: 'Você chega com uma dúvida sobre o território, sem precisar saber de onde vêm os dados.' },
@@ -65,7 +65,7 @@ export default function LandingLupa() {
         <figure className="lp-lupa__figure">
           <img
             src={capture}
-            width="1600"
+            width="1300"
             height="1000"
             loading="lazy"
             alt="Captura do APOKET: ficha territorial de Itaquera ao lado do mapa de população dos distritos."

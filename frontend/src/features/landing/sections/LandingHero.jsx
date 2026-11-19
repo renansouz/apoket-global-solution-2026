@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Button from '../../../shared/ui/Button.jsx';
-import lupaGreeting from '../../../assets/landing/lupa/lupa-greeting.webp';
+import lupaGreeting from '../../../assets/landing/lupa/lupa-greeting.png';
 import { MAP_DISTRICTS, MAP_POINTS, MAP_VIEWBOX } from '../data/landingMap.js';
 
 const BORDERS = MAP_DISTRICTS.map((district) => district.d).join('');
