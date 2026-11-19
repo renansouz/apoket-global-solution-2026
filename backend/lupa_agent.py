@@ -729,3 +729,23 @@ if __name__ == "__main__":
     while (q := input("\nVocê: ").strip()) and q.lower() != "sair":
         out = ask_lupa(q, sid)
         print("\nLupa:", out["resposta_texto"], "\n", json.dumps(out["metadados"], ensure_ascii=False))
+
+def _sanitizar_resposta_texto(texto: str) -> tuple[str, bool]:
+    if not texto:
+        return "Não foi possível gerar a resposta analítica.", True
+    import unicodedata
+    def _limpar(s):
+        return ''.join(c for c in unicodedata.normalize('NFKD', str(s)) if not unicodedata.combining(c)).casefold()
+    t_clean = _limpar(texto)
+    proibidos = [
+        "demanda", "lucro", "lucrativ", "rentab", "oportunidade",
+        "garante", "garantia", "potencial de crescimento", "concorrencia e leve",
+        "concorrencia baixa", "concorrencia menor", "sem concorrencia",
+        "boa escolha", "otima escolha", "vale a pena"
+    ]
+    for p in proibidos:
+        if p in t_clean:
+            return f"O distrito apresenta prioridade de investigação para esta categoria. A oferta mapeada é calculada segundo os critérios territoriais do APOKET. Esta é uma prioridade de investigação, não garantia de mercado.", True
+    if texto.strip().endswith('?'):
+        texto = texto.strip().rstrip('?') + '.'
+    return texto, False

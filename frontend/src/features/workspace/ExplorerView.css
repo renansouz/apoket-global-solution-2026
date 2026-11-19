@@ -1,0 +1,410 @@
+.explorer {
+  --sheet-h: 0px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--panel-width) minmax(0, 1fr);
+  grid-template-areas: 'panel map';
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ---------- mapa e barra de camadas ---------- */
+
+.explorer__map-area {
+  grid-area: map;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.explorer__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.explorer__control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.explorer__control label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.explorer__control select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.explorer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.explorer__chip {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.explorer__chip:hover {
+  background: var(--surface-2);
+}
+
+.explorer__chip[aria-pressed='true'] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.explorer__map {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.explorer__map-message {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- painel ---------- */
+
+.explorer__panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+  border-right: var(--border-width) solid var(--border);
+}
+
+.explorer__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.explorer__head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.explorer__title {
+  overflow: hidden;
+  font-size: var(--text-lg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer__sub {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer__sheet-controls {
+  display: none;
+  gap: var(--space-1);
+}
+
+.explorer__sheet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  background: transparent;
+  color: var(--text);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.explorer__sheet-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.explorer__sheet-btn:disabled {
+  color: var(--text-muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.explorer__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.explorer__tab {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background: transparent;
+  color: var(--text-muted);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.explorer__tab:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.explorer__tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--brand);
+  font-weight: var(--weight-semibold);
+}
+
+.explorer__tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.explorer__pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+.explorer__pane[hidden] {
+  display: none;
+}
+
+.explorer__pane--lupa {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.explorer__pane--districts {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.explorer__search {
+  flex: 1;
+  min-height: 0;
+}
+
+.explorer__empty {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* A conversa, reaproveitada dentro do painel: sem largura máxima nem altura de página. */
+.explorer__pane--lupa .workspace {
+  flex: 1;
+  max-width: none;
+  min-height: 0;
+  padding: 0 var(--space-3);
+}
+
+.explorer__pane--lupa .workspace__hero {
+  padding-top: var(--space-4);
+}
+
+.explorer__pane--lupa .workspace__hero h1 {
+  font-size: var(--text-2xl);
+}
+
+/* ---------- mobile: o painel vira bottom sheet ---------- */
+
+@media (max-width: 767px) {
+  .explorer {
+    display: block;
+  }
+
+  .explorer[data-sheet='compact'] {
+    --sheet-h: 76px;
+  }
+
+  .explorer[data-sheet='half'] {
+    --sheet-h: calc(var(--viewport-height) * 0.45);
+  }
+
+  .explorer[data-sheet='full'] {
+    --sheet-h: calc(var(--viewport-height) * 0.78);
+  }
+
+  .explorer__map-area {
+    position: absolute;
+    inset: 0;
+  }
+
+  .explorer__panel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-sheet);
+    height: min(var(--sheet-h), 100%);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--bg);
+    border-top: var(--border-width) solid var(--border-strong);
+    border-right: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .explorer__head {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .explorer__sheet-controls {
+    display: flex;
+  }
+
+  .explorer[data-sheet='compact'] .explorer__tabs,
+  .explorer[data-sheet='compact'] .explorer__pane {
+    display: none;
+  }
+
+  /* A legenda acompanha a altura do sheet e some quando ele está expandido. */
+  .explorer .tmap-legend {
+    bottom: calc(var(--sheet-h) + var(--space-3));
+    max-height: 40%;
+  }
+
+  .explorer[data-sheet='full'] .tmap-legend {
+    display: none;
+  }
+}
+
+/* ---------- barra compacta do bottom sheet ---------- */
+
+.explorer__summary,
+.explorer__details-btn,
+.explorer__exit-short {
+  display: none;
+}
+
+.explorer__summary {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .explorer[data-sheet='compact'] {
+    --sheet-h: 88px;
+  }
+
+  .explorer__exit .btn {
+    min-height: var(--touch-target);
+  }
+
+  .explorer__exit-long {
+    display: none;
+  }
+
+  .explorer__exit-short {
+    display: inline;
+  }
+
+  .explorer[data-sheet='compact'] .explorer__sub--code,
+  .explorer[data-sheet='compact'] .explorer__exit,
+  .explorer[data-sheet='compact'] .explorer__sheet-controls {
+    display: none;
+  }
+
+  .explorer[data-sheet='compact'] .explorer__summary {
+    display: block;
+  }
+
+  .explorer[data-sheet='compact'] .explorer__details-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0 var(--space-4);
+    background: var(--brand);
+    color: var(--on-brand);
+    border: 0;
+    border-radius: var(--radius-md);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+
+  .explorer__details-btn:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+/* ---------- quarta aba (Comparar) ---------- */
+
+.explorer__tabs {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.explorer__tab {
+  font-size: var(--text-sm);
+}
+
+/* ---------- escolha do segundo distrito pelo mapa ---------- */
+
+.explorer__pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  border-bottom: var(--border-width) solid var(--border-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}

@@ -1,0 +1,1575 @@
+{
+  "meta": {
+    "versao": "apoket_recomendacao_v2",
+    "tipo": "triagem_distrital",
+    "gerado_em": "2026-11-19T00:06:19+00:00",
+    "nivel_categoria": "taxonomia",
+    "formula": "100 * (0,5625 * lacuna_relativa + 0,4375 * populacao_relativa)",
+    "pesos_renormalizados": {
+      "lacuna": 0.5625,
+      "populacao": 0.4375
+    },
+    "competitividade_local_disponivel": false,
+    "interpretacao": "Prioridade de investigacao territorial. Nao e probabilidade de lucro nem previsao de demanda.",
+    "limitacoes": [
+      "Concorrencia por raio nao entra no calculo.",
+      "Distrito com zero pontos mapeados tem lacuna maxima; isso nao prova ausencia de oferta.",
+      "Pontos mapeados nao equivalem a estabelecimentos em funcionamento."
+    ],
+    "distritos": 96
+  },
+  "categorias": {
+    "pharmacy": {
+      "nivel": "taxonomia",
+      "total_pontos_categoria": 3452,
+      "referencia_municipal_10mil": 3.0143,
+      "distritos_com_zero_pontos": 0,
+      "scores": {
+        "355030830": {
+          "score": 76.727,
+          "lacuna_relativa": 0.5863,
+          "populacao_relativa": 1.0,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 1.2472,
+          "posicao_score_decrescente": 1
+        },
+        "355030842": {
+          "score": 75.161,
+          "lacuna_relativa": 0.6394,
+          "populacao_relativa": 0.8958,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 1.0869,
+          "posicao_score_decrescente": 2
+        },
+        "355030819": {
+          "score": 74.967,
+          "lacuna_relativa": 0.5712,
+          "populacao_relativa": 0.9792,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 1.2926,
+          "posicao_score_decrescente": 3
+        },
+        "355030825": {
+          "score": 74.399,
+          "lacuna_relativa": 0.6583,
+          "populacao_relativa": 0.8542,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 1.03,
+          "posicao_score_decrescente": 4
+        },
+        "355030858": {
+          "score": 74.23,
+          "lacuna_relativa": 0.6958,
+          "populacao_relativa": 0.8021,
+          "pontos_categoria": 15,
+          "oferta_por_10mil": 0.9169,
+          "posicao_score_decrescente": 5
+        },
+        "355030843": {
+          "score": 68.985,
+          "lacuna_relativa": 0.4567,
+          "populacao_relativa": 0.9896,
+          "pontos_categoria": 51,
+          "oferta_por_10mil": 1.6376,
+          "posicao_score_decrescente": 6
+        },
+        "355030876": {
+          "score": 68.548,
+          "lacuna_relativa": 0.4652,
+          "populacao_relativa": 0.9688,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 1.6122,
+          "posicao_score_decrescente": 7
+        },
+        "355030896": {
+          "score": 67.959,
+          "lacuna_relativa": 0.5762,
+          "populacao_relativa": 0.8125,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 1.2774,
+          "posicao_score_decrescente": 8
+        },
+        "355030811": {
+          "score": 67.661,
+          "lacuna_relativa": 0.4818,
+          "populacao_relativa": 0.9271,
+          "pontos_categoria": 38,
+          "oferta_por_10mil": 1.562,
+          "posicao_score_decrescente": 9
+        },
+        "355030855": {
+          "score": 67.36,
+          "lacuna_relativa": 0.5899,
+          "populacao_relativa": 0.7812,
+          "pontos_categoria": 19,
+          "oferta_por_10mil": 1.2363,
+          "posicao_score_decrescente": 10
+        },
+        "355030881": {
+          "score": 64.645,
+          "lacuna_relativa": 0.4768,
+          "populacao_relativa": 0.8646,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 1.5771,
+          "posicao_score_decrescente": 11
+        },
+        "355030822": {
+          "score": 63.571,
+          "lacuna_relativa": 0.401,
+          "populacao_relativa": 0.9375,
+          "pontos_categoria": 45,
+          "oferta_por_10mil": 1.8056,
+          "posicao_score_decrescente": 12
+        },
+        "355030846": {
+          "score": 63.188,
+          "lacuna_relativa": 0.3861,
+          "populacao_relativa": 0.9479,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 1.8506,
+          "posicao_score_decrescente": 13
+        },
+        "355030817": {
+          "score": 62.377,
+          "lacuna_relativa": 0.396,
+          "populacao_relativa": 0.9167,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 1.8208,
+          "posicao_score_decrescente": 14
+        },
+        "355030833": {
+          "score": 61.303,
+          "lacuna_relativa": 0.4903,
+          "populacao_relativa": 0.7708,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 1.5364,
+          "posicao_score_decrescente": 15
+        },
+        "355030831": {
+          "score": 59.463,
+          "lacuna_relativa": 0.6358,
+          "populacao_relativa": 0.5417,
+          "pontos_categoria": 12,
+          "oferta_por_10mil": 1.0977,
+          "posicao_score_decrescente": 16
+        },
+        "355030813": {
+          "score": 59.125,
+          "lacuna_relativa": 0.4678,
+          "populacao_relativa": 0.75,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 1.6043,
+          "posicao_score_decrescente": 17
+        },
+        "355030887": {
+          "score": 58.515,
+          "lacuna_relativa": 0.5055,
+          "populacao_relativa": 0.6875,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 1.4904,
+          "posicao_score_decrescente": 18
+        },
+        "355030863": {
+          "score": 58.444,
+          "lacuna_relativa": 0.3909,
+          "populacao_relativa": 0.8333,
+          "pontos_categoria": 33,
+          "oferta_por_10mil": 1.8361,
+          "posicao_score_decrescente": 19
+        },
+        "355030868": {
+          "score": 58.205,
+          "lacuna_relativa": 0.2894,
+          "populacao_relativa": 0.9583,
+          "pontos_categoria": 56,
+          "oferta_por_10mil": 2.142,
+          "posicao_score_decrescente": 20
+        },
+        "355030818": {
+          "score": 58.204,
+          "lacuna_relativa": 0.4595,
+          "populacao_relativa": 0.7396,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 1.6292,
+          "posicao_score_decrescente": 21
+        },
+        "355030847": {
+          "score": 56.402,
+          "lacuna_relativa": 0.5085,
+          "populacao_relativa": 0.6354,
+          "pontos_categoria": 19,
+          "oferta_por_10mil": 1.4816,
+          "posicao_score_decrescente": 22
+        },
+        "355030823": {
+          "score": 55.322,
+          "lacuna_relativa": 0.3273,
+          "populacao_relativa": 0.8438,
+          "pontos_categoria": 37,
+          "oferta_por_10mil": 2.0279,
+          "posicao_score_decrescente": 23
+        },
+        "355030865": {
+          "score": 54.153,
+          "lacuna_relativa": 0.4928,
+          "populacao_relativa": 0.6042,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 1.5288,
+          "posicao_score_decrescente": 24
+        },
+        "355030875": {
+          "score": 51.729,
+          "lacuna_relativa": 0.3282,
+          "populacao_relativa": 0.7604,
+          "pontos_categoria": 30,
+          "oferta_por_10mil": 2.025,
+          "posicao_score_decrescente": 25
+        },
+        "355030837": {
+          "score": 51.643,
+          "lacuna_relativa": 0.2294,
+          "populacao_relativa": 0.8854,
+          "pontos_categoria": 49,
+          "oferta_por_10mil": 2.3227,
+          "posicao_score_decrescente": 26
+        },
+        "355030867": {
+          "score": 51.393,
+          "lacuna_relativa": 0.3951,
+          "populacao_relativa": 0.6667,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 1.8233,
+          "posicao_score_decrescente": 27
+        },
+        "355030824": {
+          "score": 51.281,
+          "lacuna_relativa": 0.3688,
+          "populacao_relativa": 0.6979,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 1.9025,
+          "posicao_score_decrescente": 28
+        },
+        "355030838": {
+          "score": 50.761,
+          "lacuna_relativa": 0.1976,
+          "populacao_relativa": 0.9062,
+          "pontos_categoria": 52,
+          "oferta_por_10mil": 2.4188,
+          "posicao_score_decrescente": 29
+        },
+        "355030829": {
+          "score": 50.527,
+          "lacuna_relativa": 0.3473,
+          "populacao_relativa": 0.7083,
+          "pontos_categoria": 27,
+          "oferta_por_10mil": 1.9674,
+          "posicao_score_decrescente": 30
+        },
+        "355030828": {
+          "score": 50.502,
+          "lacuna_relativa": 0.4684,
+          "populacao_relativa": 0.5521,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 1.6024,
+          "posicao_score_decrescente": 31
+        },
+        "355030884": {
+          "score": 49.681,
+          "lacuna_relativa": 0.3161,
+          "populacao_relativa": 0.7292,
+          "pontos_categoria": 29,
+          "oferta_por_10mil": 2.0615,
+          "posicao_score_decrescente": 32
+        },
+        "355030883": {
+          "score": 49.104,
+          "lacuna_relativa": 0.2329,
+          "populacao_relativa": 0.8229,
+          "pontos_categoria": 39,
+          "oferta_por_10mil": 2.3122,
+          "posicao_score_decrescente": 33
+        },
+        "355030836": {
+          "score": 49.082,
+          "lacuna_relativa": 0.192,
+          "populacao_relativa": 0.875,
+          "pontos_categoria": 50,
+          "oferta_por_10mil": 2.4355,
+          "posicao_score_decrescente": 34
+        },
+        "355030844": {
+          "score": 44.585,
+          "lacuna_relativa": 0.2822,
+          "populacao_relativa": 0.6562,
+          "pontos_categoria": 28,
+          "oferta_por_10mil": 2.1637,
+          "posicao_score_decrescente": 35
+        },
+        "355030850": {
+          "score": 43.648,
+          "lacuna_relativa": 0.5167,
+          "populacao_relativa": 0.3333,
+          "pontos_categoria": 12,
+          "oferta_por_10mil": 1.4568,
+          "posicao_score_decrescente": 36
+        },
+        "355030873": {
+          "score": 39.343,
+          "lacuna_relativa": 0.0837,
+          "populacao_relativa": 0.7917,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 2.762,
+          "posicao_score_decrescente": 37
+        },
+        "355030857": {
+          "score": 39.244,
+          "lacuna_relativa": 0.5113,
+          "populacao_relativa": 0.2396,
+          "pontos_categoria": 11,
+          "oferta_por_10mil": 1.473,
+          "posicao_score_decrescente": 38
+        },
+        "355030821": {
+          "score": 37.977,
+          "lacuna_relativa": 0.4645,
+          "populacao_relativa": 0.2708,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 1.6142,
+          "posicao_score_decrescente": 39
+        },
+        "355030892": {
+          "score": 35.4,
+          "lacuna_relativa": 0.1918,
+          "populacao_relativa": 0.5625,
+          "pontos_categoria": 28,
+          "oferta_por_10mil": 2.4361,
+          "posicao_score_decrescente": 40
+        },
+        "355030803": {
+          "score": 34.996,
+          "lacuna_relativa": 0.4277,
+          "populacao_relativa": 0.25,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 1.7251,
+          "posicao_score_decrescente": 41
+        },
+        "355030861": {
+          "score": 34.818,
+          "lacuna_relativa": 0.3192,
+          "populacao_relativa": 0.3854,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 2.0521,
+          "posicao_score_decrescente": 42
+        },
+        "355030804": {
+          "score": 34.441,
+          "lacuna_relativa": 0.2963,
+          "populacao_relativa": 0.4062,
+          "pontos_categoria": 19,
+          "oferta_por_10mil": 2.1212,
+          "posicao_score_decrescente": 43
+        },
+        "355030839": {
+          "score": 34.193,
+          "lacuna_relativa": 0.3162,
+          "populacao_relativa": 0.375,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 2.0612,
+          "posicao_score_decrescente": 44
+        },
+        "355030894": {
+          "score": 33.375,
+          "lacuna_relativa": 0.1153,
+          "populacao_relativa": 0.6146,
+          "pontos_categoria": 33,
+          "oferta_por_10mil": 2.6667,
+          "posicao_score_decrescente": 45
+        },
+        "355030872": {
+          "score": 31.445,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.7188,
+          "pontos_categoria": 45,
+          "oferta_por_10mil": 3.26,
+          "posicao_score_decrescente": 46
+        },
+        "355030893": {
+          "score": 31.365,
+          "lacuna_relativa": 0.1525,
+          "populacao_relativa": 0.5208,
+          "pontos_categoria": 27,
+          "oferta_por_10mil": 2.5546,
+          "posicao_score_decrescente": 47
+        },
+        "355030827": {
+          "score": 30.642,
+          "lacuna_relativa": 0.164,
+          "populacao_relativa": 0.4896,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 2.5201,
+          "posicao_score_decrescente": 48
+        },
+        "355030859": {
+          "score": 29.622,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.6771,
+          "pontos_categoria": 44,
+          "oferta_por_10mil": 3.322,
+          "posicao_score_decrescente": 49
+        },
+        "355030895": {
+          "score": 29.479,
+          "lacuna_relativa": 0.2162,
+          "populacao_relativa": 0.3958,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 2.3626,
+          "posicao_score_decrescente": 50
+        },
+        "355030864": {
+          "score": 28.803,
+          "lacuna_relativa": 0.188,
+          "populacao_relativa": 0.4167,
+          "pontos_categoria": 22,
+          "oferta_por_10mil": 2.4477,
+          "posicao_score_decrescente": 51
+        },
+        "355030877": {
+          "score": 28.255,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.6458,
+          "pontos_categoria": 69,
+          "oferta_por_10mil": 5.3709,
+          "posicao_score_decrescente": 52
+        },
+        "355030890": {
+          "score": 27.344,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.625,
+          "pontos_categoria": 105,
+          "oferta_por_10mil": 8.2491,
+          "posicao_score_decrescente": 53
+        },
+        "355030851": {
+          "score": 26.377,
+          "lacuna_relativa": 0.0719,
+          "populacao_relativa": 0.5104,
+          "pontos_categoria": 29,
+          "oferta_por_10mil": 2.7975,
+          "posicao_score_decrescente": 54
+        },
+        "355030889": {
+          "score": 26.196,
+          "lacuna_relativa": 0.0525,
+          "populacao_relativa": 0.5312,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 2.856,
+          "posicao_score_decrescente": 55
+        },
+        "355030834": {
+          "score": 25.977,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5938,
+          "pontos_categoria": 49,
+          "oferta_por_10mil": 4.2143,
+          "posicao_score_decrescente": 56
+        },
+        "355030816": {
+          "score": 25.521,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5833,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 3.0192,
+          "posicao_score_decrescente": 57
+        },
+        "355030870": {
+          "score": 25.065,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5729,
+          "pontos_categoria": 88,
+          "oferta_por_10mil": 7.6066,
+          "posicao_score_decrescente": 58
+        },
+        "355030852": {
+          "score": 24.113,
+          "lacuna_relativa": 0.4206,
+          "populacao_relativa": 0.0104,
+          "pontos_categoria": 2,
+          "oferta_por_10mil": 1.7466,
+          "posicao_score_decrescente": 59
+        },
+        "355030891": {
+          "score": 22.264,
+          "lacuna_relativa": 0.0069,
+          "populacao_relativa": 0.5,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 2.9935,
+          "posicao_score_decrescente": 60
+        },
+        "355030860": {
+          "score": 20.964,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4792,
+          "pontos_categoria": 58,
+          "oferta_por_10mil": 5.6646,
+          "posicao_score_decrescente": 61
+        },
+        "355030805": {
+          "score": 20.721,
+          "lacuna_relativa": 0.0281,
+          "populacao_relativa": 0.4375,
+          "pontos_categoria": 28,
+          "oferta_por_10mil": 2.9296,
+          "posicao_score_decrescente": 62
+        },
+        "355030835": {
+          "score": 20.508,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4688,
+          "pontos_categoria": 115,
+          "oferta_por_10mil": 11.3354,
+          "posicao_score_decrescente": 63
+        },
+        "355030882": {
+          "score": 20.052,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4583,
+          "pontos_categoria": 34,
+          "oferta_por_10mil": 3.4151,
+          "posicao_score_decrescente": 64
+        },
+        "355030880": {
+          "score": 19.596,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4479,
+          "pontos_categoria": 83,
+          "oferta_por_10mil": 8.4178,
+          "posicao_score_decrescente": 65
+        },
+        "355030885": {
+          "score": 18.685,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4271,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 5.2069,
+          "posicao_score_decrescente": 66
+        },
+        "355030801": {
+          "score": 15.951,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3646,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 4.0798,
+          "posicao_score_decrescente": 67
+        },
+        "355030871": {
+          "score": 15.495,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3542,
+          "pontos_categoria": 102,
+          "oferta_por_10mil": 11.9509,
+          "posicao_score_decrescente": 68
+        },
+        "355030820": {
+          "score": 15.039,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3438,
+          "pontos_categoria": 39,
+          "oferta_por_10mil": 4.621,
+          "posicao_score_decrescente": 69
+        },
+        "355030856": {
+          "score": 14.161,
+          "lacuna_relativa": 0.2356,
+          "populacao_relativa": 0.0208,
+          "pontos_categoria": 4,
+          "oferta_por_10mil": 2.3043,
+          "posicao_score_decrescente": 70
+        },
+        "355030832": {
+          "score": 14.128,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3229,
+          "pontos_categoria": 95,
+          "oferta_por_10mil": 11.5997,
+          "posicao_score_decrescente": 71
+        },
+        "355030845": {
+          "score": 13.672,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3125,
+          "pontos_categoria": 78,
+          "oferta_por_10mil": 9.5286,
+          "posicao_score_decrescente": 72
+        },
+        "355030874": {
+          "score": 13.216,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3021,
+          "pontos_categoria": 32,
+          "oferta_por_10mil": 3.9501,
+          "posicao_score_decrescente": 73
+        },
+        "355030869": {
+          "score": 12.76,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2917,
+          "pontos_categoria": 34,
+          "oferta_por_10mil": 4.199,
+          "posicao_score_decrescente": 74
+        },
+        "355030853": {
+          "score": 12.305,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2812,
+          "pontos_categoria": 44,
+          "oferta_por_10mil": 5.4402,
+          "posicao_score_decrescente": 75
+        },
+        "355030848": {
+          "score": 11.393,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2604,
+          "pontos_categoria": 62,
+          "oferta_por_10mil": 8.2083,
+          "posicao_score_decrescente": 76
+        },
+        "355030815": {
+          "score": 10.026,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2292,
+          "pontos_categoria": 47,
+          "oferta_por_10mil": 6.6165,
+          "posicao_score_decrescente": 77
+        },
+        "355030849": {
+          "score": 9.57,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2188,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 4.693,
+          "posicao_score_decrescente": 78
+        },
+        "355030862": {
+          "score": 9.115,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2083,
+          "pontos_categoria": 74,
+          "oferta_por_10mil": 11.3593,
+          "posicao_score_decrescente": 79
+        },
+        "355030866": {
+          "score": 8.659,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1979,
+          "pontos_categoria": 57,
+          "oferta_por_10mil": 9.3711,
+          "posicao_score_decrescente": 80
+        },
+        "355030807": {
+          "score": 8.203,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1875,
+          "pontos_categoria": 47,
+          "oferta_por_10mil": 7.8302,
+          "posicao_score_decrescente": 81
+        },
+        "355030808": {
+          "score": 7.747,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1771,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 3.7645,
+          "posicao_score_decrescente": 82
+        },
+        "355030841": {
+          "score": 7.292,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1667,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 3.7918,
+          "posicao_score_decrescente": 83
+        },
+        "355030826": {
+          "score": 6.836,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1562,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 9.0321,
+          "posicao_score_decrescente": 84
+        },
+        "355030886": {
+          "score": 6.38,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1458,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 4.5639,
+          "posicao_score_decrescente": 85
+        },
+        "355030812": {
+          "score": 5.924,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1354,
+          "pontos_categoria": 38,
+          "oferta_por_10mil": 7.348,
+          "posicao_score_decrescente": 86
+        },
+        "355030888": {
+          "score": 5.469,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.125,
+          "pontos_categoria": 27,
+          "oferta_por_10mil": 5.76,
+          "posicao_score_decrescente": 87
+        },
+        "355030814": {
+          "score": 5.013,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1146,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 5.3141,
+          "posicao_score_decrescente": 88
+        },
+        "355030854": {
+          "score": 4.557,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1042,
+          "pontos_categoria": 22,
+          "oferta_por_10mil": 5.0355,
+          "posicao_score_decrescente": 89
+        },
+        "355030810": {
+          "score": 4.102,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0938,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 5.4194,
+          "posicao_score_decrescente": 90
+        },
+        "355030879": {
+          "score": 3.646,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0833,
+          "pontos_categoria": 12,
+          "oferta_por_10mil": 3.1537,
+          "posicao_score_decrescente": 91
+        },
+        "355030802": {
+          "score": 3.19,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0729,
+          "pontos_categoria": 22,
+          "oferta_por_10mil": 5.8888,
+          "posicao_score_decrescente": 92
+        },
+        "355030809": {
+          "score": 2.734,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0625,
+          "pontos_categoria": 14,
+          "oferta_por_10mil": 4.1766,
+          "posicao_score_decrescente": 93
+        },
+        "355030806": {
+          "score": 2.279,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0521,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 3.888,
+          "posicao_score_decrescente": 94
+        },
+        "355030840": {
+          "score": 1.823,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0417,
+          "pontos_categoria": 8,
+          "oferta_por_10mil": 3.2349,
+          "posicao_score_decrescente": 95
+        },
+        "355030878": {
+          "score": 1.367,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0312,
+          "pontos_categoria": 42,
+          "oferta_por_10mil": 17.6234,
+          "posicao_score_decrescente": 96
+        }
+      }
+    },
+    "gym": {
+      "nivel": "taxonomia",
+      "total_pontos_categoria": 3591,
+      "referencia_municipal_10mil": 3.1357,
+      "distritos_com_zero_pontos": 1,
+      "scores": {
+        "355030825": {
+          "score": 76.067,
+          "lacuna_relativa": 0.688,
+          "populacao_relativa": 0.8542,
+          "pontos_categoria": 19,
+          "oferta_por_10mil": 0.9785,
+          "posicao_score_decrescente": 1
+        },
+        "355030876": {
+          "score": 74.42,
+          "lacuna_relativa": 0.5696,
+          "populacao_relativa": 0.9688,
+          "pontos_categoria": 36,
+          "oferta_por_10mil": 1.3498,
+          "posicao_score_decrescente": 2
+        },
+        "355030843": {
+          "score": 73.624,
+          "lacuna_relativa": 0.5392,
+          "populacao_relativa": 0.9896,
+          "pontos_categoria": 45,
+          "oferta_por_10mil": 1.4449,
+          "posicao_score_decrescente": 3
+        },
+        "355030875": {
+          "score": 71.355,
+          "lacuna_relativa": 0.6771,
+          "populacao_relativa": 0.7604,
+          "pontos_categoria": 15,
+          "oferta_por_10mil": 1.0125,
+          "posicao_score_decrescente": 4
+        },
+        "355030842": {
+          "score": 70.86,
+          "lacuna_relativa": 0.563,
+          "populacao_relativa": 0.8958,
+          "pontos_categoria": 29,
+          "oferta_por_10mil": 1.3704,
+          "posicao_score_decrescente": 5
+        },
+        "355030868": {
+          "score": 69.359,
+          "lacuna_relativa": 0.4877,
+          "populacao_relativa": 0.9583,
+          "pontos_categoria": 42,
+          "oferta_por_10mil": 1.6065,
+          "posicao_score_decrescente": 6
+        },
+        "355030830": {
+          "score": 67.374,
+          "lacuna_relativa": 0.42,
+          "populacao_relativa": 1.0,
+          "pontos_categoria": 70,
+          "oferta_por_10mil": 1.8188,
+          "posicao_score_decrescente": 7
+        },
+        "355030811": {
+          "score": 67.314,
+          "lacuna_relativa": 0.4756,
+          "populacao_relativa": 0.9271,
+          "pontos_categoria": 40,
+          "oferta_por_10mil": 1.6442,
+          "posicao_score_decrescente": 8
+        },
+        "355030819": {
+          "score": 66.626,
+          "lacuna_relativa": 0.4229,
+          "populacao_relativa": 0.9792,
+          "pontos_categoria": 49,
+          "oferta_por_10mil": 1.8097,
+          "posicao_score_decrescente": 9
+        },
+        "355030858": {
+          "score": 66.12,
+          "lacuna_relativa": 0.5516,
+          "populacao_relativa": 0.8021,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 1.406,
+          "posicao_score_decrescente": 10
+        },
+        "355030847": {
+          "score": 65.865,
+          "lacuna_relativa": 0.6767,
+          "populacao_relativa": 0.6354,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 1.0137,
+          "posicao_score_decrescente": 11
+        },
+        "355030881": {
+          "score": 63.047,
+          "lacuna_relativa": 0.4484,
+          "populacao_relativa": 0.8646,
+          "pontos_categoria": 34,
+          "oferta_por_10mil": 1.7297,
+          "posicao_score_decrescente": 12
+        },
+        "355030817": {
+          "score": 61.413,
+          "lacuna_relativa": 0.3788,
+          "populacao_relativa": 0.9167,
+          "pontos_categoria": 46,
+          "oferta_por_10mil": 1.9478,
+          "posicao_score_decrescente": 13
+        },
+        "355030822": {
+          "score": 61.276,
+          "lacuna_relativa": 0.3602,
+          "populacao_relativa": 0.9375,
+          "pontos_categoria": 50,
+          "oferta_por_10mil": 2.0063,
+          "posicao_score_decrescente": 14
+        },
+        "355030833": {
+          "score": 61.215,
+          "lacuna_relativa": 0.4887,
+          "populacao_relativa": 0.7708,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 1.6032,
+          "posicao_score_decrescente": 15
+        },
+        "355030846": {
+          "score": 58.992,
+          "lacuna_relativa": 0.3115,
+          "populacao_relativa": 0.9479,
+          "pontos_categoria": 56,
+          "oferta_por_10mil": 2.159,
+          "posicao_score_decrescente": 16
+        },
+        "355030818": {
+          "score": 58.11,
+          "lacuna_relativa": 0.4578,
+          "populacao_relativa": 0.7396,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 1.7001,
+          "posicao_score_decrescente": 17
+        },
+        "355030896": {
+          "score": 57.969,
+          "lacuna_relativa": 0.3986,
+          "populacao_relativa": 0.8125,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 1.8857,
+          "posicao_score_decrescente": 18
+        },
+        "355030813": {
+          "score": 57.781,
+          "lacuna_relativa": 0.4439,
+          "populacao_relativa": 0.75,
+          "pontos_categoria": 25,
+          "oferta_por_10mil": 1.7438,
+          "posicao_score_decrescente": 19
+        },
+        "355030852": {
+          "score": 56.706,
+          "lacuna_relativa": 1.0,
+          "populacao_relativa": 0.0104,
+          "pontos_categoria": 0,
+          "oferta_por_10mil": 0.0,
+          "posicao_score_decrescente": 20
+        },
+        "355030855": {
+          "score": 56.58,
+          "lacuna_relativa": 0.3982,
+          "populacao_relativa": 0.7812,
+          "pontos_categoria": 29,
+          "oferta_por_10mil": 1.887,
+          "posicao_score_decrescente": 21
+        },
+        "355030836": {
+          "score": 56.084,
+          "lacuna_relativa": 0.3165,
+          "populacao_relativa": 0.875,
+          "pontos_categoria": 44,
+          "oferta_por_10mil": 2.1433,
+          "posicao_score_decrescente": 22
+        },
+        "355030824": {
+          "score": 53.968,
+          "lacuna_relativa": 0.4166,
+          "populacao_relativa": 0.6979,
+          "pontos_categoria": 25,
+          "oferta_por_10mil": 1.8294,
+          "posicao_score_decrescente": 23
+        },
+        "355030838": {
+          "score": 53.343,
+          "lacuna_relativa": 0.2435,
+          "populacao_relativa": 0.9062,
+          "pontos_categoria": 51,
+          "oferta_por_10mil": 2.3723,
+          "posicao_score_decrescente": 24
+        },
+        "355030884": {
+          "score": 52.445,
+          "lacuna_relativa": 0.3652,
+          "populacao_relativa": 0.7292,
+          "pontos_categoria": 28,
+          "oferta_por_10mil": 1.9904,
+          "posicao_score_decrescente": 25
+        },
+        "355030831": {
+          "score": 52.051,
+          "lacuna_relativa": 0.5041,
+          "populacao_relativa": 0.5417,
+          "pontos_categoria": 17,
+          "oferta_por_10mil": 1.5551,
+          "posicao_score_decrescente": 26
+        },
+        "355030887": {
+          "score": 51.571,
+          "lacuna_relativa": 0.3821,
+          "populacao_relativa": 0.6875,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 1.9376,
+          "posicao_score_decrescente": 27
+        },
+        "355030863": {
+          "score": 49.789,
+          "lacuna_relativa": 0.237,
+          "populacao_relativa": 0.8333,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 2.3926,
+          "posicao_score_decrescente": 28
+        },
+        "355030837": {
+          "score": 49.069,
+          "lacuna_relativa": 0.1837,
+          "populacao_relativa": 0.8854,
+          "pontos_categoria": 54,
+          "oferta_por_10mil": 2.5597,
+          "posicao_score_decrescente": 29
+        },
+        "355030844": {
+          "score": 48.92,
+          "lacuna_relativa": 0.3593,
+          "populacao_relativa": 0.6562,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 2.0091,
+          "posicao_score_decrescente": 30
+        },
+        "355030873": {
+          "score": 44.795,
+          "lacuna_relativa": 0.1806,
+          "populacao_relativa": 0.7917,
+          "pontos_categoria": 40,
+          "oferta_por_10mil": 2.5693,
+          "posicao_score_decrescente": 31
+        },
+        "355030865": {
+          "score": 43.069,
+          "lacuna_relativa": 0.2958,
+          "populacao_relativa": 0.6042,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 2.2083,
+          "posicao_score_decrescente": 32
+        },
+        "355030823": {
+          "score": 43.023,
+          "lacuna_relativa": 0.1086,
+          "populacao_relativa": 0.8438,
+          "pontos_categoria": 51,
+          "oferta_por_10mil": 2.7951,
+          "posicao_score_decrescente": 33
+        },
+        "355030872": {
+          "score": 42.211,
+          "lacuna_relativa": 0.1914,
+          "populacao_relativa": 0.7188,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 2.5355,
+          "posicao_score_decrescente": 34
+        },
+        "355030867": {
+          "score": 41.807,
+          "lacuna_relativa": 0.2247,
+          "populacao_relativa": 0.6667,
+          "pontos_categoria": 32,
+          "oferta_por_10mil": 2.431,
+          "posicao_score_decrescente": 35
+        },
+        "355030839": {
+          "score": 39.79,
+          "lacuna_relativa": 0.4157,
+          "populacao_relativa": 0.375,
+          "pontos_categoria": 16,
+          "oferta_por_10mil": 1.8322,
+          "posicao_score_decrescente": 36
+        },
+        "355030889": {
+          "score": 38.175,
+          "lacuna_relativa": 0.2655,
+          "populacao_relativa": 0.5312,
+          "pontos_categoria": 25,
+          "oferta_por_10mil": 2.3032,
+          "posicao_score_decrescente": 37
+        },
+        "355030864": {
+          "score": 36.559,
+          "lacuna_relativa": 0.3259,
+          "populacao_relativa": 0.4167,
+          "pontos_categoria": 19,
+          "oferta_por_10mil": 2.1139,
+          "posicao_score_decrescente": 38
+        },
+        "355030803": {
+          "score": 36.242,
+          "lacuna_relativa": 0.4499,
+          "populacao_relativa": 0.25,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 1.7251,
+          "posicao_score_decrescente": 39
+        },
+        "355030883": {
+          "score": 36.003,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.8229,
+          "pontos_categoria": 57,
+          "oferta_por_10mil": 3.3794,
+          "posicao_score_decrescente": 40
+        },
+        "355030805": {
+          "score": 35.975,
+          "lacuna_relativa": 0.2993,
+          "populacao_relativa": 0.4375,
+          "pontos_categoria": 21,
+          "oferta_por_10mil": 2.1972,
+          "posicao_score_decrescente": 41
+        },
+        "355030892": {
+          "score": 34.038,
+          "lacuna_relativa": 0.1676,
+          "populacao_relativa": 0.5625,
+          "pontos_categoria": 30,
+          "oferta_por_10mil": 2.6101,
+          "posicao_score_decrescente": 42
+        },
+        "355030857": {
+          "score": 33.102,
+          "lacuna_relativa": 0.4021,
+          "populacao_relativa": 0.2396,
+          "pontos_categoria": 14,
+          "oferta_por_10mil": 1.8747,
+          "posicao_score_decrescente": 43
+        },
+        "355030894": {
+          "score": 32.402,
+          "lacuna_relativa": 0.098,
+          "populacao_relativa": 0.6146,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 2.8283,
+          "posicao_score_decrescente": 44
+        },
+        "355030861": {
+          "score": 32.21,
+          "lacuna_relativa": 0.2729,
+          "populacao_relativa": 0.3854,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 2.2801,
+          "posicao_score_decrescente": 45
+        },
+        "355030829": {
+          "score": 30.99,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.7083,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 3.4975,
+          "posicao_score_decrescente": 46
+        },
+        "355030828": {
+          "score": 30.899,
+          "lacuna_relativa": 0.1199,
+          "populacao_relativa": 0.5521,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 2.7597,
+          "posicao_score_decrescente": 47
+        },
+        "355030859": {
+          "score": 29.622,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.6771,
+          "pontos_categoria": 50,
+          "oferta_por_10mil": 3.775,
+          "posicao_score_decrescente": 48
+        },
+        "355030877": {
+          "score": 28.255,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.6458,
+          "pontos_categoria": 84,
+          "oferta_por_10mil": 6.5385,
+          "posicao_score_decrescente": 49
+        },
+        "355030890": {
+          "score": 27.344,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.625,
+          "pontos_categoria": 93,
+          "oferta_por_10mil": 7.3064,
+          "posicao_score_decrescente": 50
+        },
+        "355030850": {
+          "score": 27.279,
+          "lacuna_relativa": 0.2257,
+          "populacao_relativa": 0.3333,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 2.428,
+          "posicao_score_decrescente": 51
+        },
+        "355030834": {
+          "score": 25.977,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5938,
+          "pontos_categoria": 42,
+          "oferta_por_10mil": 3.6123,
+          "posicao_score_decrescente": 52
+        },
+        "355030816": {
+          "score": 25.521,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5833,
+          "pontos_categoria": 47,
+          "oferta_por_10mil": 4.0543,
+          "posicao_score_decrescente": 53
+        },
+        "355030874": {
+          "score": 25.179,
+          "lacuna_relativa": 0.2127,
+          "populacao_relativa": 0.3021,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 2.4688,
+          "posicao_score_decrescente": 54
+        },
+        "355030870": {
+          "score": 25.065,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5729,
+          "pontos_categoria": 72,
+          "oferta_por_10mil": 6.2236,
+          "posicao_score_decrescente": 55
+        },
+        "355030891": {
+          "score": 24.426,
+          "lacuna_relativa": 0.0454,
+          "populacao_relativa": 0.5,
+          "pontos_categoria": 31,
+          "oferta_por_10mil": 2.9935,
+          "posicao_score_decrescente": 56
+        },
+        "355030893": {
+          "score": 22.786,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5208,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 4.0685,
+          "posicao_score_decrescente": 57
+        },
+        "355030851": {
+          "score": 22.331,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.5104,
+          "pontos_categoria": 36,
+          "oferta_por_10mil": 3.4727,
+          "posicao_score_decrescente": 58
+        },
+        "355030827": {
+          "score": 21.419,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4896,
+          "pontos_categoria": 37,
+          "oferta_por_10mil": 3.5863,
+          "posicao_score_decrescente": 59
+        },
+        "355030895": {
+          "score": 21.094,
+          "lacuna_relativa": 0.0671,
+          "populacao_relativa": 0.3958,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 2.9252,
+          "posicao_score_decrescente": 60
+        },
+        "355030860": {
+          "score": 20.964,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4792,
+          "pontos_categoria": 62,
+          "oferta_por_10mil": 6.0552,
+          "posicao_score_decrescente": 61
+        },
+        "355030835": {
+          "score": 20.508,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4688,
+          "pontos_categoria": 149,
+          "oferta_por_10mil": 14.6867,
+          "posicao_score_decrescente": 62
+        },
+        "355030882": {
+          "score": 20.052,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4583,
+          "pontos_categoria": 35,
+          "oferta_por_10mil": 3.5155,
+          "posicao_score_decrescente": 63
+        },
+        "355030804": {
+          "score": 19.952,
+          "lacuna_relativa": 0.0387,
+          "populacao_relativa": 0.4062,
+          "pontos_categoria": 27,
+          "oferta_por_10mil": 3.0143,
+          "posicao_score_decrescente": 64
+        },
+        "355030880": {
+          "score": 19.596,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4479,
+          "pontos_categoria": 68,
+          "oferta_por_10mil": 6.8965,
+          "posicao_score_decrescente": 65
+        },
+        "355030885": {
+          "score": 18.685,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.4271,
+          "pontos_categoria": 45,
+          "oferta_por_10mil": 4.8814,
+          "posicao_score_decrescente": 66
+        },
+        "355030814": {
+          "score": 17.571,
+          "lacuna_relativa": 0.2233,
+          "populacao_relativa": 0.1146,
+          "pontos_categoria": 11,
+          "oferta_por_10mil": 2.4356,
+          "posicao_score_decrescente": 67
+        },
+        "355030801": {
+          "score": 15.951,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3646,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 5.0124,
+          "posicao_score_decrescente": 68
+        },
+        "355030808": {
+          "score": 15.762,
+          "lacuna_relativa": 0.1425,
+          "populacao_relativa": 0.1771,
+          "pontos_categoria": 15,
+          "oferta_por_10mil": 2.6889,
+          "posicao_score_decrescente": 69
+        },
+        "355030871": {
+          "score": 15.495,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3542,
+          "pontos_categoria": 75,
+          "oferta_por_10mil": 8.7874,
+          "posicao_score_decrescente": 70
+        },
+        "355030820": {
+          "score": 15.039,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3438,
+          "pontos_categoria": 30,
+          "oferta_por_10mil": 3.5546,
+          "posicao_score_decrescente": 71
+        },
+        "355030832": {
+          "score": 14.128,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3229,
+          "pontos_categoria": 124,
+          "oferta_por_10mil": 15.1406,
+          "posicao_score_decrescente": 72
+        },
+        "355030845": {
+          "score": 13.672,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.3125,
+          "pontos_categoria": 74,
+          "oferta_por_10mil": 9.0399,
+          "posicao_score_decrescente": 73
+        },
+        "355030869": {
+          "score": 12.76,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2917,
+          "pontos_categoria": 37,
+          "oferta_por_10mil": 4.5695,
+          "posicao_score_decrescente": 74
+        },
+        "355030853": {
+          "score": 12.305,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2812,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 5.9347,
+          "posicao_score_decrescente": 75
+        },
+        "355030821": {
+          "score": 11.849,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2708,
+          "pontos_categoria": 37,
+          "oferta_por_10mil": 4.5942,
+          "posicao_score_decrescente": 76
+        },
+        "355030848": {
+          "score": 11.393,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2604,
+          "pontos_categoria": 48,
+          "oferta_por_10mil": 6.3548,
+          "posicao_score_decrescente": 77
+        },
+        "355030815": {
+          "score": 10.026,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2292,
+          "pontos_categoria": 53,
+          "oferta_por_10mil": 7.4612,
+          "posicao_score_decrescente": 78
+        },
+        "355030849": {
+          "score": 9.57,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2188,
+          "pontos_categoria": 32,
+          "oferta_por_10mil": 4.8444,
+          "posicao_score_decrescente": 79
+        },
+        "355030862": {
+          "score": 9.115,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.2083,
+          "pontos_categoria": 67,
+          "oferta_por_10mil": 10.2847,
+          "posicao_score_decrescente": 80
+        },
+        "355030866": {
+          "score": 8.659,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1979,
+          "pontos_categoria": 30,
+          "oferta_por_10mil": 4.9322,
+          "posicao_score_decrescente": 81
+        },
+        "355030807": {
+          "score": 8.203,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1875,
+          "pontos_categoria": 43,
+          "oferta_por_10mil": 7.1638,
+          "posicao_score_decrescente": 82
+        },
+        "355030841": {
+          "score": 7.292,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1667,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 3.2502,
+          "posicao_score_decrescente": 83
+        },
+        "355030826": {
+          "score": 6.836,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1562,
+          "pontos_categoria": 40,
+          "oferta_por_10mil": 7.5267,
+          "posicao_score_decrescente": 84
+        },
+        "355030886": {
+          "score": 6.38,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1458,
+          "pontos_categoria": 23,
+          "oferta_por_10mil": 4.3737,
+          "posicao_score_decrescente": 85
+        },
+        "355030812": {
+          "score": 5.924,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1354,
+          "pontos_categoria": 41,
+          "oferta_por_10mil": 7.9281,
+          "posicao_score_decrescente": 86
+        },
+        "355030888": {
+          "score": 5.469,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.125,
+          "pontos_categoria": 26,
+          "oferta_por_10mil": 5.5467,
+          "posicao_score_decrescente": 87
+        },
+        "355030854": {
+          "score": 4.557,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.1042,
+          "pontos_categoria": 30,
+          "oferta_por_10mil": 6.8666,
+          "posicao_score_decrescente": 88
+        },
+        "355030810": {
+          "score": 4.102,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0938,
+          "pontos_categoria": 13,
+          "oferta_por_10mil": 3.3548,
+          "posicao_score_decrescente": 89
+        },
+        "355030879": {
+          "score": 3.646,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0833,
+          "pontos_categoria": 24,
+          "oferta_por_10mil": 6.3073,
+          "posicao_score_decrescente": 90
+        },
+        "355030802": {
+          "score": 3.19,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0729,
+          "pontos_categoria": 29,
+          "oferta_por_10mil": 7.7625,
+          "posicao_score_decrescente": 91
+        },
+        "355030809": {
+          "score": 2.734,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0625,
+          "pontos_categoria": 12,
+          "oferta_por_10mil": 3.58,
+          "posicao_score_decrescente": 92
+        },
+        "355030806": {
+          "score": 2.279,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0521,
+          "pontos_categoria": 20,
+          "oferta_por_10mil": 5.9816,
+          "posicao_score_decrescente": 93
+        },
+        "355030840": {
+          "score": 1.823,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0417,
+          "pontos_categoria": 8,
+          "oferta_por_10mil": 3.2349,
+          "posicao_score_decrescente": 94
+        },
+        "355030878": {
+          "score": 1.367,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0312,
+          "pontos_categoria": 18,
+          "oferta_por_10mil": 7.5529,
+          "posicao_score_decrescente": 95
+        },
+        "355030856": {
+          "score": 0.911,
+          "lacuna_relativa": 0.0,
+          "populacao_relativa": 0.0208,
+          "pontos_categoria": 8,
+          "oferta_por_10mil": 4.6086,
+          "posicao_score_decrescente": 96
+        }
+      }
+    }
+  }
+}

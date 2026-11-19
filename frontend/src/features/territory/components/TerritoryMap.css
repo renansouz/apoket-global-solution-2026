@@ -1,0 +1,194 @@
+.tmap {
+  position: relative;
+  isolation: isolate; /* contém os z-index internos do Leaflet */
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  background: var(--bg);
+}
+
+.tmap__map {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background: var(--bg);
+  font: inherit;
+}
+
+/* ---------- polígonos: cor por classe, via tokens (acompanha o tema) ---------- */
+
+.tmap .tmap-d {
+  fill-opacity: 1;
+  stroke: var(--surface);
+  stroke-width: 1px;
+  stroke-opacity: 1;
+  stroke-dasharray: none;
+  cursor: pointer;
+  transition: fill var(--motion-card) var(--ease-out);
+}
+
+.tmap .tmap-d--c1 { fill: var(--scale-1); }
+.tmap .tmap-d--c2 { fill: var(--scale-2); }
+.tmap .tmap-d--c3 { fill: var(--scale-3); }
+.tmap .tmap-d--c4 { fill: var(--scale-4); }
+.tmap .tmap-d--c5 { fill: var(--scale-5); }
+
+.tmap .tmap-d--nodata {
+  fill: var(--scale-nodata-bg);
+  stroke: var(--scale-nodata-line);
+  stroke-dasharray: 4 3;
+}
+
+.tmap .tmap-d:hover {
+  stroke: var(--text);
+  stroke-width: 2px;
+}
+
+.tmap .tmap-d--selected,
+.tmap .tmap-d--selected:hover {
+  stroke: var(--brand);
+  stroke-width: 3.5px;
+  stroke-dasharray: none;
+}
+
+.tmap .tmap-d--compare,
+.tmap .tmap-d--compare:hover {
+  stroke: var(--text);
+  stroke-width: 3.5px;
+  stroke-dasharray: 8 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmap .tmap-d {
+    transition: none;
+  }
+}
+
+/* ---------- tooltip e zoom no estilo do produto ---------- */
+
+.tmap .leaflet-tooltip.tmap-tooltip {
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.tmap .leaflet-tooltip.tmap-tooltip::before {
+  display: none;
+}
+
+.tmap .leaflet-bar {
+  border: var(--border-width) solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.tmap .leaflet-bar a,
+.tmap .leaflet-bar a:hover {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.tmap .leaflet-bar a:hover {
+  background: var(--surface-2);
+}
+
+.tmap .leaflet-bar a.leaflet-disabled {
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+/* ---------- controles e legenda ---------- */
+
+.tmap__tools {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.tmap-legend {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1000;
+  width: min(280px, calc(100% - var(--space-6)));
+  max-height: 55%;
+  overflow: auto;
+  background: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+}
+
+.tmap-legend summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.tmap-legend__body {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.tmap-legend__meta,
+.tmap-legend__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.tmap-legend__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tmap-legend__list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tmap-legend__count {
+  color: var(--text-muted);
+}
+
+.tmap-swatch {
+  flex: none;
+  width: 20px;
+  height: 14px;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: 3px;
+}
+
+.tmap-swatch--c1 { background: var(--scale-1); }
+.tmap-swatch--c2 { background: var(--scale-2); }
+.tmap-swatch--c3 { background: var(--scale-3); }
+.tmap-swatch--c4 { background: var(--scale-4); }
+.tmap-swatch--c5 { background: var(--scale-5); }
+
+.tmap-swatch--nodata {
+  background: var(--scale-nodata-bg);
+  border: 1.5px dashed var(--scale-nodata-line);
+}

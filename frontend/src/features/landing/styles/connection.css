@@ -1,0 +1,157 @@
+/* Seção 03: A conexão (palco escuro; tokens escuros vêm de .lp-stage). */
+.lp-conn {
+  padding: clamp(5rem, 11vw, 9rem) var(--lp-gutter);
+  background: var(--lp-stage);
+  overflow: hidden;
+}
+
+.lp-conn__inner {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  max-width: var(--lp-max);
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .lp-conn__inner {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas: 'visual copy';
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .lp-conn__visual {
+    grid-area: visual;
+  }
+
+  .lp-conn__copy {
+    grid-area: copy;
+  }
+}
+
+.lp-conn__copy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.lp-conn__title {
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-conn__accent {
+  color: var(--lp-teal-stage);
+}
+
+.lp-conn__text {
+  max-width: 44ch;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.lp-conn__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.lp-conn__map {
+  display: block;
+  height: clamp(380px, 70vh, 760px);
+  height: clamp(380px, 70dvh, 760px);
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+/* Distritos: invisíveis até a seção entrar na tela; depois acendem em onda e assentam. */
+.lp-conn__d {
+  fill: var(--lp-teal-stage);
+  fill-opacity: 0;
+  stroke: var(--lp-cream);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.lp-conn[data-in='true'] .lp-conn__d {
+  animation: lp-district 1100ms ease-out var(--d, 0ms) both;
+}
+
+@keyframes lp-district {
+  0% {
+    opacity: 0;
+    fill-opacity: 0;
+  }
+  40% {
+    opacity: 1;
+    fill-opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+    fill-opacity: 0.07;
+  }
+}
+
+/* A linha agora se completa, do ponto de origem até o segundo ponto. */
+.lp-conn__line {
+  fill: none;
+  stroke: var(--lp-teal-stage);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.lp-conn[data-in='true'] .lp-conn__line {
+  animation: lp-line-full 1800ms var(--ease-out) var(--line-delay, 1200ms) forwards;
+}
+
+@keyframes lp-line-full {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lp-conn__point {
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+.lp-conn[data-in='true'] .lp-conn__point--origin {
+  animation: lp-pop 600ms var(--ease-out) both;
+}
+
+.lp-conn[data-in='true'] .lp-conn__point--need {
+  animation: lp-pop 600ms var(--ease-out) var(--point-delay, 2700ms) both;
+}
+
+.lp-conn__dot {
+  stroke: var(--lp-stage);
+  stroke-width: 3;
+}
+
+.lp-conn__point--origin .lp-conn__dot {
+  fill: var(--lp-orange);
+}
+
+.lp-conn__point--need .lp-conn__dot {
+  fill: var(--lp-cream);
+}
+
+.lp-conn__note {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-align: center;
+}

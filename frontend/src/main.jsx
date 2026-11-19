@@ -1,9 +1,14 @@
-import React from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
-import './styles.css';
-import 'leaflet/dist/leaflet.css';
+import '@fontsource-variable/inter';
+import './styles/tokens.css';
+import './styles/themes.css';
+import './styles/globals.css';
+import './styles/motion.css';
+import App from './app/App.jsx';
 
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode><App /></React.StrictMode>
+  <StrictMode>
+    <App />
+  </StrictMode>,
 );

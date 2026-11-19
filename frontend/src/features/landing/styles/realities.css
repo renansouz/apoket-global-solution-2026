@@ -1,0 +1,189 @@
+/* Revelação ao rolar (compartilhada pelas seções de leitura). */
+.lp-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.lp-reveal[data-in='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Seção 02: Duas realidades (segue o tema ativo) ---------- */
+
+.lp-realities {
+  padding: clamp(5rem, 11vw, 9rem) var(--lp-gutter);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lp-realities__inner {
+  max-width: var(--lp-max);
+  margin: 0 auto;
+}
+
+.lp-realities__head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.lp-realities__title {
+  max-width: 16ch;
+  font-size: clamp(2rem, 1rem + 4vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lp-realities__grid {
+  --axis: 2.25rem;
+  display: grid;
+  grid-template-columns: var(--axis) minmax(0, 1fr);
+  grid-template-areas:
+    'axis open'
+    '. miss';
+}
+
+@media (min-width: 840px) {
+  .lp-realities__grid {
+    --axis: 4rem;
+    grid-template-columns: minmax(0, 1fr) var(--axis) minmax(0, 1fr);
+    grid-template-areas:
+      'open axis .'
+      '. . miss';
+  }
+}
+
+.lp-real {
+  position: relative;
+  max-width: 34rem;
+}
+
+.lp-real--open {
+  grid-area: open;
+  padding-bottom: 3.5rem;
+}
+
+.lp-real--miss {
+  grid-area: miss;
+}
+
+@media (min-width: 840px) {
+  .lp-real--open {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+.lp-real__dot {
+  position: absolute;
+  top: 0.55rem;
+  left: calc(var(--axis) / -2 - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+@media (min-width: 840px) {
+  .lp-real--open .lp-real__dot {
+    right: calc(var(--axis) / -2 - 7px);
+    left: auto;
+  }
+}
+
+.lp-real--open .lp-real__dot {
+  background: var(--lp-orange);
+}
+
+/* Creme com contorno: visível também sobre o fundo claro. */
+.lp-real--miss .lp-real__dot {
+  background: var(--lp-cream);
+  border: 2px solid var(--text);
+}
+
+.lp-real__label {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lp-real__statement {
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-real__statement em {
+  font-style: normal;
+  color: var(--brand-text);
+}
+
+.lp-real__text {
+  max-width: 38ch;
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.6;
+}
+
+@media (min-width: 840px) {
+  .lp-real--open .lp-real__text {
+    margin-left: auto;
+  }
+}
+
+/* O eixo: a linha desce do primeiro ponto e para antes do segundo. */
+.lp-real__axis {
+  position: relative;
+  grid-area: axis;
+}
+
+.lp-real__axis::before {
+  content: '';
+  position: absolute;
+  top: calc(0.55rem + 14px);
+  bottom: 2rem;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: repeating-linear-gradient(to bottom, var(--lp-teal-ink) 0 6px, transparent 6px 12px);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1400ms var(--ease-out) 300ms;
+}
+
+.lp-real__axis[data-in='true']::before {
+  transform: scaleY(1);
+}
+
+.lp-realities__bridge {
+  max-width: 20ch;
+  margin-top: clamp(4rem, 9vw, 8rem);
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lp-realities__bridge span {
+  display: block;
+  color: var(--lp-teal-ink);
+}
+
+.lp-realities__note {
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}

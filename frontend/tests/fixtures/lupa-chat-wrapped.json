@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "message": "Grajaú, no Sul, tem a menor taxa de farmácias por 10 mil habitantes (1,25) e ainda apresenta alta vulnerabilidade social (59 % de lacuna) e renda média de R$ 2.063, o que indica grande demanda ainda não atendida. A concorrência é leve: Pedreira (0,92) e Cidade Tiradentes (1,03) têm menos pontos e menor população, mas não chegam ao potencial de Grajaú. O investimento de R$ 10 mil já foi considerado para impulsionar a presença da sua marca nesse território promissor. Que tal aproveitar essa oportunidade e ser a primeira farmácia a fechar esse gap em Grajaú?",
+  "warnings": [
+    "Estimativas de Machine Learning indicam prioridade de investigacao, nao probabilidade de lucro.",
+    "A ausencia de registro comercial nao comprova ausencia do estabelecimento em campo."
+  ],
+  "audience": "empreender",
+  "context": { "objetivo": "empreender" },
+  "source_indicators": {},
+  "session_id": "00af4897-bb27-49a3-9497-83db070ae25e",
+  "detalhes": {
+    "recomendacao": {
+      "distrito_nome": "Grajaú",
+      "distrito_cd": "355030830",
+      "zona": "Sul",
+      "prioridade_descentralizacao": true,
+      "zona_confere": true,
+      "categoria": { "chave": "pharmacy", "nivel": "taxonomia", "rotulo": "farmacia" },
+      "cluster": 0,
+      "latitude": null,
+      "longitude": null,
+      "destaques": [
+        { "titulo": "Baixa concorrência", "detalhe": "48 pontos de farmacia mapeados (1,2 por 10 mil hab.) contra 3,0 na média da cidade" },
+        { "titulo": "Muita gente por perto", "detalhe": "384.873 moradores (Censo 2022), mais que 100% dos distritos" },
+        { "titulo": "Território que precisa de mais comércio", "detalhe": "60,9% da população em vulnerabilidade alta/muito alta (IPVS); rendimento médio do responsável de R$ 2.063" }
+      ],
+      "indicadores": [
+        { "nome": "Pontos mapeados de farmacia", "valor": "48", "unidade": "pontos", "periodo": null, "tipo": "observado" },
+        { "nome": "Oferta local", "valor": "1.25", "unidade": "pontos/10 mil hab.", "periodo": null, "tipo": "observado" },
+        { "nome": "Referência municipal", "valor": "3.01", "unidade": "pontos/10 mil hab.", "periodo": null, "tipo": "observado" },
+        { "nome": "População", "valor": "384873", "unidade": "habitantes", "periodo": "2022", "tipo": "observado" },
+        { "nome": "Rendimento médio do responsável", "valor": "2063.0", "unidade": "R$/mês", "periodo": "2022", "tipo": "observado" },
+        { "nome": "IPVS alto/muito alto", "valor": "60.9", "unidade": "% da população", "periodo": null, "tipo": "observado" },
+        { "nome": "Score de triagem (ML v2)", "valor": "76.7", "unidade": "0-100", "periodo": null, "tipo": "estimativa_modelo" },
+        { "nome": "Cluster (ML v2)", "valor": "0", "unidade": null, "periodo": null, "tipo": "estimativa_modelo" }
+      ]
+    },
+    "alternativas": [
+      { "distrito_nome": "Pedreira", "distrito_cd": "355030858", "zona": "Sul", "motivo": "15 pontos mapeados (0,9 por 10 mil hab.)" },
+      { "distrito_nome": "Cidade Tiradentes", "distrito_cd": "355030825", "zona": "Leste", "motivo": "20 pontos mapeados (1,0 por 10 mil hab.)" }
+    ],
+    "ranking": [
+      { "nome": "Grajaú", "cd": "355030830", "zona": "Sul", "score": 76.7, "final": 92.5, "pontos": 48, "por10mil": 1.25 },
+      { "nome": "Pedreira", "cd": "355030858", "zona": "Sul", "score": 74.2, "final": 90.1, "pontos": 15, "por10mil": 0.92 },
+      { "nome": "Cidade Tiradentes", "cd": "355030825", "zona": "Leste", "score": 74.4, "final": 90.0, "pontos": 20, "por10mil": 1.03 },
+      { "nome": "Jardim Ângela", "cd": "355030843", "zona": "Sul", "score": 69.0, "final": 89.1, "pontos": 51, "por10mil": 1.64 },
+      { "nome": "Capão Redondo", "cd": "355030819", "zona": "Sul", "score": 75.0, "final": 87.8, "pontos": 35, "por10mil": 1.29 }
+    ],
+    "perguntas_de_acompanhamento": [
+      "Tem preferência por alguma zona (leste, sul, norte, oeste)?",
+      "Me mostra outra opção",
+      "Por que esse distrito?"
+    ],
+    "slots": { "categoria": "farmacia", "regiao": "sem preferência", "valor_investimento": 10000.0 },
+    "metadados": {
+      "intencao": "pesquisar",
+      "chamadas_llm": 1,
+      "tokens_entrada": 448,
+      "tokens_saida": 197,
+      "tokens_total": 645,
+      "texto_gerado_por": "llm",
+      "llm_erro": null,
+      "erro": null,
+      "tempo_ms": 1013,
+      "modelo": "groq/openai/gpt-oss-120b"
+    }
+  }
+}

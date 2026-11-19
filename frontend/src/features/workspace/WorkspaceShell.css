@@ -1,0 +1,40 @@
+.wshell__start {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Slot e host crescem com o conteúdo (a página, ou o painel, é quem rola). */
+.wshell__slot,
+.wshell__host {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* No painel do Explorer: o .workspace acompanha a altura do conteúdo, para o campo de texto
+   ficar sticky no fim da área rolável (sobrescreve a regra de ExplorerView.css). */
+.explorer .explorer__pane--lupa .workspace {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.wshell__state {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: 50vh;
+  padding: var(--space-6) var(--space-4);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.wshell__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

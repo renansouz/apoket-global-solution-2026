@@ -1,0 +1,78 @@
+/* Light é o padrão. Laranja de marca #FE5F03 só como preenchimento (texto escuro por cima, ~5,7:1).
+   Para texto/links usa-se --brand-text, mais escuro. */
+:root {
+  color-scheme: light;
+
+  --brand: #fe5f03;
+  --brand-hover: #e55400;
+  --on-brand: #191919;
+  --brand-text: #b83f00;
+  --lens: #fff1e7;
+
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface-2: #eceae6;
+  --surface-elevated: #ffffff;
+
+  --text: #191919;
+  --text-muted: #6b6762;
+  --border: #e5e2dd;
+  --border-strong: #8f8a84;
+
+  --focus: #0b57d0;
+
+  --success: #1e6b3a;
+  --warning: #8a5a00;
+  --danger: #b3261e;
+  --info: #1f5fbf;
+
+  /* Rampa sequencial de dados: independente da marca */
+  --scale-1: #eaf1f6;
+  --scale-2: #c3d8e6;
+  --scale-3: #8db5d1;
+  --scale-4: #4f86ad;
+  --scale-5: #265a83;
+  --scale-nodata-bg: #ffffff;
+  --scale-nodata-line: #8f8a84;
+
+  --shadow-sm: 0 1px 2px rgb(25 25 25 / 8%);
+  --shadow-md: 0 4px 16px rgb(25 25 25 / 10%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #fe5f03;
+  --brand-hover: #ff7a2e;
+  --on-brand: #191919;
+  --brand-text: #ff7a2e;
+  --lens: #fff1e7;
+
+  --bg: #242424;
+  --surface: #303030;
+  --surface-2: #383838;
+  --surface-elevated: #414141;
+
+  --text: #f7f5f2;
+  --text-muted: #aaa6a0;
+  --border: #46423e;
+  --border-strong: #8a857f;
+
+  --focus: #7fb0ff;
+
+  --success: #6fd18f;
+  --warning: #f0b84d;
+  --danger: #ff8a80;
+  --info: #7fb0ff;
+
+  --scale-1: #2c3e4e;
+  --scale-2: #3c5f7c;
+  --scale-3: #5588ae;
+  --scale-4: #82b1d6;
+  --scale-5: #bbd8ee;
+  --scale-nodata-bg: #303030;
+  --scale-nodata-line: #8a857f;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 45%);
+}
