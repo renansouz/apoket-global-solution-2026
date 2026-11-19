@@ -61,7 +61,7 @@ export function LandingClosing() {
           <Button as={Link} to="/workspace">
             Começar com a Lupa
           </Button>
-          <Button as="a" href="#como-funciona" variant="secondary">
+          <Button as={Link} to="/metodologia" variant="secondary">
             Conhecer a metodologia
           </Button>
         </div>

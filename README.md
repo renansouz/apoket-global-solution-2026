@@ -432,13 +432,13 @@ As versões do frontend vêm do `frontend/package.json`. As demais seguem o `req
 
 ## 14. Equipe
 
-| Integrante      | Contribuição   |
-| --------------- | -------------- |
-| [Nome completo] | [contribuição] |
-| [Nome completo] | [contribuição] |
-| [Nome completo] | [contribuição] |
-| [Nome completo] | [contribuição] |
-| [Nome completo] | [contribuição] |
+| Photo                                                             | Name                                                             |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------- |
+| <img src="https://github.com/renansouz.png" width="100">          | [Renan Souza](https://github.com/renansouz)                      |
+| <img src="https://github.com/Jv131103.png" width="100">           | [João Vitor Justino](https://github.com/Jv131103)                |
+| <img src="https://github.com/TallesDuran.png" width="100">        | [Talles Duran das Virgens](https://github.com/TallesDuran)       |
+| <img src="https://github.com/KevinSS456.png" width="100">         | [Kevin Souza Santiago](https://github.com/KevinSS456)            |
+| <img src="https://github.com/thiesenovaes-debug.png" width="100"> | [Thiese Barros de Novaes](https://github.com/thiesenovaes-debug) |
 
 ## 15. Documentação técnica
 

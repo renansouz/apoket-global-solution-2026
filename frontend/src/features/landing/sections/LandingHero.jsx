@@ -50,7 +50,7 @@ export default function LandingHero() {
             <Button as={Link} to="/workspace">
               Quero empreender
             </Button>
-            <Button as={Link} to="/workspace?view=map" variant="secondary">
+            <Button as={Link} to="/participar" variant="secondary">
               Quero explorar meu território
             </Button>
           </div>
