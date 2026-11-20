@@ -20,7 +20,7 @@
 
 <br><br>
 
-**[Vídeo demonstrativo](VIDEO_URL)** · **Grupo: [NOME DO GRUPO]**
+**[Vídeo demonstrativo](https://youtu.be/VI2bw8Sazy8)** · https://youtu.be/VI2bw8Sazy8
 
 </div>
 
